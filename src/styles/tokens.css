@@ -1,0 +1,22 @@
+:root {
+  --color-primary: #1255d9;
+  --color-deep: #072d64;
+  --color-midnight: #061a36;
+  --color-electric: #2878ff;
+  --color-sky: #72c4fa;
+  --color-ice: #edf6ff;
+  --color-soft: #f8fafd;
+  --color-white: #ffffff;
+  --color-ink: #101c2d;
+  --color-slate: #516176;
+  --color-amber: #f2ab47;
+
+  --space-gutter: clamp(1.25rem, 4vw, 4.5rem);
+  --content-max: 84rem;
+  --header-h: 4.5rem;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-med: 320ms;
+  --duration-slow: 720ms;
+}

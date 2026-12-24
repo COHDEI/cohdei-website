@@ -1,0 +1,78 @@
+import { notFound } from "next/navigation";
+import { PrimaryAction } from "@/components/buttons/TextLink";
+import { PageIntro } from "@/components/editorial/PageIntro";
+import { contentRepository } from "@/content/repositories/content-repository";
+import { createMetadata } from "@/lib/seo/metadata";
+
+export async function generateStaticParams() {
+  const areas = await contentRepository.getFocusAreas();
+  return areas.map((area) => ({ slug: area.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const area = await contentRepository.getFocusAreaBySlug(slug);
+  if (!area) return {};
+  return createMetadata({
+    title: area.title,
+    description: area.summary,
+    path: `/our-work/${area.slug}/`,
+  });
+}
+
+export default async function FocusAreaPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const area = await contentRepository.getFocusAreaBySlug(slug);
+  if (!area) notFound();
+
+  return (
+    <>
+      <PageIntro eyebrow="Our Work" title={area.title} body={area.summary} image={area.image} />
+      <section className="site-wrap grid gap-12 py-12 md:grid-cols-2">
+        <div>
+          <h2 className="display-sub">The challenge</h2>
+          <p className="mt-4 text-[var(--color-slate)] body-lg">{area.challenge}</p>
+        </div>
+        <div>
+          <h2 className="display-sub">Why it matters</h2>
+          <p className="mt-4 text-[var(--color-slate)] body-lg">{area.whyItMatters}</p>
+        </div>
+      </section>
+      <section className="bg-[var(--color-soft)] py-20">
+        <div className="site-wrap grid gap-12 md:grid-cols-2">
+          <div>
+            <h2 className="display-sub">Intended approach</h2>
+            <ul className="mt-6 grid gap-4">
+              {area.approach.map((item) => (
+                <li key={item} className="text-[var(--color-slate)] body-lg">
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h2 className="display-sub">Intended community benefits</h2>
+            <ul className="mt-6 grid gap-4">
+              {area.benefits.map((item) => (
+                <li key={item} className="text-[var(--color-slate)] body-lg">
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+      <section className="site-wrap py-20">
+        <h2 className="display-section">Take part in this work</h2>
+        <p className="mt-4 max-w-2xl text-[var(--color-slate)] body-lg">
+          Volunteers and partners can help COHDEI prepare responsible community programmes.
+        </p>
+        <div className="mt-8">
+          <PrimaryAction href="/get-involved/" tone="solid">
+            Get involved
+          </PrimaryAction>
+        </div>
+      </section>
+    </>
+  );
+}

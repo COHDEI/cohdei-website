@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" fill="none" role="img" aria-labelledby="ohTitle ohDesc">
+  <title id="ohTitle">One Health relationship</title>
+  <desc id="ohDesc">Three connected forms representing human health, animal health and environmental health.</desc>
+  <rect width="640" height="480" fill="#061A36"/>
+  <ellipse cx="250" cy="240" rx="118" ry="132" fill="#1255D9" fill-opacity=".88"/>
+  <ellipse cx="390" cy="240" rx="118" ry="132" fill="#2878FF" fill-opacity=".78"/>
+  <ellipse cx="320" cy="168" rx="118" ry="108" fill="#72C4FA" fill-opacity=".55"/>
+  <circle cx="320" cy="240" r="18" fill="#F2AB47"/>
+  <text x="188" y="392" fill="#EDF6FF" font-family="Georgia, serif" font-size="18">Human</text>
+  <text x="392" y="392" fill="#EDF6FF" font-family="Georgia, serif" font-size="18">Animal</text>
+  <text x="286" y="72" fill="#EDF6FF" font-family="Georgia, serif" font-size="18">Environment</text>
+</svg>

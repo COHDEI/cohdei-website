@@ -1,0 +1,58 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { cn } from "@/lib/utilities/cn";
+
+type TextLinkProps = {
+  href: string;
+  children: React.ReactNode;
+  tone?: "dark" | "light";
+  className?: string;
+};
+
+export function TextLink({ href, children, tone = "dark", className }: TextLinkProps) {
+  return (
+    <Link
+      href={href}
+      className={cn(
+        "group inline-flex items-center gap-2 text-[0.98rem] font-semibold tracking-[-0.02em] transition-opacity duration-200 hover:opacity-70",
+        tone === "light" ? "text-white" : "text-[var(--color-ink)]",
+        className,
+      )}
+    >
+      {children}
+      <ArrowRight
+        className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+        aria-hidden
+      />
+    </Link>
+  );
+}
+
+export function PrimaryAction({
+  href,
+  children,
+  tone = "dark",
+}: {
+  href: string;
+  children: React.ReactNode;
+  tone?: "dark" | "light" | "solid";
+}) {
+  const styles =
+    tone === "solid"
+      ? "bg-[var(--color-primary)] text-white hover:bg-[var(--color-deep)]"
+      : tone === "light"
+        ? "bg-white text-[var(--color-midnight)] hover:bg-[var(--color-ice)]"
+        : "bg-[var(--color-midnight)] text-white hover:bg-[var(--color-deep)]";
+
+  return (
+    <Link
+      href={href}
+      className={cn(
+        "inline-flex min-h-11 items-center justify-center px-5 py-3 text-[0.95rem] font-semibold tracking-[-0.02em] transition-colors duration-200",
+        styles,
+      )}
+    >
+      {children}
+    </Link>
+  );
+}

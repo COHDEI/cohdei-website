@@ -14,11 +14,16 @@ permissions:
 
 jobs:
   verify:
-    if: ${{ hashFiles('pnpm-lock.yaml') != '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
+      - name: Require lockfile
+        run: |
+          if [ ! -f pnpm-lock.yaml ]; then
+            echo "pnpm-lock.yaml is missing. Run the Bootstrap lockfile workflow first."
+            exit 1
+          fi
       - uses: actions/setup-node@v4
         with:
           node-version: 26

@@ -9,11 +9,12 @@ permissions:
 
 jobs:
   screenshots:
-    if: ${{ hashFiles('pnpm-lock.yaml') != '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+      - name: Require lockfile
+        run: test -f pnpm-lock.yaml
       - uses: actions/setup-node@v4
         with:
           node-version: 26

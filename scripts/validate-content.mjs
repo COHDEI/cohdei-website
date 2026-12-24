@@ -28,9 +28,9 @@ if (new Set(slugs).size !== slugs.length) {
   process.exit(1);
 }
 
-const imageRefs = [...readFileSync("src/content/homepage.ts", "utf8").matchAll(/src: "(\/images\/[^"]+)"/g)].map(
-  (match) => match[1],
-);
+const imageRefs = [
+  ...readFileSync("src/content/homepage.ts", "utf8").matchAll(/src: "(\/images\/[^"]+)"/g),
+].map((match) => match[1]);
 for (const src of imageRefs) {
   if (!existsSync(`public${src}`)) {
     console.error(`Missing homepage image: ${src}`);
@@ -39,7 +39,10 @@ for (const src of imageRefs) {
 }
 
 const forbidden = ["10,000 beneficiaries", "award-winning", "registered charity number"];
-const corpus = files.map((file) => readFileSync(file, "utf8")).join("\n").toLowerCase();
+const corpus = files
+  .map((file) => readFileSync(file, "utf8"))
+  .join("\n")
+  .toLowerCase();
 for (const phrase of forbidden) {
   if (corpus.includes(phrase)) {
     console.error(`Forbidden fabricated claim: ${phrase}`);

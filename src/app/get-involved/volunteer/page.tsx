@@ -5,7 +5,8 @@ import { createMetadata } from "@/lib/seo/metadata";
 
 export const metadata = createMetadata({
   title: "Volunteer",
-  description: "How to volunteer with COHDEI, including professional support and community mobilisation.",
+  description:
+    "How to volunteer with COHDEI, including professional support and community mobilisation.",
   path: "/get-involved/volunteer/",
 });
 
@@ -61,7 +62,8 @@ export default async function VolunteerPage() {
             </>
           ) : (
             <p className="mt-5 text-[var(--color-slate)] body-lg">
-              An approved registration link and volunteer email are not yet available. This page will be updated when those channels are confirmed. No placeholder form is provided.
+              An approved registration link and volunteer email are not yet available. This page
+              will be updated when those channels are confirmed. No placeholder form is provided.
             </p>
           )}
         </article>

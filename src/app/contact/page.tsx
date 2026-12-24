@@ -15,12 +15,19 @@ export default async function ContactPage() {
 
   return (
     <>
-      <PageIntro eyebrow="Contact" title="Clear channels, when they are ready." body={content.intro} />
+      <PageIntro
+        eyebrow="Contact"
+        title="Clear channels, when they are ready."
+        body={content.intro}
+      />
       <section className="site-wrap grid gap-8 pb-24 md:grid-cols-3">
         {contactEmail ? (
           <article>
             <h2 className="display-sub">General</h2>
-            <a className="mt-3 inline-block text-[var(--color-primary)]" href={`mailto:${contactEmail}`}>
+            <a
+              className="mt-3 inline-block text-[var(--color-primary)]"
+              href={`mailto:${contactEmail}`}
+            >
               {contactEmail}
             </a>
           </article>
@@ -28,7 +35,10 @@ export default async function ContactPage() {
         {partnershipEmail ? (
           <article>
             <h2 className="display-sub">Partnerships</h2>
-            <a className="mt-3 inline-block text-[var(--color-primary)]" href={`mailto:${partnershipEmail}`}>
+            <a
+              className="mt-3 inline-block text-[var(--color-primary)]"
+              href={`mailto:${partnershipEmail}`}
+            >
               {partnershipEmail}
             </a>
           </article>
@@ -36,14 +46,19 @@ export default async function ContactPage() {
         {volunteerEmail ? (
           <article>
             <h2 className="display-sub">Volunteers</h2>
-            <a className="mt-3 inline-block text-[var(--color-primary)]" href={`mailto:${volunteerEmail}`}>
+            <a
+              className="mt-3 inline-block text-[var(--color-primary)]"
+              href={`mailto:${volunteerEmail}`}
+            >
               {volunteerEmail}
             </a>
           </article>
         ) : null}
         {!hasAny ? (
           <p className="md:col-span-3 max-w-2xl text-[var(--color-slate)] body-lg">
-            Official email addresses have not yet been confirmed for publication. This website does not include a contact form that would report a successful submission without a working destination.
+            Official email addresses have not yet been confirmed for publication. This website does
+            not include a contact form that would report a successful submission without a working
+            destination.
           </p>
         ) : null}
       </section>

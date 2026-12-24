@@ -5,7 +5,8 @@ import { createMetadata } from "@/lib/seo/metadata";
 
 export const metadata = createMetadata({
   title: "One Health",
-  description: "How human, animal and environmental health are connected, and how COHDEI intends to apply that approach.",
+  description:
+    "How human, animal and environmental health are connected, and how COHDEI intends to apply that approach.",
   path: "/one-health/",
 });
 
@@ -14,13 +15,22 @@ export default async function OneHealthPage() {
 
   return (
     <>
-      <PageIntro eyebrow="One Health" title="Health is a shared system." body={content.definition} image={content.image} />
+      <PageIntro
+        eyebrow="One Health"
+        title="Health is a shared system."
+        body={content.definition}
+        image={content.image}
+      />
       <section className="site-wrap py-8">
         <p className="max-w-3xl text-sm text-[var(--color-slate)]">{content.sourceNote}</p>
         <ul className="mt-4 flex flex-col gap-2">
           {content.sources.map((source) => (
             <li key={source.href}>
-              <a href={source.href} className="text-[var(--color-primary)] underline-offset-4 hover:underline" rel="noreferrer">
+              <a
+                href={source.href}
+                className="text-[var(--color-primary)] underline-offset-4 hover:underline"
+                rel="noreferrer"
+              >
                 {source.label}
               </a>
             </li>

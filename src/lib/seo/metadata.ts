@@ -11,7 +11,10 @@ export function createMetadata({
   path: string;
 }): Metadata {
   const url = new URL(path, siteConfig.domain).toString();
-  const fullTitle = title === siteConfig.shortName ? `${siteConfig.shortName} | ${siteConfig.name}` : `${title} | ${siteConfig.shortName}`;
+  const fullTitle =
+    title === siteConfig.shortName
+      ? `${siteConfig.shortName} | ${siteConfig.name}`
+      : `${title} | ${siteConfig.shortName}`;
 
   return {
     title: fullTitle,

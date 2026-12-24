@@ -72,12 +72,30 @@ export const homepageContent = {
     title: "How we intend to work",
     intro: "This is the organisation's proposed community engagement approach.",
     steps: [
-      { title: "Listen to communities", body: "Begin with local voices, priorities and lived experience." },
-      { title: "Understand local needs", body: "Study the health, livelihood and environmental conditions that shape daily life." },
-      { title: "Collaborate", body: "Work with community leaders and relevant professionals across disciplines." },
-      { title: "Develop interventions", body: "Shape practical responses that fit the community, not a generic template." },
-      { title: "Strengthen capacity", body: "Leave knowledge, relationships and local ability stronger than before." },
-      { title: "Review and learn", body: "Assess progress honestly and improve the work over time." },
+      {
+        title: "Listen to communities",
+        body: "Begin with local voices, priorities and lived experience.",
+      },
+      {
+        title: "Understand local needs",
+        body: "Study the health, livelihood and environmental conditions that shape daily life.",
+      },
+      {
+        title: "Collaborate",
+        body: "Work with community leaders and relevant professionals across disciplines.",
+      },
+      {
+        title: "Develop interventions",
+        body: "Shape practical responses that fit the community, not a generic template.",
+      },
+      {
+        title: "Strengthen capacity",
+        body: "Leave knowledge, relationships and local ability stronger than before.",
+      },
+      {
+        title: "Review and learn",
+        body: "Assess progress honestly and improve the work over time.",
+      },
     ],
   },
   communities: {

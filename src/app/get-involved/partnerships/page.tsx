@@ -50,7 +50,8 @@ export default async function PartnershipsPage() {
             </p>
           ) : (
             <p className="mt-4 text-[var(--color-slate)] body-lg">
-              An official partnership email has not yet been confirmed. This page will be updated when that channel is approved. No inactive enquiry form is shown.
+              An official partnership email has not yet been confirmed. This page will be updated
+              when that channel is approved. No inactive enquiry form is shown.
             </p>
           )}
         </div>

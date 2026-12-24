@@ -22,9 +22,15 @@ for (const file of htmlFiles) {
   const html = readFileSync(file, "utf8");
   const hrefs = [...html.matchAll(/href="(\/[^"#?]*)"/g)].map((match) => match[1]);
   for (const href of hrefs) {
-    if (href.startsWith("/_next") || href.startsWith("/brand") || href.startsWith("/images") || href.startsWith("/illustrations")) {
+    if (
+      href.startsWith("/_next") ||
+      href.startsWith("/brand") ||
+      href.startsWith("/images") ||
+      href.startsWith("/illustrations")
+    ) {
       const asset = join("out", href);
-      if (!existsSync(asset) && !existsSync(join("public", href))) missing.push(`${file} -> ${href}`);
+      if (!existsSync(asset) && !existsSync(join("public", href)))
+        missing.push(`${file} -> ${href}`);
       continue;
     }
     const clean = href.endsWith("/") ? href : `${href}/`;

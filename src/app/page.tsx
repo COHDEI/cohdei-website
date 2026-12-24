@@ -27,16 +27,24 @@ export default async function HomePage() {
             <h1 className="display-hero mt-6 max-w-xl">
               Health begins with <span className="serif-em">connection.</span>
             </h1>
-            <p className="mt-6 max-w-lg text-[var(--color-slate)] body-lg">{homepage.hero.support}</p>
+            <p className="mt-6 max-w-lg text-[var(--color-slate)] body-lg">
+              {homepage.hero.support}
+            </p>
             <div className="mt-10 flex flex-wrap items-center gap-5">
               <PrimaryAction href={homepage.hero.primary.href} tone="solid">
                 {homepage.hero.primary.label}
               </PrimaryAction>
-              <TextLink href={homepage.hero.secondary.href}>{homepage.hero.secondary.label}</TextLink>
+              <TextLink href={homepage.hero.secondary.href}>
+                {homepage.hero.secondary.label}
+              </TextLink>
             </div>
           </div>
           <div className="relative min-h-[58vh] lg:min-h-full">
-            <SiteImage image={homepage.hero.image} priority sizes="(max-width: 1024px) 100vw, 55vw" />
+            <SiteImage
+              image={homepage.hero.image}
+              priority
+              sizes="(max-width: 1024px) 100vw, 55vw"
+            />
           </div>
         </div>
       </section>
@@ -46,7 +54,9 @@ export default async function HomePage() {
           <Reveal>
             <p className="label text-[var(--color-primary)]">The challenge</p>
             <h2 className="display-section mt-4">{homepage.challenge.title}</h2>
-            <p className="mt-6 max-w-xl text-[var(--color-slate)] body-lg">{homepage.challenge.body}</p>
+            <p className="mt-6 max-w-xl text-[var(--color-slate)] body-lg">
+              {homepage.challenge.body}
+            </p>
           </Reveal>
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-1">
             <div className="relative aspect-[4/3] overflow-hidden">
@@ -71,7 +81,9 @@ export default async function HomePage() {
           <Reveal>
             <p className="label text-[var(--color-primary)]">Communities</p>
             <h2 className="display-section mt-4">{homepage.communities.title}</h2>
-            <p className="mt-6 max-w-xl text-[var(--color-slate)] body-lg">{homepage.communities.body}</p>
+            <p className="mt-6 max-w-xl text-[var(--color-slate)] body-lg">
+              {homepage.communities.body}
+            </p>
           </Reveal>
         </div>
       </section>

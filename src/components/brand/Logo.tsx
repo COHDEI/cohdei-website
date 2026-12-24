@@ -14,7 +14,13 @@ export function Logo({ variant = "dark", compact = false, className }: LogoProps
   return (
     <Link href="/" className={cn("inline-flex items-center", className)} aria-label="COHDEI home">
       <Image
-        src={compact ? (variant === "light" ? "/brand/cohdei-symbol-white.svg" : "/brand/cohdei-symbol.svg") : src}
+        src={
+          compact
+            ? variant === "light"
+              ? "/brand/cohdei-symbol-white.svg"
+              : "/brand/cohdei-symbol.svg"
+            : src
+        }
         alt="COHDEI"
         width={compact ? 40 : 196}
         height={compact ? 40 : 34}

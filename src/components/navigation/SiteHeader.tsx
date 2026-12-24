@@ -51,7 +51,7 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
         <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
           {items.map((item) => (
             <div key={item.href} className="relative group">
-                <Link
+              <Link
                 href={item.href}
                 onClick={() => setOpen(false)}
                 className={cn(
@@ -67,8 +67,8 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
                     <Link
                       key={child.href}
                       href={child.href}
-                        onClick={() => setOpen(false)}
-                        className="block px-4 py-2 text-sm text-[var(--color-slate)] hover:text-[var(--color-ink)]"
+                      onClick={() => setOpen(false)}
+                      className="block px-4 py-2 text-sm text-[var(--color-slate)] hover:text-[var(--color-ink)]"
                     >
                       {child.label}
                     </Link>
@@ -97,17 +97,32 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
       </div>
 
       {open ? (
-        <div id={menuId} className="fixed inset-0 top-[var(--header-h)] bg-[var(--color-midnight)] text-white lg:hidden">
-          <nav className="site-wrap flex h-full flex-col gap-2 overflow-y-auto py-8" aria-label="Mobile">
+        <div
+          id={menuId}
+          className="fixed inset-0 top-[var(--header-h)] bg-[var(--color-midnight)] text-white lg:hidden"
+        >
+          <nav
+            className="site-wrap flex h-full flex-col gap-2 overflow-y-auto py-8"
+            aria-label="Mobile"
+          >
             {items.map((item) => (
               <div key={item.href} className="py-2">
-                <Link href={item.href} onClick={() => setOpen(false)} className="block text-3xl font-semibold tracking-[-0.04em]">
+                <Link
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  className="block text-3xl font-semibold tracking-[-0.04em]"
+                >
                   {item.label}
                 </Link>
                 {item.children ? (
                   <div className="mt-3 flex flex-col gap-2 pl-1">
                     {item.children.map((child) => (
-                      <Link key={child.href} href={child.href} onClick={() => setOpen(false)} className="text-lg text-white/75">
+                      <Link
+                        key={child.href}
+                        href={child.href}
+                        onClick={() => setOpen(false)}
+                        className="text-lg text-white/75"
+                      >
                         {child.label}
                       </Link>
                     ))}

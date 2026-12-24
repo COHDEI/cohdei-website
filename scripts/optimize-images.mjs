@@ -11,8 +11,12 @@ async function walk(dir) {
     }
     if (!/\.(jpe?g|png)$/i.test(entry)) continue;
     const { dir: folder, name } = parse(full);
-    await sharp(full).webp({ quality: 78 }).toFile(join(folder, `${name}.webp`));
-    await sharp(full).avif({ quality: 52 }).toFile(join(folder, `${name}.avif`));
+    await sharp(full)
+      .webp({ quality: 78 })
+      .toFile(join(folder, `${name}.webp`));
+    await sharp(full)
+      .avif({ quality: 52 })
+      .toFile(join(folder, `${name}.avif`));
   }
 }
 

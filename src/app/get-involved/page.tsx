@@ -26,7 +26,8 @@ export default function GetInvolvedPage() {
         <article>
           <h2 className="display-sub">Volunteer</h2>
           <p className="mt-4 text-[var(--color-slate)]">
-            Core team support, occasional volunteering, professional skills and community mobilisation.
+            Core team support, occasional volunteering, professional skills and community
+            mobilisation.
           </p>
           <div className="mt-5">
             <TextLink href="/get-involved/volunteer/">Volunteer pathways</TextLink>
@@ -35,13 +36,15 @@ export default function GetInvolvedPage() {
         <article>
           <h2 className="display-sub">Expertise</h2>
           <p className="mt-4 text-[var(--color-slate)]">
-            Healthcare, veterinary, environmental and community professionals can help shape responsible practice.
+            Healthcare, veterinary, environmental and community professionals can help shape
+            responsible practice.
           </p>
         </article>
         <article>
           <h2 className="display-sub">Partnerships</h2>
           <p className="mt-4 text-[var(--color-slate)]">
-            Public institutions, academic organisations and community groups can explore collaboration.
+            Public institutions, academic organisations and community groups can explore
+            collaboration.
           </p>
           <div className="mt-5">
             <TextLink href="/get-involved/partnerships/">Partnership pathways</TextLink>

@@ -15,10 +15,7 @@ export type NavItem = {
 };
 
 export type FocusAreaSlug =
-  | "human-health"
-  | "animal-health"
-  | "environmental-health"
-  | "community-empowerment";
+  "human-health" | "animal-health" | "environmental-health" | "community-empowerment";
 
 export type FocusArea = {
   slug: FocusAreaSlug;

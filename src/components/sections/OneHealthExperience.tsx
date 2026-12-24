@@ -9,7 +9,11 @@ const OneHealthScene = dynamic(() => import("@/components/three/OneHealthScene")
   ssr: false,
   loading: () => (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src="/illustrations/one-health-fallback.svg" alt="" className="h-full w-full object-cover" />
+    <img
+      src="/illustrations/one-health-fallback.svg"
+      alt=""
+      className="h-full w-full object-cover"
+    />
   ),
 });
 
@@ -51,7 +55,9 @@ export function OneHealthExperience() {
                 role="tab"
                 aria-selected={stage === item.index}
                 className={`min-h-11 px-4 text-sm ${
-                  stage === item.index ? "bg-white text-[var(--color-midnight)]" : "bg-white/8 text-white"
+                  stage === item.index
+                    ? "bg-white text-[var(--color-midnight)]"
+                    : "bg-white/8 text-white"
                 }`}
                 onClick={() => setStage(item.index)}
               >
@@ -70,7 +76,11 @@ export function OneHealthExperience() {
             <OneHealthScene stage={stage} />
           ) : (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src="/illustrations/one-health-fallback.svg" alt="" className="h-full w-full object-cover" />
+            <img
+              src="/illustrations/one-health-fallback.svg"
+              alt=""
+              className="h-full w-full object-cover"
+            />
           )}
         </div>
       </div>

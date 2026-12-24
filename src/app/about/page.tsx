@@ -5,7 +5,8 @@ import { createMetadata } from "@/lib/seo/metadata";
 
 export const metadata = createMetadata({
   title: "About Us",
-  description: "Why COHDEI exists, who it intends to serve, and how the organisation is being built.",
+  description:
+    "Why COHDEI exists, who it intends to serve, and how the organisation is being built.",
   path: "/about/",
 });
 

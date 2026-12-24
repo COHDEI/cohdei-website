@@ -11,12 +11,7 @@ export const imageAssetSchema = z.object({
 });
 
 export const focusAreaSchema = z.object({
-  slug: z.enum([
-    "human-health",
-    "animal-health",
-    "environmental-health",
-    "community-empowerment",
-  ]),
+  slug: z.enum(["human-health", "animal-health", "environmental-health", "community-empowerment"]),
   title: z.string().min(3),
   shortTitle: z.string().min(3),
   summary: z.string().min(20),

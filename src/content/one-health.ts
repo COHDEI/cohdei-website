@@ -5,8 +5,14 @@ export const oneHealthContent = {
   sourceNote:
     "This definition follows the One Health High-Level Expert Panel text supported by WHO, FAO, UNEP and WOAH.",
   sources: [
-    { label: "World Health Organization: One Health", href: "https://www.who.int/health-topics/one-health" },
-    { label: "FAO: One Health definition and principles", href: "https://www.fao.org/one-health/news-detail/one-health-definition-and-principles/en" },
+    {
+      label: "World Health Organization: One Health",
+      href: "https://www.who.int/health-topics/one-health",
+    },
+    {
+      label: "FAO: One Health definition and principles",
+      href: "https://www.fao.org/one-health/news-detail/one-health-definition-and-principles/en",
+    },
   ],
   domains: [
     {

@@ -30,8 +30,12 @@ export function FocusAreasInteractive({ areas }: { areas: FocusArea[] }) {
                 onClick={() => setActive(index)}
               >
                 <span className="block text-sm text-[var(--color-primary)]">0{index + 1}</span>
-                <span className="mt-1 block text-3xl font-semibold tracking-[-0.04em]">{area.title}</span>
-                <span className="mt-2 block max-w-md text-[var(--color-slate)]">{area.summary}</span>
+                <span className="mt-1 block text-3xl font-semibold tracking-[-0.04em]">
+                  {area.title}
+                </span>
+                <span className="mt-2 block max-w-md text-[var(--color-slate)]">
+                  {area.summary}
+                </span>
               </button>
             ))}
           </div>

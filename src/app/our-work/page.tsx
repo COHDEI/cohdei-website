@@ -6,7 +6,8 @@ import { createMetadata } from "@/lib/seo/metadata";
 
 export const metadata = createMetadata({
   title: "Our Work",
-  description: "The four focus areas of COHDEI: human health, animal health, environmental health and community empowerment.",
+  description:
+    "The four focus areas of COHDEI: human health, animal health, environmental health and community empowerment.",
   path: "/our-work/",
 });
 
@@ -22,7 +23,10 @@ export default async function OurWorkPage() {
       />
       <section className="site-wrap grid gap-16 pb-24">
         {areas.map((area, index) => (
-          <article key={area.slug} className={`grid items-center gap-10 lg:grid-cols-2 ${index % 2 ? "lg:[&>div:first-child]:order-2" : ""}`}>
+          <article
+            key={area.slug}
+            className={`grid items-center gap-10 lg:grid-cols-2 ${index % 2 ? "lg:[&>div:first-child]:order-2" : ""}`}
+          >
             <div className="relative aspect-[4/3] overflow-hidden">
               <SiteImage image={area.image} />
             </div>
@@ -30,7 +34,10 @@ export default async function OurWorkPage() {
               <p className="label text-[var(--color-primary)]">0{index + 1}</p>
               <h2 className="display-section mt-3">{area.title}</h2>
               <p className="mt-5 max-w-xl text-[var(--color-slate)] body-lg">{area.summary}</p>
-              <Link href={`/our-work/${area.slug}/`} className="mt-6 inline-flex font-semibold text-[var(--color-primary)]">
+              <Link
+                href={`/our-work/${area.slug}/`}
+                className="mt-6 inline-flex font-semibold text-[var(--color-primary)]"
+              >
                 Explore {area.title}
               </Link>
             </div>

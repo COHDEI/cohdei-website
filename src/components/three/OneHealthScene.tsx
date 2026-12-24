@@ -1,7 +1,7 @@
 "use client";
 
 import { Canvas, useFrame } from "@react-three/fiber";
-import { useMemo, useRef } from "react";
+import { useRef } from "react";
 import type { Group, Mesh } from "three";
 
 function OrganicForm({
@@ -34,15 +34,9 @@ function OrganicForm({
 
 function Scene({ stage }: { stage: number }) {
   const group = useRef<Group>(null);
-  const positions = useMemo(
-    () =>
-      [
-        [-1.15, -0.15, 0],
-        [1.15, -0.15, 0],
-        [0, 1.05, -0.2],
-      ] as Array<[number, number, number]>,
-    [],
-  );
+  const humanPosition: [number, number, number] = [-1.15, -0.15, 0];
+  const animalPosition: [number, number, number] = [1.15, -0.15, 0];
+  const environmentPosition: [number, number, number] = [0, 1.05, -0.2];
 
   useFrame(() => {
     if (!group.current) return;
@@ -53,9 +47,9 @@ function Scene({ stage }: { stage: number }) {
     <group ref={group}>
       <ambientLight intensity={0.7} />
       <directionalLight position={[4, 6, 3]} intensity={1.15} />
-      <OrganicForm color="#1255D9" position={positions[0]} scale={1.15} active={stage === 1} />
-      <OrganicForm color="#2878FF" position={positions[1]} scale={1.15} active={stage === 2} />
-      <OrganicForm color="#72C4FA" position={positions[2]} scale={1.05} active={stage === 3} />
+      <OrganicForm color="#1255D9" position={humanPosition} scale={1.15} active={stage === 1} />
+      <OrganicForm color="#2878FF" position={animalPosition} scale={1.15} active={stage === 2} />
+      <OrganicForm color="#72C4FA" position={environmentPosition} scale={1.05} active={stage === 3} />
       <mesh>
         <sphereGeometry args={[0.16, 24, 24]} />
         <meshStandardMaterial color="#F2AB47" roughness={0.4} />

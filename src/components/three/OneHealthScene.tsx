@@ -47,9 +47,24 @@ function Scene({ stage }: { stage: number }) {
     <group ref={group}>
       <ambientLight intensity={0.7} />
       <directionalLight position={[4, 6, 3]} intensity={1.15} />
-      <OrganicForm color="#1255D9" position={humanPosition} scale={1.15} active={stage === 1} />
-      <OrganicForm color="#2878FF" position={animalPosition} scale={1.15} active={stage === 2} />
-      <OrganicForm color="#72C4FA" position={environmentPosition} scale={1.05} active={stage === 3} />
+      <OrganicForm
+        color="#1255D9"
+        position={humanPosition}
+        scale={1.15}
+        active={stage === 1}
+      />
+      <OrganicForm
+        color="#2878FF"
+        position={animalPosition}
+        scale={1.15}
+        active={stage === 2}
+      />
+      <OrganicForm
+        color="#72C4FA"
+        position={environmentPosition}
+        scale={1.05}
+        active={stage === 3}
+      />
       <mesh>
         <sphereGeometry args={[0.16, 24, 24]} />
         <meshStandardMaterial color="#F2AB47" roughness={0.4} />

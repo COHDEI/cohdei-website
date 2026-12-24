@@ -31,7 +31,7 @@ export default async function PartnershipsPage() {
         body="COHDEI intends to work with institutions that share a serious interest in community health, prevention and local capacity."
         image={{
           src: "/images/health/healthcare-rural-visit.jpg",
-          alt: "Health workers speaking with women and a child outside a rural home",
+          alt: "Health workers speaking with women and children outside a mud-brick home",
           width: 2400,
           height: 1600,
         }}
@@ -58,7 +58,7 @@ export default async function PartnershipsPage() {
           ) : (
             <p className="mt-4 text-[var(--color-slate)] body-lg">
               COHDEI welcomes institutions that want to support responsible community health work.
-              Partnership conversations begin through the organisation&apos;s confirmed channels.
+              Partnership conversations can begin through the Contact page.
             </p>
           )}
         </div>

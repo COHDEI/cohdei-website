@@ -10,7 +10,7 @@ export function SiteFooter({ items }: { items: NavItem[] }) {
         <div>
           <Logo variant="light" />
           <p className="mt-6 max-w-md text-white/75 body-lg">{siteConfig.purpose}</p>
-          <p className="mt-6 text-sm text-white/55">{siteConfig.name}</p>
+          <p className="mt-6 text-sm text-white/75">{siteConfig.name}</p>
         </div>
         <nav aria-label="Footer" className="grid grid-cols-2 gap-x-8 gap-y-3">
           {items.map((item) => (
@@ -27,7 +27,7 @@ export function SiteFooter({ items }: { items: NavItem[] }) {
         >
           COHDEI
         </p>
-        <p className="mt-6 text-sm text-white/50">© {new Date().getFullYear()} COHDEI</p>
+        <p className="mt-6 text-sm text-white/75">© {new Date().getFullYear()} COHDEI</p>
       </div>
     </footer>
   );

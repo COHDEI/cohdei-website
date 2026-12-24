@@ -88,7 +88,7 @@ export function HeroCinematic({ hero }: { hero: Hero }) {
             {hero.secondary.label}
           </TextLink>
         </div>
-        <p className="hero-scroll mt-12 text-sm tracking-[0.18em] text-white/60 uppercase">Scroll</p>
+        <p className="hero-scroll mt-12 text-sm tracking-[0.18em] text-white/80 uppercase">Scroll</p>
       </div>
     </section>
   );

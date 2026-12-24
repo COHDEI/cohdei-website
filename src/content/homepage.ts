@@ -12,6 +12,7 @@ export const homepageContent = {
       width: 2400,
       height: 1600,
       mobileSrc: "/images/editorial/woman-harvesting-grains.jpg",
+      mobileAlt: "A woman pouring grain from a basin onto a drying yard",
     },
   },
   challenge: {

@@ -24,7 +24,7 @@ export default async function VolunteerPage() {
         body="COHDEI is building a volunteer network for people who want to support community health with care, humility and practical skill."
         image={{
           src: "/images/health/kaduna-outreach.jpg",
-          alt: "A health worker checking a man's blood pressure during a community outreach visit",
+          alt: "A health worker checking an older man's blood pressure at outreach",
           width: 2400,
           height: 1600,
         }}
@@ -69,8 +69,8 @@ export default async function VolunteerPage() {
             </>
           ) : (
             <p className="mt-5 text-[var(--color-slate)] body-lg">
-              Volunteer registration is being established with care. This page sets out how people
-              can prepare to take part in the work.
+              COHDEI is preparing a careful volunteer pathway. This page sets out how people can
+              take part in the work.
             </p>
           )}
         </Reveal>

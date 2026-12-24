@@ -23,7 +23,7 @@ export const focusAreas: FocusArea[] = [
     ],
     image: {
       src: "/images/health/kaduna-clinician.jpg",
-      alt: "A clinician taking a woman's blood pressure during an outdoor health visit",
+      alt: "A clinician taking a man's blood pressure during an outdoor health visit",
       width: 2400,
       height: 1720,
     },
@@ -107,7 +107,7 @@ export const focusAreas: FocusArea[] = [
     ],
     image: {
       src: "/images/community/woman-harvesting-yams.jpg",
-      alt: "A woman seated outdoors holding yams in front of dense green foliage",
+      alt: "A woman seated outdoors preparing yams beside dense green foliage",
       width: 2400,
       height: 2015,
     },

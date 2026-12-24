@@ -1,4 +1,3 @@
-import { ImageReveal } from "@/components/motion/ImageReveal";
 import { SiteImage } from "@/components/media/SiteImage";
 import type { ImageAsset } from "@/content/types/content";
 

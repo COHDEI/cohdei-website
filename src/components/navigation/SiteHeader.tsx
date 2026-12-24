@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
@@ -16,10 +16,13 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
   const [scrolled, setScrolled] = useState(false);
   const menuId = useId();
   const closeRef = useRef<HTMLButtonElement>(null);
-  const setOpen = (value: boolean | ((current: boolean) => boolean)) => {
-    const next = typeof value === "function" ? value(open) : value;
-    setOpenPath(next ? pathname : null);
-  };
+  const setOpen = useCallback(
+    (value: boolean | ((current: boolean) => boolean)) => {
+      const next = typeof value === "function" ? value(open) : value;
+      setOpenPath(next ? pathname : null);
+    },
+    [open, pathname],
+  );
   const cinematic =
     pathname === "/" ||
     pathname === "/about/" ||
@@ -49,7 +52,7 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
       document.body.style.overflow = previous;
       window.removeEventListener("keydown", onKey);
     };
-  }, [open]);
+  }, [open, setOpen]);
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(href);
 

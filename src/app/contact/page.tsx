@@ -22,7 +22,7 @@ export default async function ContactPage() {
         body={content.intro}
         image={{
           src: "/images/community/village-gathering.jpg",
-          alt: "Community members gathered together in a village setting",
+          alt: "Children and a young man standing together in a village street",
           width: 2400,
           height: 3200,
         }}

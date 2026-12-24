@@ -6,6 +6,7 @@ import {
   AdditiveBlending,
   BackSide,
   Color,
+  LinearSRGBColorSpace,
   ShaderMaterial,
   SRGBColorSpace,
   TextureLoader,
@@ -17,6 +18,13 @@ import {
 import { EarthFallback } from "@/components/three/EarthFallback";
 
 const AFRICA_YAW = -0.42;
+
+function prepareTexture(source: Texture, colorSpace: Texture["colorSpace"]) {
+  const texture = source.clone();
+  texture.colorSpace = colorSpace;
+  texture.needsUpdate = true;
+  return texture;
+}
 
 const atmosphereVertex = `
 varying vec3 vNormal;
@@ -103,18 +111,25 @@ function Globe({
   const clouds = useRef<Mesh>(null);
   const dragging = useRef(false);
   const dragYaw = useRef(0);
-  const colorMap = useLoader(
+  const loadedColor = useLoader(
     TextureLoader,
     mobile ? "/earth/earth-color-2k.jpg" : "/earth/earth-color-4k.jpg",
   );
-  const bumpMap = useLoader(TextureLoader, "/earth/earth-bump.jpg");
-  const cloudMap = useLoader(TextureLoader, "/earth/earth-clouds.png");
+  const loadedBump = useLoader(TextureLoader, "/earth/earth-bump.jpg");
+  const loadedClouds = useLoader(TextureLoader, "/earth/earth-clouds.png");
+  const colorMap = useMemo(() => prepareTexture(loadedColor, SRGBColorSpace), [loadedColor]);
+  const bumpMap = useMemo(() => prepareTexture(loadedBump, LinearSRGBColorSpace), [loadedBump]);
+  const cloudMap = useMemo(() => prepareTexture(loadedClouds, SRGBColorSpace), [loadedClouds]);
   const { gl } = useThree();
 
-  useEffect(() => {
-    colorMap.colorSpace = SRGBColorSpace;
-    if (nightMap) nightMap.colorSpace = SRGBColorSpace;
-  }, [colorMap, nightMap]);
+  useEffect(
+    () => () => {
+      colorMap.dispose();
+      bumpMap.dispose();
+      cloudMap.dispose();
+    },
+    [bumpMap, cloudMap, colorMap],
+  );
 
   const material = useMemo(
     () =>
@@ -218,7 +233,10 @@ export default function EarthScene({
     const loader = new TextureLoader();
     loader.load(
       "/earth/earth-night.jpg",
-      (texture) => setNightMap(texture),
+      (texture) => {
+        texture.colorSpace = SRGBColorSpace;
+        setNightMap(texture);
+      },
       undefined,
       () => setNightMap(null),
     );

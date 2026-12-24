@@ -9,7 +9,7 @@ export const aboutContent = {
     "The organisation is building its institutional structure, volunteer network, operational capacity and public identity, with a long-term commitment to responsible community health work.",
   image: {
     src: "/images/health/healthcare-rural-visit.jpg",
-    alt: "Health workers speaking with women and a child outside a rural home",
+    alt: "Health workers speaking with women and children outside a mud-brick home",
     width: 2400,
     height: 1600,
   },

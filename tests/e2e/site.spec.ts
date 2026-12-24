@@ -36,12 +36,16 @@ test.describe("public routes", () => {
   test("homepage presents the Earth fallback when WebGL is unavailable", async ({ page }) => {
     await page.addInitScript(() => {
       const original = HTMLCanvasElement.prototype.getContext;
-      HTMLCanvasElement.prototype.getContext = function getContext(type, ...args) {
-        if (type === "webgl" || type === "webgl2" || type === "experimental-webgl") {
+      HTMLCanvasElement.prototype.getContext = function getContext(
+        this: HTMLCanvasElement,
+        contextId: string,
+        options?: unknown,
+      ) {
+        if (contextId === "webgl" || contextId === "webgl2" || contextId === "experimental-webgl") {
           return null;
         }
-        return original.call(this, type, ...args);
-      };
+        return original.call(this, contextId as "2d", options as CanvasRenderingContext2DSettings);
+      } as typeof HTMLCanvasElement.prototype.getContext;
     });
     await page.goto("/");
     await page.locator("#one-health-heading").scrollIntoViewIfNeeded();

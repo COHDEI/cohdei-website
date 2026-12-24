@@ -120,7 +120,7 @@ export function OneHealthExperience() {
                 aria-selected={stage === index}
                 aria-controls="one-health-panel"
                 className={`flex min-h-11 items-center gap-4 text-left text-sm tracking-[0.08em] uppercase ${
-                  stage === index ? "text-white" : "text-white/45 hover:text-white/80"
+                  stage === index ? "text-white" : "text-white/75 hover:text-white"
                 }`}
                 onClick={() => goTo(index)}
               >
@@ -140,6 +140,7 @@ export function OneHealthExperience() {
         <div
           id="one-health-panel"
           role="tabpanel"
+          aria-labelledby={`one-health-tab-${current.id}`}
           className="relative mx-auto h-[22rem] w-full max-w-[36rem] md:h-[36rem]"
         >
           {useScene ? (

@@ -1,28 +1,17 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+
+let lastPathname: string | null = null;
 
 export function PageTransition({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const [visible, setVisible] = useState(false);
-  const first = useRef(true);
-
-  useEffect(() => {
-    if (first.current) {
-      first.current = false;
-      return;
-    }
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return;
-    setVisible(true);
-    const timer = window.setTimeout(() => setVisible(false), 420);
-    return () => window.clearTimeout(timer);
-  }, [pathname]);
+  const showCurtain = lastPathname !== null && lastPathname !== pathname;
+  lastPathname = pathname;
 
   return (
     <>
-      <div className={`page-curtain ${visible ? "is-active" : ""}`} aria-hidden="true" />
+      {showCurtain ? <div className="page-curtain is-active" aria-hidden="true" /> : null}
       <div key={pathname} className="page-enter">
         {children}
       </div>

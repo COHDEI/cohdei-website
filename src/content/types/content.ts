@@ -6,6 +6,7 @@ export type ImageAsset = {
   width: number;
   height: number;
   mobileSrc?: string;
+  mobileAlt?: string;
 };
 
 export type NavItem = {

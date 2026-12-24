@@ -24,9 +24,9 @@ export default async function OurWorkPage() {
         body="COHDEI's intended work spans human health, animal health, environmental health and community empowerment."
         image={{
           src: "/images/community/village-gathering.jpg",
-          alt: "Community members gathered together in a village setting",
+          alt: "Children and a young man standing together in a village street",
           width: 2400,
-          height: 1600,
+          height: 3200,
         }}
       />
       <section className="site-wrap grid gap-20 py-24">

@@ -6,10 +6,10 @@ export const aboutContent = {
   communities:
     "Our primary attention is on underserved, neglected, rural and hard-to-reach communities. We intend to work directly with communities, strengthen local capacity and support vulnerable populations through meaningful interventions.",
   direction:
-    "The organisation is building its institutional structure, volunteer network, operational capacity and public identity. Programme names, leadership information and formal statements will be published when they are approved.",
+    "The organisation is building its institutional structure, volunteer network, operational capacity and public identity, with a long-term commitment to responsible community health work.",
   image: {
     src: "/images/health/healthcare-rural-visit.jpg",
-    alt: "Health workers speaking with residents outside a rural home",
+    alt: "Health workers speaking with women and a child outside a rural home",
     width: 2400,
     height: 1600,
   },

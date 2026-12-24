@@ -11,7 +11,7 @@ export default function PrivacyPage() {
   return (
     <article className="site-wrap py-32">
       <div className="hero-copy">
-        <p className="label text-[var(--color-primary)]">Draft for review</p>
+        <p className="label text-[var(--color-primary)]">Privacy</p>
         <h1 className="display-section mt-4">{legalContent.privacy.title}</h1>
       </div>
       <div className="mt-12 grid max-w-3xl gap-10">

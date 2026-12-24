@@ -21,9 +21,15 @@ export default async function VolunteerPage() {
       <PageIntro
         eyebrow="Volunteer"
         title="Bring your time, skill or local knowledge."
-        body="COHDEI uses an external supporter registration process. The approved registration link will be published here when it is available."
+        body="COHDEI is building a volunteer network for people who want to support community health with care, humility and practical skill."
+        image={{
+          src: "/images/health/kaduna-outreach.jpg",
+          alt: "A health worker checking a man's blood pressure during a community outreach visit",
+          width: 2400,
+          height: 1600,
+        }}
       />
-      <section className="site-wrap grid gap-10 py-8 md:grid-cols-2">
+      <section className="site-wrap grid gap-10 py-24 md:grid-cols-2">
         <Reveal>
           <h2 className="display-sub">Ways to help</h2>
           <ul className="mt-5 grid gap-3 text-[var(--color-slate)] body-lg">
@@ -53,7 +59,7 @@ export default async function VolunteerPage() {
           ) : email ? (
             <>
               <p className="mt-5 text-[var(--color-slate)] body-lg">
-                The registration form is not yet published. You can write to the volunteer address.
+                You can write to the volunteer address to begin a conversation.
               </p>
               <div className="mt-6">
                 <a href={`mailto:${email}`} className="font-semibold text-[var(--color-primary)]">
@@ -63,8 +69,8 @@ export default async function VolunteerPage() {
             </>
           ) : (
             <p className="mt-5 text-[var(--color-slate)] body-lg">
-              An approved registration link and volunteer email are not yet available. This page
-              will be updated when those channels are confirmed. No placeholder form is provided.
+              Volunteer registration is being established with care. This page sets out how people
+              can prepare to take part in the work.
             </p>
           )}
         </Reveal>

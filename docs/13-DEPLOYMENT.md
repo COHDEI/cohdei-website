@@ -2,6 +2,8 @@
 
 Preferred host: Cloudflare Pages, serving the `out/` directory.
 
+Build steps: `pnpm install --frozen-lockfile`, then `pnpm build`. The `prebuild` script generates brand rasters and prepares Earth textures.
+
 Do not change DNS, MX, SPF, DKIM or DMARC without authorisation.
 
 Environment variables:

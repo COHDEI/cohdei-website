@@ -18,12 +18,12 @@ export default function GetInvolvedPage() {
         body="COHDEI is building a volunteer network and institutional relationships. There are practical ways to take part, even at this foundation stage."
         image={{
           src: "/images/editorial/woman-harvesting-tea-taraba.jpg",
-          alt: "A woman working in a green agricultural field",
+          alt: "A woman harvesting leaves in a green field",
           width: 2400,
           height: 1600,
         }}
       />
-      <section className="site-wrap grid gap-12 py-12 md:grid-cols-3">
+      <section className="site-wrap grid gap-12 py-24 md:grid-cols-3">
         <Reveal>
           <h2 className="display-sub">Volunteer</h2>
           <p className="mt-4 text-[var(--color-slate)]">

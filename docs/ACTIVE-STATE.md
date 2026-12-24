@@ -1,10 +1,9 @@
 # Active state
 
-- Phase: radius and motion refinement
-- Branch: `feat/radius-and-motion`
-- Objective: add professional radius and make site motion visible
-- Last completed: V1 merged to main
+- Phase: premium redesign verification
+- Branch: `feat/cohdei-premium-redesign`
+- Objective: deliver the creative redesign from the current master prompt
+- Last completed: brand, homepage, Earth, internal pages, copy and CI visual review expansion
 - Blockers: none
-- Bugs: none recorded
 - CI: pending this branch
-- Next: push, open pull request, verify GitHub Actions
+- Next: push, open pull request, inspect screenshot and motion artifacts, correct visual issues

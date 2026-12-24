@@ -29,7 +29,7 @@ export default async function FocusAreaPage({ params }: { params: Promise<{ slug
   return (
     <>
       <PageIntro eyebrow="Our Work" title={area.title} body={area.summary} image={area.image} />
-      <section className="site-wrap grid gap-12 py-12 md:grid-cols-2">
+      <section className="site-wrap grid gap-12 py-24 md:grid-cols-2">
         <Reveal>
           <h2 className="display-sub">The challenge</h2>
           <p className="mt-4 text-[var(--color-slate)] body-lg">{area.challenge}</p>
@@ -39,7 +39,7 @@ export default async function FocusAreaPage({ params }: { params: Promise<{ slug
           <p className="mt-4 text-[var(--color-slate)] body-lg">{area.whyItMatters}</p>
         </Reveal>
       </section>
-      <section className="bg-[var(--color-soft)] py-20">
+      <section className="bg-[var(--color-soft)] py-24">
         <div className="site-wrap grid gap-12 md:grid-cols-2">
           <Reveal>
             <h2 className="display-sub">Intended approach</h2>
@@ -63,7 +63,7 @@ export default async function FocusAreaPage({ params }: { params: Promise<{ slug
           </Reveal>
         </div>
       </section>
-      <Reveal className="site-wrap py-20">
+      <Reveal className="site-wrap py-24">
         <h2 className="display-section">Take part in this work</h2>
         <p className="mt-4 max-w-2xl text-[var(--color-slate)] body-lg">
           Volunteers and partners can help COHDEI prepare responsible community programmes.

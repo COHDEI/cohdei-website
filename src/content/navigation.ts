@@ -2,7 +2,7 @@ import { featureFlags } from "@/config/features";
 import type { NavItem } from "@/content/types/content";
 
 export const primaryNavigation: NavItem[] = [
-  { label: "About Us", href: "/about/" },
+  { label: "About", href: "/about/" },
   { label: "One Health", href: "/one-health/" },
   {
     label: "Our Work",
@@ -15,12 +15,11 @@ export const primaryNavigation: NavItem[] = [
     ],
   },
   ...(featureFlags.storiesEnabled ? [{ label: "Stories", href: "/stories/" }] : []),
-  { label: "Get Involved", href: "/get-involved/" },
   { label: "Contact", href: "/contact/" },
 ];
 
 export const footerNavigation: NavItem[] = [
-  { label: "About Us", href: "/about/" },
+  { label: "About", href: "/about/" },
   { label: "One Health", href: "/one-health/" },
   { label: "Our Work", href: "/our-work/" },
   { label: "Get Involved", href: "/get-involved/" },

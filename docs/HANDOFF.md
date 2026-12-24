@@ -1,9 +1,7 @@
 # Handoff
 
-The V1 website is on `main` as a static Next.js application. Public pages cover the organisation story, One Health, four focus areas, participation and legal drafts.
+`main` contains the first public site. The redesign lives on `feat/cohdei-premium-redesign`.
 
-Projects, stories and media stay unpublished until verified records exist. Contact emails and the Kobo URL remain unset.
+The redesign replaces the crescent logo, rebuilds the homepage, introduces a realistic Earth, and removes internal development language from public pages.
 
-The current branch `feat/radius-and-motion` adds professional border radius and visible motion. Do not merge without authorisation.
-
-Next steps: verify GitHub Actions on the pull request, review screenshots, and correct any failures.
+Do not merge without authorisation. Verify GitHub Actions and inspect screenshot artifacts before review.

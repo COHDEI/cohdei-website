@@ -3,12 +3,12 @@ export const homepageContent = {
     eyebrow: "Community One Health Development Empowerment Initiative",
     title: "Health begins with connection.",
     support:
-      "We bring people, animals and the environment into one approach to community health, reaching communities too often overlooked.",
+      "Connecting human, animal and environmental health to strengthen communities too often overlooked.",
     primary: { label: "Explore our work", href: "/our-work/" },
     secondary: { label: "Get involved", href: "/get-involved/" },
     image: {
       src: "/images/hero/hero-farmer-cattle.jpg",
-      alt: "A farmer among cattle in a rural field",
+      alt: "A woman crouching with peppers in a green field while cattle graze behind her",
       width: 2400,
       height: 1600,
       mobileSrc: "/images/editorial/woman-harvesting-grains.jpg",
@@ -16,7 +16,7 @@ export const homepageContent = {
   },
   challenge: {
     title: "Where you live should never determine your chance to thrive.",
-    body: "COHDEI exists for underserved, neglected, rural and hard-to-reach communities. Access to essential services, health education and development opportunities is still uneven. Our work begins with that reality.",
+    body: "COHDEI focuses on rural and underserved communities, where access to essential health services remains limited.",
     image: {
       src: "/images/community/aerial-village-kaduna.jpg",
       alt: "An aerial view of a rural village and surrounding farmland",
@@ -32,45 +32,44 @@ export const homepageContent = {
   },
   oneHealth: {
     title: "One world. One health.",
-    intro:
-      "Human health, animal health and environmental health are closely linked. COHDEI treats them as one living system.",
+    intro: "The health of people, animals and the environment is deeply connected.",
     stages: [
       {
-        id: "system",
-        label: "The system",
+        id: "world",
+        label: "One world",
         title: "One world. One health.",
-        body: "People, animals and the environment share the same communities, water, food and air. Lasting health work has to hold those relationships together.",
+        body: "The health of people, animals and the environment is deeply connected.",
       },
       {
         id: "human",
         label: "Human health",
         title: "Community health and resilience",
-        body: "We focus on education, prevention and stronger community health systems, especially where services and information remain difficult to reach.",
+        body: "We focus on education, prevention and stronger community health systems, especially where services remain difficult to reach.",
       },
       {
         id: "animal",
         label: "Animal health",
         title: "Shared lives, shared risks",
-        body: "Where families live and work with animals, animal wellbeing and human wellbeing meet every day. Prevention starts with that connection.",
+        body: "Where families live and work with animals, animal wellbeing and human wellbeing meet every day.",
       },
       {
         id: "environment",
         label: "Environmental health",
         title: "The conditions around us",
-        body: "Water, sanitation, land and housing shape whether communities can stay well. Environmental health is part of the same story.",
+        body: "Water, sanitation, land and housing shape whether communities can stay well.",
       },
       {
         id: "together",
-        label: "Together",
-        title: "An integrated approach",
-        body: "COHDEI intends to work across these domains with communities, local leaders and relevant professionals, building capacity that can last.",
+        label: "Connected system",
+        title: "Protecting one means caring for all.",
+        body: "COHDEI intends to work across these domains with communities, local leaders and relevant professionals.",
       },
     ],
-    cta: { label: "Understand One Health", href: "/one-health/" },
+    cta: { label: "Discover One Health", href: "/one-health/" },
   },
   approach: {
     title: "How we intend to work",
-    intro: "This is the organisation's proposed community engagement approach.",
+    intro: "Our proposed approach begins with listening, then builds practical work with communities.",
     steps: [
       {
         title: "Listen to communities",
@@ -86,7 +85,7 @@ export const homepageContent = {
       },
       {
         title: "Develop interventions",
-        body: "Shape practical responses that fit the community, not a generic template.",
+        body: "Shape practical responses that fit the community.",
       },
       {
         title: "Strengthen capacity",
@@ -100,17 +99,17 @@ export const homepageContent = {
   },
   communities: {
     title: "The communities we intend to serve",
-    body: "COHDEI is in its foundation stage. Verified field activities will be published here when they exist. Until then, this is the work we are preparing to do: walking with rural, underserved and hard-to-reach communities, and documenting that work with care.",
+    body: "Our focus is on rural, underserved and hard-to-reach communities. We are building the relationships and capacity needed to work alongside them with care.",
     image: {
       src: "/images/community/market-katsina.jpg",
-      alt: "A woman speaking at a community market gathering",
+      alt: "A woman speaking and holding a shoe at an outdoor community market",
       width: 2400,
       height: 4265,
     },
   },
   accountability: {
     title: "Accountable from the beginning",
-    body: "We will not publish impact figures, partnerships or programme results until they are verified. Credibility is built by accurate records, not by invented numbers.",
+    body: "We are committed to documenting our work, listening to communities and sharing our progress openly.",
   },
   involved: {
     title: "Better health starts with people who show up.",
@@ -127,7 +126,7 @@ export const homepageContent = {
       },
       {
         title: "Partner with COHDEI",
-        body: "Institutions and organisations can explore collaboration once official channels are confirmed.",
+        body: "Institutions and organisations can explore collaboration with us.",
         href: "/get-involved/partnerships/",
       },
     ],

@@ -27,6 +27,34 @@ test.describe("public routes", () => {
     });
   }
 
+  test("homepage presents the Earth experience", async ({ page }) => {
+    await page.goto("/");
+    await page.locator("#one-health-heading").scrollIntoViewIfNeeded();
+    await expect(page.locator('[data-earth="webgl"] canvas')).toBeVisible({ timeout: 12000 });
+  });
+
+  test("homepage presents the Earth fallback when WebGL is unavailable", async ({ page }) => {
+    await page.addInitScript(() => {
+      const original = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function getContext(type, ...args) {
+        if (type === "webgl" || type === "webgl2" || type === "experimental-webgl") {
+          return null;
+        }
+        return original.call(this, type, ...args);
+      };
+    });
+    await page.goto("/");
+    await page.locator("#one-health-heading").scrollIntoViewIfNeeded();
+    await expect(page.locator('[data-earth="fallback"]')).toBeVisible({ timeout: 8000 });
+  });
+
+  test("reduced motion keeps the Earth fallback available", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    await page.locator("#one-health-heading").scrollIntoViewIfNeeded();
+    await expect(page.locator('[data-earth="fallback"]')).toBeVisible({ timeout: 8000 });
+  });
+
   test("unpublished collections stay unavailable", async ({ page }) => {
     const projects = await page.goto("/projects/");
     expect(projects?.status()).toBe(404);

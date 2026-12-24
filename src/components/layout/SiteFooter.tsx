@@ -5,7 +5,7 @@ import type { NavItem } from "@/content/types/content";
 
 export function SiteFooter({ items }: { items: NavItem[] }) {
   return (
-    <footer className="bg-[var(--color-midnight)] text-white">
+    <footer className="bg-[var(--color-midnight)] text-white" data-section="footer">
       <div className="site-wrap grid gap-12 py-16 md:grid-cols-[1.3fr_1fr] md:py-24">
         <div>
           <Logo variant="light" />

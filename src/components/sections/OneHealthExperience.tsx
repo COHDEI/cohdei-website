@@ -1,68 +1,132 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PrimaryAction } from "@/components/buttons/TextLink";
+import { EarthErrorBoundary } from "@/components/three/EarthErrorBoundary";
+import { EarthFallback } from "@/components/three/EarthFallback";
 import { homepageContent } from "@/content/homepage";
+import { useIsMobile } from "@/hooks/useIsMobile";
+import { useNearViewport } from "@/hooks/useNearViewport";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { useWebGLSupport } from "@/hooks/useWebGLSupport";
 
-const OneHealthScene = dynamic(() => import("@/components/three/OneHealthScene"), {
+gsap.registerPlugin(ScrollTrigger);
+
+const EarthScene = dynamic(() => import("@/components/three/EarthScene"), {
   ssr: false,
-  loading: () => (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src="/illustrations/one-health-fallback.svg"
-      alt=""
-      className="h-full w-full object-cover"
-    />
-  ),
+  loading: () => <EarthFallback />,
 });
-
-function subscribe() {
-  return () => undefined;
-}
-
-function getWebglSnapshot() {
-  try {
-    const canvas = document.createElement("canvas");
-    return Boolean(canvas.getContext("webgl"));
-  } catch {
-    return false;
-  }
-}
 
 export function OneHealthExperience() {
   const stages = homepageContent.oneHealth.stages;
+  const sectionRef = useRef<HTMLElement>(null);
+  const progressRef = useRef(0);
   const [stage, setStage] = useState(0);
-  const webgl = useSyncExternalStore(subscribe, getWebglSnapshot, () => false);
+  const [active, setActive] = useState(true);
+  const webgl = useWebGLSupport();
+  const reduced = useReducedMotion();
+  const mobile = useIsMobile();
+  const near = useNearViewport(sectionRef);
   const current = stages[stage] ?? stages[0];
+  const useScene = webgl && !reduced && near;
 
-  const buttons = useMemo(() => stages.map((item, index) => ({ ...item, index })), [stages]);
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => setActive(Boolean(entries[0]?.isIntersecting)),
+      { threshold: 0.12 },
+    );
+    observer.observe(section);
+
+    if (mobile || reduced) {
+      return () => observer.disconnect();
+    }
+
+    const trigger = ScrollTrigger.create({
+      trigger: section,
+      start: "top top",
+      end: "bottom bottom",
+      scrub: true,
+      onUpdate: (self) => {
+        progressRef.current = self.progress;
+        const next = Math.min(stages.length - 1, Math.floor(self.progress * stages.length));
+        setStage((value) => (value === next ? value : next));
+      },
+    });
+
+    return () => {
+      observer.disconnect();
+      trigger.kill();
+    };
+  }, [mobile, reduced, stages.length]);
+
+  const goTo = (index: number) => {
+    setStage(index);
+    progressRef.current = index / Math.max(1, stages.length - 1);
+    const section = sectionRef.current;
+    if (!section || mobile || reduced) return;
+    const top =
+      section.offsetTop + (index / stages.length) * (section.offsetHeight - window.innerHeight);
+    window.scrollTo({ top, behavior: "smooth" });
+  };
+
+  const onKey = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+      event.preventDefault();
+      goTo((stage + 1) % stages.length);
+    }
+    if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+      event.preventDefault();
+      goTo((stage - 1 + stages.length) % stages.length);
+    }
+  };
 
   return (
-    <section className="bg-[var(--color-midnight)] text-white" aria-labelledby="one-health-heading">
-      <div className="site-wrap grid min-h-[100dvh] items-center gap-10 py-24 lg:grid-cols-[1.05fr_0.95fr]">
+    <section
+      ref={sectionRef}
+      className={`bg-[var(--color-midnight)] text-white ${
+        mobile || reduced ? "" : "one-health-scroll"
+      }`}
+      aria-labelledby="one-health-heading"
+      data-section="one-health"
+      data-earth-stage={stage}
+    >
+      <div
+        className="one-health-panel site-wrap grid min-h-[100dvh] items-center gap-10 py-20 lg:grid-cols-[0.9fr_1.1fr]"
+      >
         <div>
           <p className="label text-[var(--color-sky)]">One Health</p>
-          <div key={current.id} className="stage-copy">
-            <h2 id="one-health-heading" className="display-section mt-4">
-              {current.title}
-            </h2>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/75">{current.body}</p>
-          </div>
-          <div className="mt-8 flex flex-wrap gap-2" role="tablist" aria-label="One Health stages">
-            {buttons.map((item) => (
+          <h2 id="one-health-heading" className="display-section mt-4">
+            {current.title}
+          </h2>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/75">{current.body}</p>
+          <div
+            className="mt-10 flex flex-col gap-3"
+            role="tablist"
+            aria-label="One Health chapters"
+            onKeyDown={onKey}
+          >
+            {stages.map((item, index) => (
               <button
                 key={item.id}
                 type="button"
                 role="tab"
-                aria-selected={stage === item.index}
-                className={`min-h-11 rounded-[var(--radius-md)] px-4 text-sm transition-colors duration-300 ${
-                  stage === item.index
-                    ? "bg-white text-[var(--color-midnight)]"
-                    : "bg-white/8 text-white hover:bg-white/15"
+                id={`one-health-tab-${item.id}`}
+                aria-selected={stage === index}
+                aria-controls="one-health-panel"
+                className={`flex min-h-11 items-center gap-4 text-left text-sm tracking-[0.08em] uppercase ${
+                  stage === index ? "text-white" : "text-white/45 hover:text-white/80"
                 }`}
-                onClick={() => setStage(item.index)}
+                onClick={() => goTo(index)}
               >
+                <span
+                  className={`h-px w-10 ${stage === index ? "bg-[var(--color-sky)]" : "bg-white/20"}`}
+                />
                 {item.label}
               </button>
             ))}
@@ -74,18 +138,21 @@ export function OneHealthExperience() {
           </div>
         </div>
         <div
-          className="media-frame relative h-[22rem] overflow-hidden md:h-[32rem]"
-          aria-hidden="true"
+          id="one-health-panel"
+          role="tabpanel"
+          className="relative mx-auto h-[22rem] w-full max-w-[36rem] md:h-[36rem]"
         >
-          {webgl ? (
-            <OneHealthScene stage={stage} />
+          {useScene ? (
+            <EarthErrorBoundary>
+              <EarthScene
+                progressRef={progressRef}
+                reduced={reduced}
+                mobile={mobile}
+                active={active}
+              />
+            </EarthErrorBoundary>
           ) : (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src="/illustrations/one-health-fallback.svg"
-              alt=""
-              className="h-full w-full object-cover"
-            />
+            <EarthFallback />
           )}
         </div>
       </div>

@@ -1,6 +1,6 @@
-import Link from "next/link";
 import { PageIntro } from "@/components/editorial/PageIntro";
 import { SiteImage } from "@/components/media/SiteImage";
+import { TextLink } from "@/components/buttons/TextLink";
 import { ImageReveal } from "@/components/motion/ImageReveal";
 import { Reveal } from "@/components/motion/Reveal";
 import { contentRepository } from "@/content/repositories/content-repository";
@@ -21,28 +21,28 @@ export default async function OurWorkPage() {
       <PageIntro
         eyebrow="Our Work"
         title="Four connected areas of community health."
-        body="COHDEI's intended work spans human health, animal health, environmental health and community empowerment. Each area has its own page."
+        body="COHDEI's intended work spans human health, animal health, environmental health and community empowerment."
+        image={{
+          src: "/images/community/village-gathering.jpg",
+          alt: "Community members gathered together in a village setting",
+          width: 2400,
+          height: 1600,
+        }}
       />
-      <section className="site-wrap grid gap-16 pb-24">
+      <section className="site-wrap grid gap-20 py-24">
         {areas.map((area, index) => (
-          <article
-            key={area.slug}
-            className={`grid items-center gap-10 lg:grid-cols-2 ${index % 2 ? "lg:[&>div:first-child]:order-2" : ""}`}
-          >
-            <ImageReveal className="relative aspect-[4/3]">
-              <SiteImage image={area.image} />
-            </ImageReveal>
+          <article key={area.slug} className="grid items-end gap-10 lg:grid-cols-[0.9fr_1.1fr]">
             <Reveal>
               <p className="label text-[var(--color-primary)]">0{index + 1}</p>
               <h2 className="display-section mt-3">{area.title}</h2>
               <p className="mt-5 max-w-xl text-[var(--color-slate)] body-lg">{area.summary}</p>
-              <Link
-                href={`/our-work/${area.slug}/`}
-                className="mt-6 inline-flex font-semibold text-[var(--color-primary)]"
-              >
-                Explore {area.title}
-              </Link>
+              <div className="mt-6">
+                <TextLink href={`/our-work/${area.slug}/`}>Explore {area.title}</TextLink>
+              </div>
             </Reveal>
+            <ImageReveal className="relative aspect-[5/4]">
+              <SiteImage image={area.image} />
+            </ImageReveal>
           </article>
         ))}
       </section>

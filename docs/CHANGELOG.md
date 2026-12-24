@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-25
+
+- Began the premium redesign: new Community Emblem identity, cinematic homepage, realistic Earth visualisation, and public copy without internal development notes.
+- Extended the redesign with GSAP hero choreography, scroll-linked Earth chapters, cinematic internal page openings, and expanded visual review coverage.
+
 ## 2026-12-24
 
 - Created the COHDEI website foundation, brand assets, content layer, public pages, motion system and CI workflows.

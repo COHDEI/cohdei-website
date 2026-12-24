@@ -24,3 +24,13 @@ Public pages do not display image sources. This register is internal.
 | `/images/hero/hero-community-portrait.jpg`          | https://www.pexels.com/photo/vibrant-community-gathering-in-nigerian-village-38226080/          | unique bash Creative  | Pexels  | Yes          |
 
 `/images/environment/countryside-farmland.jpg` was downloaded and then excluded because the landscape is not geographically consistent with the rest of the set.
+
+## Earth textures
+
+| File | Source | Licence | Notes |
+| --- | --- | --- | --- |
+| `/earth/earth-color-2k.jpg` | NASA Blue Marble Next Generation, topography and bathymetry | NASA Earth Observatory imagery, generally not subject to US copyright | Prepared in GitHub Actions. No NASA insignia. No endorsement implied. |
+| `/earth/earth-color-4k.jpg` | Same as above | Same | Desktop texture |
+| `/earth/earth-bump.jpg` | Derived from the NASA colour map | Same | Relief approximation |
+| `/earth/earth-clouds.png` | NASA cloud composite | Same | Independent cloud layer |
+| `/earth/earth-fallback.jpg` | Derived from the NASA colour map | Same | Static fallback composition |

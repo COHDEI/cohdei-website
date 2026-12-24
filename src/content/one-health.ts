@@ -1,7 +1,7 @@
 export const oneHealthContent = {
   title: "One Health",
   definition:
-    "One Health is an integrated, unifying approach that aims to sustainably balance and optimize the health of people, animals and ecosystems. It recognizes that the health of humans, domestic and wild animals, plants, and the wider environment are closely linked and interdependent.",
+    "One Health is an integrated approach that aims to sustainably balance the health of people, animals and ecosystems. It recognises that the health of humans, animals, plants and the wider environment are closely linked.",
   sourceNote:
     "This definition follows the One Health High-Level Expert Panel text supported by WHO, FAO, UNEP and WOAH.",
   sources: [
@@ -32,7 +32,7 @@ export const oneHealthContent = {
     "COHDEI intends to apply One Health at community level: listening first, connecting relevant disciplines, and supporting prevention and resilience in places that are often overlooked. This page is educational. It is not individual medical advice.",
   image: {
     src: "/images/hero/hero-farmer-cattle.jpg",
-    alt: "A farmer with cattle in a shared rural landscape",
+    alt: "A woman crouching with peppers in a green field while cattle graze behind her",
     width: 2400,
     height: 1600,
   },

@@ -85,7 +85,7 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
                           key={child.href}
                           href={child.href}
                           onClick={() => setOpen(false)}
-                          className="text-lg text-white/75"
+                          className="text-lg text-white/90"
                           style={{ animationDelay: `${index * 60 + childIndex * 40 + 80}ms` }}
                         >
                           {child.label}

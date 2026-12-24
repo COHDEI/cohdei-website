@@ -102,7 +102,7 @@ export function OneHealthExperience() {
           <h2 id="one-health-heading" className="display-section mt-4">
             {current.title}
           </h2>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/75">{current.body}</p>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/90">{current.body}</p>
           <div
             className="mt-10 flex flex-col gap-3"
             role="tablist"
@@ -118,7 +118,7 @@ export function OneHealthExperience() {
                 aria-selected={stage === index}
                 aria-controls="one-health-panel"
                 className={`flex min-h-11 items-center gap-4 text-left text-sm tracking-[0.08em] uppercase ${
-                  stage === index ? "text-white" : "text-white/75 hover:text-white"
+                  stage === index ? "text-white" : "text-white/90 hover:text-white"
                 }`}
                 onClick={() => goTo(index)}
               >

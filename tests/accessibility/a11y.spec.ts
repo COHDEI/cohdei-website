@@ -2,8 +2,9 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 test("homepage has no serious accessibility violations", async ({ page }) => {
-  await page.goto("/");
-  await page.waitForTimeout(1200);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/", { waitUntil: "networkidle" });
+  await page.waitForTimeout(400);
   await page.evaluate(async () => {
     const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
     const height = document.body.scrollHeight;

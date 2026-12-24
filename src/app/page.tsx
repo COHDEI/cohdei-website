@@ -81,7 +81,7 @@ export default async function HomePage() {
               {homepage.involved.pathways.map((pathway) => (
                 <div key={pathway.title}>
                   <h3 className="text-2xl font-semibold tracking-[-0.03em]">{pathway.title}</h3>
-                  <p className="mt-2 max-w-md text-white/75">{pathway.body}</p>
+                  <p className="mt-2 max-w-md text-white/90">{pathway.body}</p>
                   <div className="mt-3">
                     <TextLink href={pathway.href} tone="light">
                       Continue

@@ -11,17 +11,17 @@ Audit date: 2026-12-25. Source: repository `main` at `0ba928a` and the live site
 
 ## Weaknesses
 
-| Issue | Affected area | Correction | Priority |
-| --- | --- | --- | --- |
-| Nested crescent logo does not communicate One Health | `public/brand/*`, `Logo` | Replace with a new institutional mark and full asset set | High |
-| Three icosahedra and a circle fallback | `OneHealthScene`, fallback SVG | Realistic Earth with Africa as the opening view | High |
-| Split-screen hero and repeated image/text rows | Homepage | Full-viewport photographic hero and distinct section compositions | High |
-| Motion is mostly fade-and-rise | Reveal, homepage | GSAP timelines, masked type, image masks, page transitions | High |
-| Duplicate Get Involved actions | Header | One primary action; concise nav | Medium |
-| Public copy reads like internal notes | Homepage, About, Contact, Volunteer, legal | Institutional language without missing-feature commentary | High |
-| Some alt text does not match the photograph | Hero, focus areas, communities | Rewrite descriptions from visible content | High |
-| Docs still describe unfinished V1 setup | `docs/ACTIVE-STATE.md`, handoff, progress | Reconcile with merged `main` and this redesign | Medium |
-| Visual review is too narrow | CI screenshots | More viewports, section captures, motion recordings, WebGL checks | High |
+| Issue                                                | Affected area                              | Correction                                                        | Priority |
+| ---------------------------------------------------- | ------------------------------------------ | ----------------------------------------------------------------- | -------- |
+| Nested crescent logo does not communicate One Health | `public/brand/*`, `Logo`                   | Replace with a new institutional mark and full asset set          | High     |
+| Three icosahedra and a circle fallback               | `OneHealthScene`, fallback SVG             | Realistic Earth with Africa as the opening view                   | High     |
+| Split-screen hero and repeated image/text rows       | Homepage                                   | Full-viewport photographic hero and distinct section compositions | High     |
+| Motion is mostly fade-and-rise                       | Reveal, homepage                           | GSAP timelines, masked type, image masks, page transitions        | High     |
+| Duplicate Get Involved actions                       | Header                                     | One primary action; concise nav                                   | Medium   |
+| Public copy reads like internal notes                | Homepage, About, Contact, Volunteer, legal | Institutional language without missing-feature commentary         | High     |
+| Some alt text does not match the photograph          | Hero, focus areas, communities             | Rewrite descriptions from visible content                         | High     |
+| Docs still describe unfinished V1 setup              | `docs/ACTIVE-STATE.md`, handoff, progress  | Reconcile with merged `main` and this redesign                    | Medium   |
+| Visual review is too narrow                          | CI screenshots                             | More viewports, section captures, motion recordings, WebGL checks | High     |
 
 ## Live copy problems
 

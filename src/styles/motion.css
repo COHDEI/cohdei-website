@@ -84,6 +84,10 @@
     animation: menu-item 0.55s var(--ease-out) both;
   }
 
+  html.js .mobile-menu .menu-cta a {
+    animation: none;
+  }
+
   html.js .reveal {
     opacity: 0;
     transform: translateY(2.2rem);

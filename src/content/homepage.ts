@@ -70,7 +70,8 @@ export const homepageContent = {
   },
   approach: {
     title: "How we intend to work",
-    intro: "Our proposed approach begins with listening, then builds practical work with communities.",
+    intro:
+      "Our proposed approach begins with listening, then builds practical work with communities.",
     steps: [
       {
         title: "Listen to communities",

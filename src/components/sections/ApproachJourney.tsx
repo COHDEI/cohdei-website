@@ -15,8 +15,8 @@ export function ApproachJourney() {
 
   useEffect(() => {
     const section = sectionRef.current;
-    const paths = [desktopPath.current, mobilePath.current].filter(
-      (path): path is SVGPathElement => Boolean(path),
+    const paths = [desktopPath.current, mobilePath.current].filter((path): path is SVGPathElement =>
+      Boolean(path),
     );
     if (!section || paths.length === 0) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

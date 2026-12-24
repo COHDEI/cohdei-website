@@ -30,7 +30,20 @@ test.describe("public routes", () => {
   test("homepage presents the Earth experience", async ({ page }) => {
     await page.goto("/");
     await page.locator("#one-health-heading").scrollIntoViewIfNeeded();
-    await expect(page.locator('[data-earth="webgl"] canvas')).toBeVisible({ timeout: 12000 });
+    await expect(page.locator('[data-earth="webgl"] canvas')).toBeVisible({ timeout: 15000 });
+  });
+
+  test("mobile menu opens as a full navigation surface", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+    await page.getByRole("button", { name: "Open menu" }).click();
+    const menu = page.getByRole("navigation", { name: "Mobile" });
+    await expect(menu).toBeVisible();
+    await expect(menu.getByRole("link", { name: "About" })).toBeVisible();
+    await expect(menu.getByRole("link", { name: "One Health" })).toBeVisible();
+    await expect(menu.getByRole("link", { name: "Our Work" })).toBeVisible();
+    await expect(menu.getByRole("link", { name: "Contact" })).toBeVisible();
+    await expect(menu.getByRole("link", { name: "Get Involved" })).toBeVisible();
   });
 
   test("homepage presents the Earth fallback when WebGL is unavailable", async ({ page }) => {

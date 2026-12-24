@@ -1,7 +1,7 @@
 "use client";
 
 import { Canvas, useFrame, useLoader, useThree } from "@react-three/fiber";
-import { useEffect, useMemo, useRef, useState, type MutableRefObject } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState, type MutableRefObject } from "react";
 import {
   AdditiveBlending,
   BackSide,
@@ -22,6 +22,7 @@ const AFRICA_YAW = -0.42;
 function prepareTexture(source: Texture, colorSpace: Texture["colorSpace"]) {
   const texture = source.clone();
   texture.colorSpace = colorSpace;
+  texture.anisotropy = 8;
   texture.needsUpdate = true;
   return texture;
 }
@@ -69,6 +70,7 @@ void main() {
   vec3 lit = day * (0.28 + 0.72 * max(intensity, 0.0) + bump * 0.08);
   vec3 color = mix(night * 1.35, lit, mixValue);
   gl_FragColor = vec4(color, 1.0);
+  #include <colorspace_fragment>
 }
 `;
 
@@ -101,16 +103,19 @@ function Globe({
   reduced,
   mobile,
   nightMap,
+  onReady,
 }: {
   progressRef: MutableRefObject<number>;
   reduced: boolean;
   mobile: boolean;
   nightMap: Texture | null;
+  onReady: () => void;
 }) {
   const group = useRef<Group>(null);
   const clouds = useRef<Mesh>(null);
   const dragging = useRef(false);
   const dragYaw = useRef(0);
+  const reported = useRef(false);
   const loadedColor = useLoader(
     TextureLoader,
     mobile ? "/earth/earth-color-2k.jpg" : "/earth/earth-color-4k.jpg",
@@ -159,6 +164,10 @@ function Globe({
   }, [gl]);
 
   useFrame((state, delta) => {
+    if (!reported.current) {
+      reported.current = true;
+      onReady();
+    }
     if (!group.current) return;
     const progress = progressRef.current;
     const stageYaw = AFRICA_YAW + progress * 0.55 + dragYaw.current;
@@ -228,6 +237,7 @@ export default function EarthScene({
 }) {
   const [nightMap, setNightMap] = useState<Texture | null>(null);
   const [failed, setFailed] = useState(false);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     const loader = new TextureLoader();
@@ -245,21 +255,32 @@ export default function EarthScene({
   if (failed) return <EarthFallback />;
 
   return (
-    <div className="h-full w-full" data-earth="webgl">
-      <Canvas
-        dpr={mobile ? [1, 1.25] : [1, 1.6]}
-        camera={{ position: [0, 0, 3.55], fov: 36 }}
-        gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
-        frameloop={reduced || !active ? "demand" : "always"}
-        onCreated={({ gl }) => {
-          gl.setClearColor(new Color("#04152D"), 0);
-          gl.domElement.addEventListener("webglcontextlost", () => setFailed(true));
-        }}
-      >
-        <ambientLight intensity={0.22} />
-        <directionalLight position={[4.5, 1.6, 3.2]} intensity={1.2} />
-        <Globe progressRef={progressRef} reduced={reduced} mobile={mobile} nightMap={nightMap} />
-      </Canvas>
+    <div className="relative h-full w-full" data-earth={ready ? "webgl" : "fallback"}>
+      {!ready ? <EarthFallback /> : null}
+      <div className={ready ? "h-full w-full" : "pointer-events-none absolute inset-0 opacity-0"}>
+        <Canvas
+          dpr={mobile ? [1, 1.25] : [1, 1.6]}
+          camera={{ position: [0, 0, 3.55], fov: 36 }}
+          gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+          frameloop={reduced || !active ? "demand" : "always"}
+          onCreated={({ gl }) => {
+            gl.setClearColor(new Color("#04152D"), 0);
+            gl.domElement.addEventListener("webglcontextlost", () => setFailed(true));
+          }}
+        >
+          <ambientLight intensity={0.22} />
+          <directionalLight position={[4.5, 1.6, 3.2]} intensity={1.2} />
+          <Suspense fallback={null}>
+            <Globe
+              progressRef={progressRef}
+              reduced={reduced}
+              mobile={mobile}
+              nightMap={nightMap}
+              onReady={() => setReady(true)}
+            />
+          </Suspense>
+        </Canvas>
+      </div>
     </div>
   );
 }

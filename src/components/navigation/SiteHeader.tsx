@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
@@ -56,13 +57,60 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(href);
 
+  const menu =
+    open && typeof document !== "undefined"
+      ? createPortal(
+          <div
+            id={menuId}
+            className="mobile-menu fixed inset-x-0 bottom-0 top-[var(--header-h)] z-40 bg-[var(--color-midnight)] text-white lg:hidden"
+          >
+            <nav
+              className="site-wrap flex h-full flex-col gap-2 overflow-y-auto py-8"
+              aria-label="Mobile"
+            >
+              {items.map((item, index) => (
+                <div key={item.href} className="py-2">
+                  <Link
+                    href={item.href}
+                    onClick={() => setOpen(false)}
+                    className="block text-3xl font-semibold tracking-[-0.04em]"
+                    style={{ animationDelay: `${index * 60}ms` }}
+                  >
+                    {item.label}
+                  </Link>
+                  {item.children ? (
+                    <div className="mt-3 flex flex-col gap-2 pl-1">
+                      {item.children.map((child, childIndex) => (
+                        <Link
+                          key={child.href}
+                          href={child.href}
+                          onClick={() => setOpen(false)}
+                          className="text-lg text-white/75"
+                          style={{ animationDelay: `${index * 60 + childIndex * 40 + 80}ms` }}
+                        >
+                          {child.label}
+                        </Link>
+                      ))}
+                    </div>
+                  ) : null}
+                </div>
+              ))}
+              <div className="menu-cta mt-6" style={{ animationDelay: `${items.length * 60}ms` }}>
+                <PrimaryAction href="/get-involved/" tone="light">
+                  Get Involved
+                </PrimaryAction>
+              </div>
+            </nav>
+          </div>,
+          document.body,
+        )
+      : null;
+
   return (
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] transition-[background-color,color] duration-300",
-        overHero
-          ? "bg-transparent text-white"
-          : "bg-white/95 text-[var(--color-ink)] backdrop-blur-sm",
+        overHero ? "bg-transparent text-white" : "bg-white text-[var(--color-ink)]",
       )}
     >
       <div className="site-wrap flex h-[var(--header-h)] items-center justify-between gap-6">
@@ -126,49 +174,7 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
           {open ? <X aria-hidden /> : <Menu aria-hidden />}
         </button>
       </div>
-
-      {open ? (
-        <div
-          id={menuId}
-          className="mobile-menu fixed inset-0 top-[var(--header-h)] bg-[var(--color-midnight)] text-white lg:hidden"
-        >
-          <nav
-            className="site-wrap flex h-full flex-col gap-2 overflow-y-auto py-8"
-            aria-label="Mobile"
-          >
-            {items.map((item, index) => (
-              <div key={item.href} className="py-2" style={{ animationDelay: `${index * 60}ms` }}>
-                <Link
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                  className="block text-3xl font-semibold tracking-[-0.04em]"
-                >
-                  {item.label}
-                </Link>
-                {item.children ? (
-                  <div className="mt-3 flex flex-col gap-2 pl-1">
-                    {item.children.map((child) => (
-                      <Link
-                        key={child.href}
-                        href={child.href}
-                        onClick={() => setOpen(false)}
-                        className="text-lg text-white/75"
-                      >
-                        {child.label}
-                      </Link>
-                    ))}
-                  </div>
-                ) : null}
-              </div>
-            ))}
-            <div className="menu-cta mt-6">
-              <PrimaryAction href="/get-involved/" tone="light">
-                Get Involved
-              </PrimaryAction>
-            </div>
-          </nav>
-        </div>
-      ) : null}
+      {menu}
     </header>
   );
 }

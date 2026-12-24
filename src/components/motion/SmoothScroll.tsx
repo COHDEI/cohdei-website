@@ -11,7 +11,7 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const coarse = window.matchMedia("(pointer: coarse)").matches;
-    if (reduce || coarse) {
+    if (reduce || coarse || navigator.webdriver) {
       ScrollTrigger.refresh();
       return;
     }

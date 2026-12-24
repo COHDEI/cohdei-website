@@ -67,9 +67,7 @@ export function HeroCinematic({ hero }: { hero: Hero }) {
         <SiteImage image={hero.image} priority sizes="100vw" className="object-[42%_46%]" />
       </div>
       <div className="hero-scrim absolute inset-0" />
-      <div
-        className="site-wrap hero-copy relative flex min-h-[100dvh] flex-col justify-end pb-[max(4rem,env(safe-area-inset-bottom))] pt-[calc(var(--header-h)+2rem)] md:pb-24"
-      >
+      <div className="site-wrap hero-copy relative flex min-h-[100dvh] flex-col justify-end pb-[max(4rem,env(safe-area-inset-bottom))] pt-[calc(var(--header-h)+2rem)] md:pb-24">
         <p className="hero-kicker label text-[var(--color-sky)]">{hero.eyebrow}</p>
         <h1 className="display-hero mt-6 max-w-5xl">
           <span className="hero-mask">
@@ -88,7 +86,9 @@ export function HeroCinematic({ hero }: { hero: Hero }) {
             {hero.secondary.label}
           </TextLink>
         </div>
-        <p className="hero-scroll mt-12 text-sm tracking-[0.18em] text-white/80 uppercase">Scroll</p>
+        <p className="hero-scroll mt-12 text-sm tracking-[0.18em] text-white/80 uppercase">
+          Scroll
+        </p>
       </div>
     </section>
   );

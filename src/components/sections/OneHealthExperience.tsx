@@ -96,9 +96,7 @@ export function OneHealthExperience() {
       data-section="one-health"
       data-earth-stage={stage}
     >
-      <div
-        className="one-health-panel site-wrap grid min-h-[100dvh] items-center gap-10 py-20 lg:grid-cols-[0.9fr_1.1fr]"
-      >
+      <div className="one-health-panel site-wrap grid min-h-[100dvh] items-center gap-10 py-20 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
           <p className="label text-[var(--color-sky)]">One Health</p>
           <h2 id="one-health-heading" className="display-section mt-4">
@@ -141,7 +139,7 @@ export function OneHealthExperience() {
           id="one-health-panel"
           role="tabpanel"
           aria-labelledby={`one-health-tab-${current.id}`}
-          className="relative mx-auto h-[22rem] w-full max-w-[36rem] md:h-[36rem]"
+          className="relative mx-auto h-[26rem] w-full max-w-[36rem] md:h-[36rem]"
         >
           {useScene ? (
             <EarthErrorBoundary>

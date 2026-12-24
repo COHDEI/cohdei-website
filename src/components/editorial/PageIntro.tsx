@@ -14,16 +14,12 @@ export function PageIntro({
 }) {
   if (image) {
     return (
-      <section
-        className="relative min-h-[78dvh] overflow-hidden bg-[var(--color-midnight)] text-white"
-      >
+      <section className="relative min-h-[78dvh] overflow-hidden bg-[var(--color-midnight)] text-white">
         <div className="absolute inset-0">
           <SiteImage image={image} priority sizes="100vw" />
         </div>
         <div className="hero-scrim absolute inset-0" />
-        <div
-          className="site-wrap hero-copy relative flex min-h-[78dvh] flex-col justify-end pb-16 pt-[calc(var(--header-h)+3rem)]"
-        >
+        <div className="site-wrap hero-copy relative flex min-h-[78dvh] flex-col justify-end pb-16 pt-[calc(var(--header-h)+3rem)]">
           <p className="label text-[var(--color-sky)]">{eyebrow}</p>
           <h1 className="display-hero mt-5 max-w-4xl">{title}</h1>
           <p className="mt-6 max-w-2xl text-white/80 body-lg">{body}</p>

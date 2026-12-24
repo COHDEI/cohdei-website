@@ -14,6 +14,7 @@ The static fallback is an orthographic Africa-facing Earth rendered from the sam
 - Desktop scroll progress moves the camera and rotation through five chapters.
 - Chapter controls remain keyboard accessible.
 - The scene loads when the section approaches the viewport.
+- The static fallback stays visible until the first WebGL frame has drawn.
 - Reduced motion, missing WebGL, context loss, or load failure shows `/earth/earth-fallback.jpg`.
 - Mobile uses the 2K colour texture, native scrolling and chapter controls.
 

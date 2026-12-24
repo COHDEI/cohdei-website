@@ -1,4 +1,5 @@
 import { PageIntro } from "@/components/editorial/PageIntro";
+import { Reveal } from "@/components/motion/Reveal";
 import { contentRepository } from "@/content/repositories/content-repository";
 import { createMetadata } from "@/lib/seo/metadata";
 
@@ -20,7 +21,7 @@ export default async function ContactPage() {
         title="Clear channels, when they are ready."
         body={content.intro}
       />
-      <section className="site-wrap grid gap-8 pb-24 md:grid-cols-3">
+      <Reveal className="site-wrap grid gap-8 pb-24 md:grid-cols-3">
         {contactEmail ? (
           <article>
             <h2 className="display-sub">General</h2>
@@ -61,7 +62,7 @@ export default async function ContactPage() {
             destination.
           </p>
         ) : null}
-      </section>
+      </Reveal>
     </>
   );
 }

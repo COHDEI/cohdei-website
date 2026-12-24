@@ -21,7 +21,7 @@ export function TextLink({ href, children, tone = "dark", className }: TextLinkP
     >
       {children}
       <ArrowRight
-        className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+        className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
         aria-hidden
       />
     </Link>
@@ -48,7 +48,7 @@ export function PrimaryAction({
     <Link
       href={href}
       className={cn(
-        "inline-flex min-h-11 items-center justify-center px-5 py-3 text-[0.95rem] font-semibold tracking-[-0.02em] transition-colors duration-200",
+        "btn-motion inline-flex min-h-11 items-center justify-center rounded-[var(--radius-md)] px-5 py-3 text-[0.95rem] font-semibold tracking-[-0.02em]",
         styles,
       )}
     >

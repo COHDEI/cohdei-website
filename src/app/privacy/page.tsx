@@ -10,8 +10,10 @@ export const metadata = createMetadata({
 export default function PrivacyPage() {
   return (
     <article className="site-wrap py-32">
-      <p className="label text-[var(--color-primary)]">Draft for review</p>
-      <h1 className="display-section mt-4">{legalContent.privacy.title}</h1>
+      <div className="hero-copy">
+        <p className="label text-[var(--color-primary)]">Draft for review</p>
+        <h1 className="display-section mt-4">{legalContent.privacy.title}</h1>
+      </div>
       <div className="mt-12 grid max-w-3xl gap-10">
         {legalContent.privacy.sections.map((section) => (
           <section key={section.heading}>

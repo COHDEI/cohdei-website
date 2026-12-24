@@ -1,5 +1,6 @@
 import { PageIntro } from "@/components/editorial/PageIntro";
 import { PrimaryAction } from "@/components/buttons/TextLink";
+import { Reveal } from "@/components/motion/Reveal";
 import { contentRepository } from "@/content/repositories/content-repository";
 import { createMetadata } from "@/lib/seo/metadata";
 
@@ -23,7 +24,7 @@ export default async function VolunteerPage() {
         body="COHDEI uses an external supporter registration process. The approved registration link will be published here when it is available."
       />
       <section className="site-wrap grid gap-10 py-8 md:grid-cols-2">
-        <article>
+        <Reveal>
           <h2 className="display-sub">Ways to help</h2>
           <ul className="mt-5 grid gap-3 text-[var(--color-slate)] body-lg">
             <li>Core team volunteering</li>
@@ -31,8 +32,8 @@ export default async function VolunteerPage() {
             <li>Professional support</li>
             <li>Community mobilisation</li>
           </ul>
-        </article>
-        <article>
+        </Reveal>
+        <Reveal>
           <h2 className="display-sub">What happens next</h2>
           {kobo ? (
             <>
@@ -42,7 +43,7 @@ export default async function VolunteerPage() {
               <div className="mt-6">
                 <a
                   href={kobo}
-                  className="inline-flex min-h-11 items-center bg-[var(--color-primary)] px-5 text-white"
+                  className="btn-motion inline-flex min-h-11 items-center rounded-[var(--radius-md)] bg-[var(--color-primary)] px-5 text-white"
                   rel="noreferrer"
                 >
                   Open volunteer registration
@@ -66,7 +67,7 @@ export default async function VolunteerPage() {
               will be updated when those channels are confirmed. No placeholder form is provided.
             </p>
           )}
-        </article>
+        </Reveal>
       </section>
       <section className="site-wrap pb-24">
         <PrimaryAction href="/get-involved/" tone="solid">

@@ -10,7 +10,7 @@ export default function ErrorPage({ reset }: { reset: () => void }) {
       <button
         type="button"
         onClick={reset}
-        className="mt-8 inline-flex min-h-11 items-center bg-[var(--color-midnight)] px-5 text-white"
+        className="btn-motion mt-8 inline-flex min-h-11 items-center rounded-[var(--radius-md)] bg-[var(--color-midnight)] px-5 text-white"
       >
         Try again
       </button>

@@ -1,10 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
+import { cn } from "@/lib/utilities/cn";
 
 export function Reveal({ children, className }: { children: React.ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -12,28 +9,30 @@ export function Reveal({ children, className }: { children: React.ReactNode; cla
   useEffect(() => {
     const node = ref.current;
     if (!node) return;
+
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return;
+    if (reduce) {
+      node.classList.add("is-revealed");
+      return;
+    }
 
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        node,
-        { y: 28, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.8,
-          ease: "power3.out",
-          scrollTrigger: { trigger: node, start: "top 86%" },
-        },
-      );
-    }, node);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry?.isIntersecting) {
+          node.classList.add("is-revealed");
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.16, rootMargin: "0px 0px -8% 0px" },
+    );
 
-    return () => ctx.revert();
+    observer.observe(node);
+    return () => observer.disconnect();
   }, []);
 
   return (
-    <div ref={ref} className={className}>
+    <div ref={ref} className={cn("reveal", className)}>
       {children}
     </div>
   );

@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { PageIntro } from "@/components/editorial/PageIntro";
 import { SiteImage } from "@/components/media/SiteImage";
+import { ImageReveal } from "@/components/motion/ImageReveal";
+import { Reveal } from "@/components/motion/Reveal";
 import { contentRepository } from "@/content/repositories/content-repository";
 import { createMetadata } from "@/lib/seo/metadata";
 
@@ -27,10 +29,10 @@ export default async function OurWorkPage() {
             key={area.slug}
             className={`grid items-center gap-10 lg:grid-cols-2 ${index % 2 ? "lg:[&>div:first-child]:order-2" : ""}`}
           >
-            <div className="relative aspect-[4/3] overflow-hidden">
+            <ImageReveal className="relative aspect-[4/3]">
               <SiteImage image={area.image} />
-            </div>
-            <div>
+            </ImageReveal>
+            <Reveal>
               <p className="label text-[var(--color-primary)]">0{index + 1}</p>
               <h2 className="display-section mt-3">{area.title}</h2>
               <p className="mt-5 max-w-xl text-[var(--color-slate)] body-lg">{area.summary}</p>
@@ -40,7 +42,7 @@ export default async function OurWorkPage() {
               >
                 Explore {area.title}
               </Link>
-            </div>
+            </Reveal>
           </article>
         ))}
       </section>

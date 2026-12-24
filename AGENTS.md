@@ -13,6 +13,7 @@ Next.js App Router, React, TypeScript, Tailwind CSS, GSAP, Lenis, Three.js, Reac
 - Original editorial identity. No generic NGO or SaaS templates.
 - Blue is the primary identity colour.
 - No unnecessary borders. Use whitespace, type, photography and contrast.
+- Use clean professional border radius on buttons, controls and photography. Radius is not a border.
 - No fabricated statistics, partners, team members, testimonials or completed projects.
 - No image source credits on the public UI. Keep licensing notes in `docs/ASSET-REGISTER.md`.
 - Hide empty collections from navigation and the sitemap.

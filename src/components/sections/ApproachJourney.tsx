@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Reveal } from "@/components/motion/Reveal";
 import { homepageContent } from "@/content/homepage";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -40,13 +41,15 @@ export function ApproachJourney() {
   return (
     <section ref={sectionRef} className="py-24 md:py-32" aria-labelledby="approach-heading">
       <div className="site-wrap">
-        <p className="label text-[var(--color-primary)]">Approach</p>
-        <h2 id="approach-heading" className="display-section mt-4 max-w-3xl">
-          {homepageContent.approach.title}
-        </h2>
-        <p className="mt-5 max-w-2xl text-[var(--color-slate)] body-lg">
-          {homepageContent.approach.intro}
-        </p>
+        <Reveal>
+          <p className="label text-[var(--color-primary)]">Approach</p>
+          <h2 id="approach-heading" className="display-section mt-4 max-w-3xl">
+            {homepageContent.approach.title}
+          </h2>
+          <p className="mt-5 max-w-2xl text-[var(--color-slate)] body-lg">
+            {homepageContent.approach.intro}
+          </p>
+        </Reveal>
         <div className="relative mt-16">
           <svg
             className="pointer-events-none absolute left-4 top-0 hidden h-full w-8 md:block"
@@ -58,19 +61,21 @@ export function ApproachJourney() {
               d="M10 0 C 10 80, 10 80, 10 140 S 10 220, 10 280 S 10 360, 10 420 S 10 520, 10 600"
               fill="none"
               stroke="#1255D9"
-              strokeWidth="2"
+              strokeWidth="3"
             />
           </svg>
           <ol className="grid gap-10 md:pl-16">
             {homepageContent.approach.steps.map((step, index) => (
-              <li key={step.title} className="grid gap-3 md:grid-cols-[5rem_1fr] md:items-baseline">
-                <span className="text-sm font-semibold text-[var(--color-primary)]">
-                  0{index + 1}
-                </span>
-                <div>
-                  <h3 className="display-sub">{step.title}</h3>
-                  <p className="mt-2 max-w-2xl text-[var(--color-slate)]">{step.body}</p>
-                </div>
+              <li key={step.title}>
+                <Reveal className="grid gap-3 md:grid-cols-[5rem_1fr] md:items-baseline">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-[var(--radius-md)] bg-[var(--color-ice)] text-sm font-semibold text-[var(--color-primary)]">
+                    0{index + 1}
+                  </span>
+                  <div>
+                    <h3 className="display-sub">{step.title}</h3>
+                    <p className="mt-2 max-w-2xl text-[var(--color-slate)]">{step.body}</p>
+                  </div>
+                </Reveal>
               </li>
             ))}
           </ol>

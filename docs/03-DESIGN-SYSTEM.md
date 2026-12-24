@@ -10,7 +10,11 @@ Manrope for interface and headlines. Instrument Serif for selective emphasis.
 
 ## Layout
 
-Editorial split compositions, full-bleed photography, generous spacing, limited cards, no decorative borders.
+Editorial split compositions, generous spacing, limited cards, no decorative borders.
+
+## Radius
+
+Clean professional rounding is part of the system. Buttons and controls use `--radius-md`. Photography and media frames use `--radius-lg`. Radius is independent of the no-unnecessary-border rule.
 
 ## Photography
 

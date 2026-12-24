@@ -1,5 +1,7 @@
 import { PageIntro } from "@/components/editorial/PageIntro";
 import { SiteImage } from "@/components/media/SiteImage";
+import { ImageReveal } from "@/components/motion/ImageReveal";
+import { Reveal } from "@/components/motion/Reveal";
 import { contentRepository } from "@/content/repositories/content-repository";
 import { createMetadata } from "@/lib/seo/metadata";
 
@@ -17,24 +19,24 @@ export default async function AboutPage() {
     <>
       <PageIntro eyebrow="About Us" title={about.title} body={about.intro} image={about.image} />
       <section className="site-wrap grid gap-16 py-16 md:grid-cols-2">
-        <div className="prose-cohdei">
+        <Reveal className="prose-cohdei">
           <h2 className="display-sub">Why COHDEI exists</h2>
           <p className="mt-4 text-[var(--color-slate)] body-lg">{about.why}</p>
-        </div>
-        <div className="prose-cohdei">
+        </Reveal>
+        <Reveal className="prose-cohdei">
           <h2 className="display-sub">The communities we intend to serve</h2>
           <p className="mt-4 text-[var(--color-slate)] body-lg">{about.communities}</p>
-        </div>
+        </Reveal>
       </section>
       <section className="bg-[var(--color-ice)] py-20">
         <div className="site-wrap grid items-center gap-12 lg:grid-cols-2">
-          <div className="relative aspect-[4/3] overflow-hidden">
+          <ImageReveal className="relative aspect-[4/3]">
             <SiteImage image={about.secondaryImage} />
-          </div>
-          <div>
+          </ImageReveal>
+          <Reveal>
             <h2 className="display-section">Organisational direction</h2>
             <p className="mt-6 text-[var(--color-slate)] body-lg">{about.direction}</p>
-          </div>
+          </Reveal>
         </div>
       </section>
     </>

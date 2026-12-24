@@ -16,6 +16,10 @@
   --color-amber: var(--color-amber);
   --font-sans: var(--font-manrope);
   --font-serif: var(--font-instrument);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
 }
 
 html {
@@ -41,6 +45,7 @@ body {
 :focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 3px;
+  border-radius: var(--radius-sm);
 }
 
 .skip-link {
@@ -51,6 +56,7 @@ body {
   background: var(--color-midnight);
   color: white;
   padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
 }
 
 .skip-link:focus {
@@ -68,4 +74,17 @@ body {
 
 .prose-cohdei p + p {
   margin-top: 1.1rem;
+}
+
+.media-frame {
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+}
+
+.radius-md {
+  border-radius: var(--radius-md);
+}
+
+.radius-lg {
+  border-radius: var(--radius-lg);
 }

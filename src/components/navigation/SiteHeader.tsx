@@ -42,8 +42,10 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-colors duration-300",
-        scrolled || open ? "bg-white/95 backdrop-blur-sm" : "bg-transparent",
+        "fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-300",
+        scrolled || open
+          ? "bg-white/95 shadow-[0_10px_30px_rgba(6,26,54,0.06)] backdrop-blur-sm"
+          : "bg-transparent",
       )}
     >
       <div className="site-wrap flex h-[var(--header-h)] items-center justify-between gap-6">
@@ -55,14 +57,21 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
                 href={item.href}
                 onClick={() => setOpen(false)}
                 className={cn(
-                  "text-[0.92rem] font-medium tracking-[-0.02em] text-[var(--color-ink)]",
-                  isActive(item.href) && "text-[var(--color-primary)]",
+                  "nav-link text-[0.92rem] font-medium tracking-[-0.02em] text-[var(--color-ink)]",
+                  isActive(item.href) && "is-active text-[var(--color-primary)]",
                 )}
               >
                 {item.label}
               </Link>
               {item.children ? (
-                <div className="invisible absolute left-0 top-full z-20 min-w-56 bg-white py-3 opacity-0 shadow-none transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                <div
+                  className={cn(
+                    "invisible absolute left-0 top-full z-20 min-w-56 rounded-[var(--radius-md)]",
+                    "bg-white py-3 opacity-0 shadow-[0_16px_40px_rgba(6,26,54,0.1)] transition duration-300",
+                    "group-hover:visible group-hover:opacity-100",
+                    "group-focus-within:visible group-focus-within:opacity-100",
+                  )}
+                >
                   {item.children.map((child) => (
                     <Link
                       key={child.href}
@@ -85,7 +94,7 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
         </div>
         <button
           type="button"
-          className="inline-flex h-11 w-11 items-center justify-center lg:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-md)] lg:hidden"
           aria-expanded={open}
           aria-controls={menuId}
           aria-label={open ? "Close menu" : "Open menu"}
@@ -99,7 +108,7 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
       {open ? (
         <div
           id={menuId}
-          className="fixed inset-0 top-[var(--header-h)] bg-[var(--color-midnight)] text-white lg:hidden"
+          className="mobile-menu fixed inset-0 top-[var(--header-h)] bg-[var(--color-midnight)] text-white lg:hidden"
         >
           <nav
             className="site-wrap flex h-full flex-col gap-2 overflow-y-auto py-8"

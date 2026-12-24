@@ -43,10 +43,12 @@ export function OneHealthExperience() {
       <div className="site-wrap grid min-h-[100dvh] items-center gap-10 py-24 lg:grid-cols-[1.05fr_0.95fr]">
         <div>
           <p className="label text-[var(--color-sky)]">One Health</p>
-          <h2 id="one-health-heading" className="display-section mt-4">
-            {current.title}
-          </h2>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/75">{current.body}</p>
+          <div key={current.id} className="stage-copy">
+            <h2 id="one-health-heading" className="display-section mt-4">
+              {current.title}
+            </h2>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/75">{current.body}</p>
+          </div>
           <div className="mt-8 flex flex-wrap gap-2" role="tablist" aria-label="One Health stages">
             {buttons.map((item) => (
               <button
@@ -54,10 +56,10 @@ export function OneHealthExperience() {
                 type="button"
                 role="tab"
                 aria-selected={stage === item.index}
-                className={`min-h-11 px-4 text-sm ${
+                className={`min-h-11 rounded-[var(--radius-md)] px-4 text-sm transition-colors duration-300 ${
                   stage === item.index
                     ? "bg-white text-[var(--color-midnight)]"
-                    : "bg-white/8 text-white"
+                    : "bg-white/8 text-white hover:bg-white/15"
                 }`}
                 onClick={() => setStage(item.index)}
               >
@@ -71,7 +73,10 @@ export function OneHealthExperience() {
             </PrimaryAction>
           </div>
         </div>
-        <div className="relative h-[22rem] overflow-hidden md:h-[32rem]" aria-hidden="true">
+        <div
+          className="media-frame relative h-[22rem] overflow-hidden md:h-[32rem]"
+          aria-hidden="true"
+        >
           {webgl ? (
             <OneHealthScene stage={stage} />
           ) : (

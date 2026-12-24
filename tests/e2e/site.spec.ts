@@ -23,7 +23,7 @@ test.describe("public routes", () => {
       const response = await page.goto(route);
       expect(response?.ok()).toBeTruthy();
       await expect(page.locator("main")).toBeVisible();
-      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+      await expect(page.getByRole("heading", { level: 1 })).toBeVisible({ timeout: 5000 });
     });
   }
 

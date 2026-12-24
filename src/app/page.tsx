@@ -1,5 +1,6 @@
 import { PrimaryAction, TextLink } from "@/components/buttons/TextLink";
 import { SiteImage } from "@/components/media/SiteImage";
+import { ImageReveal } from "@/components/motion/ImageReveal";
 import { Reveal } from "@/components/motion/Reveal";
 import { ApproachJourney } from "@/components/sections/ApproachJourney";
 import { FocusAreasInteractive } from "@/components/sections/FocusAreasInteractive";
@@ -22,7 +23,7 @@ export default async function HomePage() {
     <>
       <section className="relative min-h-[100dvh] bg-[var(--color-soft)] pt-[var(--header-h)]">
         <div className="grid min-h-[calc(100dvh-var(--header-h))] grid-cols-1 lg:grid-cols-[0.92fr_1.08fr]">
-          <div className="site-wrap flex flex-col justify-end py-12 lg:max-w-none lg:px-[max(var(--space-gutter),calc((100vw-var(--content-max))/2))] lg:py-20">
+          <div className="site-wrap hero-copy flex flex-col justify-end py-12 lg:max-w-none lg:px-[max(var(--space-gutter),calc((100vw-var(--content-max))/2))] lg:py-20">
             <p className="label text-[var(--color-primary)]">{homepage.hero.eyebrow}</p>
             <h1 className="display-hero mt-6 max-w-xl">
               Health begins with <span className="serif-em">connection.</span>
@@ -39,12 +40,17 @@ export default async function HomePage() {
               </TextLink>
             </div>
           </div>
-          <div className="relative min-h-[58vh] w-full overflow-hidden lg:min-h-full">
-            <SiteImage
-              image={homepage.hero.image}
-              priority
-              sizes="(max-width: 1024px) 100vw, 55vw"
-            />
+          <div className="px-4 pb-6 lg:py-6 lg:pr-6 lg:pl-0">
+            <ImageReveal
+              immediate
+              className="relative min-h-[58vh] w-full lg:min-h-[calc(100dvh-var(--header-h)-3rem)]"
+            >
+              <SiteImage
+                image={homepage.hero.image}
+                priority
+                sizes="(max-width: 1024px) 100vw, 55vw"
+              />
+            </ImageReveal>
           </div>
         </div>
       </section>
@@ -59,12 +65,12 @@ export default async function HomePage() {
             </p>
           </Reveal>
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-1">
-            <div className="relative aspect-[4/3] overflow-hidden">
+            <ImageReveal className="relative aspect-[4/3]">
               <SiteImage image={homepage.challenge.image} />
-            </div>
-            <div className="relative hidden aspect-[5/4] overflow-hidden md:block lg:ml-16 lg:w-[78%]">
+            </ImageReveal>
+            <ImageReveal className="relative hidden aspect-[5/4] md:block lg:ml-16 lg:w-[78%]">
               <SiteImage image={homepage.challenge.secondaryImage} />
-            </div>
+            </ImageReveal>
           </div>
         </div>
       </section>
@@ -75,9 +81,9 @@ export default async function HomePage() {
 
       <section className="bg-[var(--color-ice)] py-24 md:py-32">
         <div className="site-wrap grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr]">
-          <div className="relative aspect-[3/4] overflow-hidden">
+          <ImageReveal className="relative aspect-[3/4]">
             <SiteImage image={homepage.communities.image} />
-          </div>
+          </ImageReveal>
           <Reveal>
             <p className="label text-[var(--color-primary)]">Communities</p>
             <h2 className="display-section mt-4">{homepage.communities.title}</h2>
@@ -89,16 +95,16 @@ export default async function HomePage() {
       </section>
 
       <section className="py-24 md:py-32">
-        <div className="site-wrap max-w-4xl">
+        <Reveal className="site-wrap max-w-4xl">
           <p className="label text-[var(--color-primary)]">Accountability</p>
           <h2 className="display-section mt-4">{homepage.accountability.title}</h2>
           <p className="mt-6 text-[var(--color-slate)] body-lg">{homepage.accountability.body}</p>
-        </div>
+        </Reveal>
       </section>
 
       <section className="relative overflow-hidden bg-[var(--color-deep)] py-24 text-white md:py-32">
         <div className="site-wrap grid items-center gap-12 lg:grid-cols-2">
-          <div>
+          <Reveal>
             <h2 className="display-section">{homepage.involved.title}</h2>
             <div className="mt-10 grid gap-8">
               {homepage.involved.pathways.map((pathway) => (
@@ -113,10 +119,10 @@ export default async function HomePage() {
                 </div>
               ))}
             </div>
-          </div>
-          <div className="relative aspect-[4/5] overflow-hidden">
+          </Reveal>
+          <ImageReveal className="relative aspect-[4/5]">
             <SiteImage image={homepage.involved.image} />
-          </div>
+          </ImageReveal>
         </div>
       </section>
     </>

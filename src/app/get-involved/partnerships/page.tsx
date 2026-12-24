@@ -1,4 +1,5 @@
 import { PageIntro } from "@/components/editorial/PageIntro";
+import { Reveal } from "@/components/motion/Reveal";
 import { contentRepository } from "@/content/repositories/content-repository";
 import { createMetadata } from "@/lib/seo/metadata";
 
@@ -29,7 +30,7 @@ export default async function PartnershipsPage() {
         title="Collaboration should be useful to communities."
         body="COHDEI intends to work with institutions that share a serious interest in community health, prevention and local capacity."
       />
-      <section className="site-wrap py-8">
+      <Reveal className="site-wrap py-8">
         <h2 className="display-sub">Potential collaboration</h2>
         <ul className="mt-6 grid gap-3 md:grid-cols-2">
           {partners.map((item) => (
@@ -55,7 +56,7 @@ export default async function PartnershipsPage() {
             </p>
           )}
         </div>
-      </section>
+      </Reveal>
     </>
   );
 }

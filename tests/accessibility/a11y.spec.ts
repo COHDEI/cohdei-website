@@ -3,6 +3,17 @@ import { expect, test } from "@playwright/test";
 
 test("homepage has no serious accessibility violations", async ({ page }) => {
   await page.goto("/");
+  await page.waitForTimeout(1200);
+  await page.evaluate(async () => {
+    const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+    const height = document.body.scrollHeight;
+    for (let y = 0; y < height; y += 520) {
+      window.scrollTo(0, y);
+      await delay(120);
+    }
+    window.scrollTo(0, 0);
+    await delay(400);
+  });
   const results = await new AxeBuilder({ page }).analyze();
   const serious = results.violations.filter(
     (item) => item.impact === "serious" || item.impact === "critical",

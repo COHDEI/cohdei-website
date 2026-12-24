@@ -1,5 +1,6 @@
 import { PageIntro } from "@/components/editorial/PageIntro";
 import { PrimaryAction, TextLink } from "@/components/buttons/TextLink";
+import { Reveal } from "@/components/motion/Reveal";
 import { createMetadata } from "@/lib/seo/metadata";
 
 export const metadata = createMetadata({
@@ -23,7 +24,7 @@ export default function GetInvolvedPage() {
         }}
       />
       <section className="site-wrap grid gap-12 py-12 md:grid-cols-3">
-        <article>
+        <Reveal>
           <h2 className="display-sub">Volunteer</h2>
           <p className="mt-4 text-[var(--color-slate)]">
             Core team support, occasional volunteering, professional skills and community
@@ -32,15 +33,15 @@ export default function GetInvolvedPage() {
           <div className="mt-5">
             <TextLink href="/get-involved/volunteer/">Volunteer pathways</TextLink>
           </div>
-        </article>
-        <article>
+        </Reveal>
+        <Reveal>
           <h2 className="display-sub">Expertise</h2>
           <p className="mt-4 text-[var(--color-slate)]">
             Healthcare, veterinary, environmental and community professionals can help shape
             responsible practice.
           </p>
-        </article>
-        <article>
+        </Reveal>
+        <Reveal>
           <h2 className="display-sub">Partnerships</h2>
           <p className="mt-4 text-[var(--color-slate)]">
             Public institutions, academic organisations and community groups can explore
@@ -49,7 +50,7 @@ export default function GetInvolvedPage() {
           <div className="mt-5">
             <TextLink href="/get-involved/partnerships/">Partnership pathways</TextLink>
           </div>
-        </article>
+        </Reveal>
       </section>
       <section className="site-wrap pb-24">
         <PrimaryAction href="/contact/" tone="solid">

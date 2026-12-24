@@ -19,13 +19,16 @@ function OrganicForm({
 
   useFrame((state) => {
     if (!mesh.current) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return;
     const t = state.clock.elapsedTime;
-    mesh.current.rotation.y = t * 0.12;
-    mesh.current.rotation.x = Math.sin(t * 0.2) * 0.08;
+    mesh.current.rotation.y = t * 0.35;
+    mesh.current.rotation.x = Math.sin(t * 0.55) * 0.18;
+    mesh.current.position.y = position[1] + Math.sin(t * 0.9 + position[0]) * 0.12;
   });
 
   return (
-    <mesh ref={mesh} position={position} scale={active ? scale * 1.08 : scale}>
+    <mesh ref={mesh} position={position} scale={active ? scale * 1.16 : scale}>
       <icosahedronGeometry args={[1, 4]} />
       <meshStandardMaterial color={color} roughness={0.38} metalness={0.08} />
     </mesh>
@@ -44,9 +47,12 @@ function Scene({ stage }: { stage: number }) {
     [],
   );
 
-  useFrame(() => {
+  useFrame((state) => {
     if (!group.current) return;
-    group.current.rotation.y += 0.0015;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return;
+    group.current.rotation.y = Math.sin(state.clock.elapsedTime * 0.25) * 0.28;
+    group.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.18) * 0.08;
   });
 
   return (

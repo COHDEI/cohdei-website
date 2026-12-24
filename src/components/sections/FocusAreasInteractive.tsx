@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { SiteImage } from "@/components/media/SiteImage";
 import { TextLink } from "@/components/buttons/TextLink";
+import { ImageReveal } from "@/components/motion/ImageReveal";
 import type { FocusArea } from "@/content/types/content";
 
 export function FocusAreasInteractive({ areas }: { areas: FocusArea[] }) {
@@ -24,7 +25,11 @@ export function FocusAreasInteractive({ areas }: { areas: FocusArea[] }) {
               <button
                 key={area.slug}
                 type="button"
-                className={`border-0 py-5 text-left ${index === active ? "text-[var(--color-ink)]" : "text-[var(--color-slate)]"}`}
+                className={`rounded-[var(--radius-md)] border-0 px-4 py-5 text-left transition-colors duration-300 ${
+                  index === active
+                    ? "bg-white text-[var(--color-ink)]"
+                    : "text-[var(--color-slate)] hover:bg-white/70"
+                }`}
                 onMouseEnter={() => setActive(index)}
                 onFocus={() => setActive(index)}
                 onClick={() => setActive(index)}
@@ -40,9 +45,13 @@ export function FocusAreasInteractive({ areas }: { areas: FocusArea[] }) {
             ))}
           </div>
           <div>
-            <div className="relative aspect-[4/5] overflow-hidden md:aspect-[5/4]">
+            <ImageReveal
+              key={current.slug}
+              immediate
+              className="relative aspect-[4/5] md:aspect-[5/4]"
+            >
               <SiteImage image={current.image} sizes="(max-width: 1024px) 100vw, 50vw" />
-            </div>
+            </ImageReveal>
             <div className="mt-6">
               <TextLink href={`/our-work/${current.slug}/`}>Read about {current.title}</TextLink>
             </div>

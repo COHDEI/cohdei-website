@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { PrimaryAction } from "@/components/buttons/TextLink";
 import { PageIntro } from "@/components/editorial/PageIntro";
+import { Reveal } from "@/components/motion/Reveal";
 import { contentRepository } from "@/content/repositories/content-repository";
 import { createMetadata } from "@/lib/seo/metadata";
 
@@ -29,18 +30,18 @@ export default async function FocusAreaPage({ params }: { params: Promise<{ slug
     <>
       <PageIntro eyebrow="Our Work" title={area.title} body={area.summary} image={area.image} />
       <section className="site-wrap grid gap-12 py-12 md:grid-cols-2">
-        <div>
+        <Reveal>
           <h2 className="display-sub">The challenge</h2>
           <p className="mt-4 text-[var(--color-slate)] body-lg">{area.challenge}</p>
-        </div>
-        <div>
+        </Reveal>
+        <Reveal>
           <h2 className="display-sub">Why it matters</h2>
           <p className="mt-4 text-[var(--color-slate)] body-lg">{area.whyItMatters}</p>
-        </div>
+        </Reveal>
       </section>
       <section className="bg-[var(--color-soft)] py-20">
         <div className="site-wrap grid gap-12 md:grid-cols-2">
-          <div>
+          <Reveal>
             <h2 className="display-sub">Intended approach</h2>
             <ul className="mt-6 grid gap-4">
               {area.approach.map((item) => (
@@ -49,8 +50,8 @@ export default async function FocusAreaPage({ params }: { params: Promise<{ slug
                 </li>
               ))}
             </ul>
-          </div>
-          <div>
+          </Reveal>
+          <Reveal>
             <h2 className="display-sub">Intended community benefits</h2>
             <ul className="mt-6 grid gap-4">
               {area.benefits.map((item) => (
@@ -59,10 +60,10 @@ export default async function FocusAreaPage({ params }: { params: Promise<{ slug
                 </li>
               ))}
             </ul>
-          </div>
+          </Reveal>
         </div>
       </section>
-      <section className="site-wrap py-20">
+      <Reveal className="site-wrap py-20">
         <h2 className="display-section">Take part in this work</h2>
         <p className="mt-4 max-w-2xl text-[var(--color-slate)] body-lg">
           Volunteers and partners can help COHDEI prepare responsible community programmes.
@@ -72,7 +73,7 @@ export default async function FocusAreaPage({ params }: { params: Promise<{ slug
             Get involved
           </PrimaryAction>
         </div>
-      </section>
+      </Reveal>
     </>
   );
 }

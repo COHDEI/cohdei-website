@@ -1,13 +1,16 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-
-let lastPathname: string | null = null;
 
 export function PageTransition({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const showCurtain = lastPathname !== null && lastPathname !== pathname;
-  lastPathname = pathname;
+  const previousPathname = useRef<string | null>(null);
+  const showCurtain = previousPathname.current !== null && previousPathname.current !== pathname;
+
+  useEffect(() => {
+    previousPathname.current = pathname;
+  }, [pathname]);
 
   return (
     <>

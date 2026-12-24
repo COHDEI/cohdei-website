@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import { PrimaryAction } from "@/components/buttons/TextLink";
 import { homepageContent } from "@/content/homepage";
 
@@ -13,20 +13,24 @@ const OneHealthScene = dynamic(() => import("@/components/three/OneHealthScene")
   ),
 });
 
+function subscribe() {
+  return () => undefined;
+}
+
+function getWebglSnapshot() {
+  try {
+    const canvas = document.createElement("canvas");
+    return Boolean(canvas.getContext("webgl"));
+  } catch {
+    return false;
+  }
+}
+
 export function OneHealthExperience() {
   const stages = homepageContent.oneHealth.stages;
   const [stage, setStage] = useState(0);
-  const [webgl, setWebgl] = useState(false);
+  const webgl = useSyncExternalStore(subscribe, getWebglSnapshot, () => false);
   const current = stages[stage] ?? stages[0];
-
-  useEffect(() => {
-    try {
-      const canvas = document.createElement("canvas");
-      setWebgl(Boolean(canvas.getContext("webgl")));
-    } catch {
-      setWebgl(false);
-    }
-  }, []);
 
   const buttons = useMemo(() => stages.map((item, index) => ({ ...item, index })), [stages]);
 

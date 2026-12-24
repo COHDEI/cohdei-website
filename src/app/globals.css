@@ -1,0 +1,69 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+@import "../styles/typography.css";
+@import "../styles/motion.css";
+
+@theme inline {
+  --color-primary: var(--color-primary);
+  --color-deep: var(--color-deep);
+  --color-midnight: var(--color-midnight);
+  --color-electric: var(--color-electric);
+  --color-sky: var(--color-sky);
+  --color-ice: var(--color-ice);
+  --color-soft: var(--color-soft);
+  --color-ink: var(--color-ink);
+  --color-slate: var(--color-slate);
+  --color-amber: var(--color-amber);
+  --font-sans: var(--font-manrope);
+  --font-serif: var(--font-instrument);
+}
+
+html {
+  background: var(--color-white);
+  color: var(--color-ink);
+}
+
+body {
+  min-height: 100dvh;
+  background: var(--color-white);
+  color: var(--color-ink);
+  font-family: var(--font-manrope), sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #cfe4ff;
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  background: var(--color-midnight);
+  color: white;
+  padding: 0.75rem 1rem;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.site-wrap {
+  width: min(100% - (var(--space-gutter) * 2), var(--content-max));
+  margin-inline: auto;
+}
+
+.prose-cohdei {
+  max-width: 42rem;
+}
+
+.prose-cohdei p + p {
+  margin-top: 1.1rem;
+}

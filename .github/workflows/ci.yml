@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+    branches: [main, feat/cohdei-v1]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: ${{ hashFiles('pnpm-lock.yaml') != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: pnpm
+      - name: Enable pnpm
+        run: |
+          corepack enable
+          corepack prepare pnpm@12.30.1 --activate
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      - name: Generate brand rasters
+        run: pnpm generate:brand
+      - name: Validate assets
+        run: pnpm validate:assets
+      - name: Validate content
+        run: pnpm validate:content
+      - name: Lint
+        run: pnpm lint
+      - name: Format
+        run: pnpm format
+      - name: Typecheck
+        run: pnpm typecheck
+      - name: Unit tests
+        run: pnpm test
+      - name: Production build
+        run: pnpm build
+      - name: Verify static export
+        run: test -f out/index.html && test -f out/404.html
+      - name: Validate internal links
+        run: pnpm validate:links
+      - name: Install Playwright
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Browser tests
+        run: pnpm test:e2e
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-screenshots
+          path: screenshots
+          if-no-files-found: ignore
+      - name: Upload static export
+        uses: actions/upload-artifact@v4
+        with:
+          name: static-export
+          path: out
+      - name: Dependency audit
+        run: pnpm audit --prod
+        continue-on-error: true

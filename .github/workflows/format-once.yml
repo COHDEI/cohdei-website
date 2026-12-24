@@ -1,0 +1,33 @@
+name: Format once
+
+on:
+  push:
+    branches: [feat/cohdei-premium-redesign]
+
+permissions:
+  contents: read
+
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      - name: Enable pnpm
+        run: |
+          corepack enable
+          corepack prepare pnpm@12.30.1 --activate
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      - name: Write Prettier output
+        run: pnpm exec prettier --write .
+      - name: Save Prettier diff
+        run: git diff > prettier.diff
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prettier-diff
+          path: prettier.diff
+          if-no-files-found: error

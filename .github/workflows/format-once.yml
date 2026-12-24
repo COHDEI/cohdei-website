@@ -2,6 +2,10 @@ name: Format once
 
 on:
   workflow_dispatch:
+  push:
+    branches: [feat/cohdei-v1]
+    paths:
+      - .github/workflows/format-once.yml
 
 permissions:
   contents: read

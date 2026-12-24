@@ -21,7 +21,10 @@ export function SiteFooter({ items }: { items: NavItem[] }) {
         </nav>
       </div>
       <div className="site-wrap overflow-hidden pb-8">
-        <p className="select-none text-[18vw] font-semibold leading-none tracking-[-0.07em] text-white/8">
+        <p
+          aria-hidden="true"
+          className="select-none text-[22vw] font-semibold leading-none tracking-[-0.07em] text-white/40 md:text-[18vw]"
+        >
           COHDEI
         </p>
         <p className="mt-6 text-sm text-white/50">© {new Date().getFullYear()} COHDEI</p>

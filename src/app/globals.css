@@ -21,10 +21,12 @@
 html {
   background: var(--color-white);
   color: var(--color-ink);
+  overflow-x: clip;
 }
 
 body {
   min-height: 100dvh;
+  overflow-x: clip;
   background: var(--color-white);
   color: var(--color-ink);
   font-family: var(--font-manrope), sans-serif;

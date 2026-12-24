@@ -19,6 +19,7 @@ test-results
 blob-report
 .lighthouseci
 screenshots
+.review-shots
 
 # local briefs
 prompt.md

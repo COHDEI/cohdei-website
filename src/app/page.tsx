@@ -21,7 +21,7 @@ export default async function HomePage() {
   return (
     <>
       <section className="relative min-h-[100dvh] bg-[var(--color-soft)] pt-[var(--header-h)]">
-        <div className="grid min-h-[calc(100dvh-var(--header-h))] lg:grid-cols-[0.92fr_1.08fr]">
+        <div className="grid min-h-[calc(100dvh-var(--header-h))] grid-cols-1 lg:grid-cols-[0.92fr_1.08fr]">
           <div className="site-wrap flex flex-col justify-end py-12 lg:max-w-none lg:px-[max(var(--space-gutter),calc((100vw-var(--content-max))/2))] lg:py-20">
             <p className="label text-[var(--color-primary)]">{homepage.hero.eyebrow}</p>
             <h1 className="display-hero mt-6 max-w-xl">
@@ -39,7 +39,7 @@ export default async function HomePage() {
               </TextLink>
             </div>
           </div>
-          <div className="relative min-h-[58vh] lg:min-h-full">
+          <div className="relative min-h-[58vh] w-full overflow-hidden lg:min-h-full">
             <SiteImage
               image={homepage.hero.image}
               priority

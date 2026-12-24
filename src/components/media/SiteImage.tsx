@@ -18,7 +18,7 @@ export function SiteImage({ image, className, priority, sizes }: SiteImageProps)
       height={image.height}
       priority={priority}
       sizes={sizes ?? "(max-width: 768px) 100vw, 50vw"}
-      className={cn("h-full w-full object-cover", className)}
+      className={cn("h-full w-full max-w-full object-cover", className)}
     />
   );
 }

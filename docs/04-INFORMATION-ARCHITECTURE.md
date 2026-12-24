@@ -17,6 +17,6 @@ Published routes:
 - `/privacy/`
 - `/accessibility/`
 
-`/projects/`, `/stories/` and `/media/` return 404 until verified records exist.
+`/projects/`, `/stories/` and `/media/` are not published until verified records exist. Requests to those paths return the static 404 page.
 
 Future routes such as `/impact`, `/team`, `/donate` and `/events` remain unpublished.

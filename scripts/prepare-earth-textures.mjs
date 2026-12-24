@@ -12,12 +12,13 @@ const sources = {
     "https://eoimages.gsfc.nasa.gov/images/imagerecords/73000/73909/world.topo.bathy.200412.3x5400x2700.jpg",
   ],
   clouds: [
-    "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-clouds/july/cloud.W.200207.3x5400x2700.jpg",
     "https://eoimages.gsfc.nasa.gov/images/imagerecords/57000/57747/cloud_combined_2048.jpg",
+    "https://cdn.jsdelivr.net/gh/mrdoob/three.js@r170/examples/textures/planets/earth_clouds_1024.png",
+    "https://raw.githubusercontent.com/mrdoob/three.js/r170/examples/textures/planets/earth_clouds_1024.png",
   ],
   night: [
-    "https://eoimages.gsfc.nasa.gov/images/imagerecords/79000/79765/dnb_land_ocean_ice.2012.3600x1800.jpg",
     "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/79000/79765/dnb_land_ocean_ice.2012.3600x1800.jpg",
+    "https://eoimages.gsfc.nasa.gov/images/imagerecords/79000/79765/dnb_land_ocean_ice.2012.3600x1800.jpg",
   ],
 };
 
@@ -26,15 +27,19 @@ async function download(urls, dest) {
   let lastError = "No URL succeeded";
   for (const url of urls) {
     try {
-      const response = await fetch(url);
+      const response = await fetch(url, {
+        headers: { "User-Agent": "COHDEI-website-build/1.0" },
+      });
       if (!response.ok || !response.body) {
         lastError = `${url} -> ${response.status}`;
+        console.warn(lastError);
         continue;
       }
       await pipeline(Readable.fromWeb(response.body), createWriteStream(dest));
       return;
     } catch (error) {
       lastError = `${url} -> ${error instanceof Error ? error.message : "download failed"}`;
+      console.warn(lastError);
     }
   }
   throw new Error(lastError);

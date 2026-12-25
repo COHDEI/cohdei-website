@@ -141,7 +141,7 @@ test.describe("public routes", () => {
     await page.goto("/");
     await page.locator("#one-health-heading").scrollIntoViewIfNeeded();
     await expect(page.locator("#one-health-heading")).toBeVisible();
-    await expect(page.locator('[data-earth="fallback"]')).toBeVisible({ timeout: 8000 });
+    await expect(page.locator(".earth-fallback")).toBeVisible({ timeout: 8000 });
   });
 
   test("homepage shows the Earth fallback after WebGL context loss", async ({ page }) => {
@@ -154,7 +154,7 @@ test.describe("public routes", () => {
       const gl = canvas.getContext("webgl2");
       gl?.getExtension("WEBGL_lose_context")?.loseContext();
     });
-    await expect(page.locator('[data-earth="fallback"]')).toBeVisible({ timeout: 8000 });
+    await expect(page.locator(".earth-fallback")).toBeVisible({ timeout: 8000 });
     await expect(page.locator("#one-health-heading")).toBeVisible();
   });
 

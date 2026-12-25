@@ -2,8 +2,8 @@
 
 - Phase: premium redesign verification
 - Branch: `feat/cohdei-premium-redesign`
-- Objective: deliver the remaining brand, Earth reliability and fallback work
-- Last completed: controlled Earth pixel ratio, geometry resolution, and refresh-rate-independent camera and rotation
-- Blockers: Pull request #4 is open and must not be merged without authorisation
-- CI: `a6a43af` passed lint, format, typecheck and unit tests; later verify steps still need confirmation
-- Next: push the pixel-ratio and animation commit, monitor pull request #4, inspect screenshot and brand artifacts
+- Objective: resolve the pull request #4 browser check and merge after all CI passes
+- Last completed: fixed the context-loss browser check to target the visible Earth fallback element
+- Blockers: corrected commit is awaiting GitHub Actions
+- CI: PR #4 verify failed because a context-loss assertion matched both the Earth wrapper and fallback element; visual review passed
+- Next: push the selector correction, monitor all pull request checks, then merge when green

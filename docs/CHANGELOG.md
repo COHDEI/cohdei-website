@@ -13,6 +13,7 @@
 - Loaded the Earth scene progressively: keep Three.js out of the hero bundle, start near the One Health section, show the 2K colour map first, then upgrade.
 - Disposed Earth GPU resources on unmount and suspended rendering while the panel is offscreen or the page is hidden.
 - Capped Earth pixel ratio and geometry, and made camera and rotation damping independent of refresh rate.
+- Fixed the WebGL context-loss browser assertion to target the visible fallback element.
 
 ## 2026-12-24
 

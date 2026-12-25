@@ -3,7 +3,7 @@
 - Phase: premium redesign verification
 - Branch: `feat/cohdei-premium-redesign`
 - Objective: deliver the creative redesign from the current master prompt
-- Last completed: Community Emblem production assets, WebGL2 capability detection, Earth lifecycle cleanup, and sticky One Health framing
-- Blockers: GitHub Actions has not yet been verified on the latest commit
-- CI: `4d72d70` passed verify, visual review and the Vercel preview. Later brand and Earth changes still need a fresh run
-- Next: push the current work, monitor pull request checks, inspect screenshot and brand artifacts
+- Last completed: Earth and One Health error boundaries, plus Community Emblem assets on `7961aed`
+- Blockers: Pull request #3 was merged at `4d72d70`. Later branch commits still need a new pull request
+- CI: `7961aed` verify run `51692301942` succeeded, including lint, format, typecheck, build and browser tests
+- Next: push the error-boundary commit, open a new pull request, inspect visual artifacts

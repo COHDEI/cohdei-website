@@ -15,10 +15,18 @@ import { useWebGLCapabilities } from "@/hooks/useWebGLSupport";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const EarthScene = dynamic(() => import("@/components/three/EarthScene"), {
-  ssr: false,
-  loading: () => <EarthFallback />,
-});
+const EarthScene = dynamic(
+  () =>
+    import("@/components/three/EarthScene").catch(() => ({
+      default: function EarthSceneUnavailable() {
+        return <EarthFallback />;
+      },
+    })),
+  {
+    ssr: false,
+    loading: () => <EarthFallback />,
+  },
+);
 
 export function OneHealthExperience() {
   const stages = homepageContent.oneHealth.stages;
@@ -142,7 +150,7 @@ export function OneHealthExperience() {
           className="relative mx-auto h-[26rem] w-full max-w-[36rem] md:h-[36rem]"
         >
           {useScene ? (
-            <EarthErrorBoundary>
+            <EarthErrorBoundary resetKey={`${mobile}-${reduced}-${capabilities.maxTextureSize}`}>
               <EarthScene
                 progressRef={progressRef}
                 reduced={reduced}

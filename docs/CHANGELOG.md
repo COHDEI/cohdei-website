@@ -7,6 +7,7 @@
 - Corrected the mobile menu overlay, held the Earth fallback until WebGL is ready, and applied Prettier formatting from GitHub Actions.
 - Replaced the crescent mark with the Community Emblem, added a full brand asset set, required WebGL2 for the Earth scene, and restored sticky chapter framing.
 - Moved Earth canvas listeners, texture loading and first-frame signalling into effects that clean up on unmount.
+- Isolated Earth and One Health failures behind error boundaries so the fallback and surrounding page stay available.
 
 ## 2026-12-24
 

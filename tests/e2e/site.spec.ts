@@ -62,6 +62,7 @@ test.describe("public routes", () => {
     });
     await page.goto("/");
     await page.locator("#one-health-heading").scrollIntoViewIfNeeded();
+    await expect(page.locator("#one-health-heading")).toBeVisible();
     await expect(page.locator('[data-earth="fallback"]')).toBeVisible({ timeout: 8000 });
   });
 
@@ -69,6 +70,7 @@ test.describe("public routes", () => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
     await page.locator("#one-health-heading").scrollIntoViewIfNeeded();
+    await expect(page.locator("#one-health-heading")).toBeVisible();
     await expect(page.locator('[data-earth="fallback"]')).toBeVisible({ timeout: 8000 });
   });
 

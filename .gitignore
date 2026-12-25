@@ -12,6 +12,9 @@ next-env.d.ts
 .env.local
 .env.*.local
 
+# generated earth textures
+public/earth
+
 # test / ci
 coverage
 playwright-report
@@ -20,6 +23,7 @@ blob-report
 .lighthouseci
 screenshots
 .review-shots
+.review-shots-*
 
 # local briefs
 prompt.md

@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main, feat/cohdei-v1, feat/radius-and-motion]
+    branches: [main, feat/cohdei-premium-redesign]
   pull_request:
 
 concurrency:
@@ -15,7 +15,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - name: Require lockfile
@@ -35,6 +35,8 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Generate brand rasters
         run: pnpm generate:brand
+      - name: Prepare Earth textures
+        run: pnpm prepare:earth
       - name: Validate assets
         run: pnpm validate:assets
       - name: Validate content
@@ -57,6 +59,16 @@ jobs:
         run: pnpm exec playwright install --with-deps chromium
       - name: Browser tests
         run: pnpm test:e2e
+      - name: Lighthouse
+        run: pnpm exec lhci autorun --config=lighthouserc.cjs
+        continue-on-error: true
+      - name: Upload Lighthouse
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse
+          path: screenshots/lighthouse
+          if-no-files-found: ignore
       - name: Upload screenshots
         if: always()
         uses: actions/upload-artifact@v4

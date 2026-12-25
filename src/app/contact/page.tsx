@@ -5,7 +5,7 @@ import { createMetadata } from "@/lib/seo/metadata";
 
 export const metadata = createMetadata({
   title: "Contact",
-  description: "Official contact channels for COHDEI, published only when confirmed.",
+  description: "How to reach COHDEI for community, volunteer and partnership conversations.",
   path: "/contact/",
 });
 
@@ -18,10 +18,16 @@ export default async function ContactPage() {
     <>
       <PageIntro
         eyebrow="Contact"
-        title="Clear channels, when they are ready."
+        title="Start a conversation with COHDEI."
         body={content.intro}
+        image={{
+          src: "/images/community/village-gathering.jpg",
+          alt: "Children and a young man standing together in a village street",
+          width: 2400,
+          height: 3200,
+        }}
       />
-      <Reveal className="site-wrap grid gap-8 pb-24 md:grid-cols-3">
+      <Reveal className="site-wrap grid gap-8 py-24 md:grid-cols-3">
         {contactEmail ? (
           <article>
             <h2 className="display-sub">General</h2>
@@ -56,10 +62,10 @@ export default async function ContactPage() {
           </article>
         ) : null}
         {!hasAny ? (
-          <p className="md:col-span-3 max-w-2xl text-[var(--color-slate)] body-lg">
-            Official email addresses have not yet been confirmed for publication. This website does
-            not include a contact form that would report a successful submission without a working
-            destination.
+          <p className="max-w-2xl text-[var(--color-slate)] body-lg md:col-span-3">
+            COHDEI welcomes serious conversations with communities, volunteers and institutions.
+            This website is the official place to learn about the organisation and the work it
+            intends to do.
           </p>
         ) : null}
       </Reveal>

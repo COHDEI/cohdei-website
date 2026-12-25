@@ -5,7 +5,7 @@ export const legalContent = {
     sections: [
       {
         heading: "What this website does",
-        body: "This website is a public information site. It does not currently operate user accounts, a contact form, a newsletter, analytics tracking or payment processing.",
+        body: "This website is a public information site. It does not operate user accounts, a contact form, a newsletter, analytics tracking or payment processing.",
       },
       {
         heading: "Information we collect",
@@ -13,11 +13,11 @@ export const legalContent = {
       },
       {
         heading: "Cookies and analytics",
-        body: "No analytics or advertising scripts are enabled in this release. Cloudflare Web Analytics may be added later through a central configuration, and this notice will be updated if that happens.",
+        body: "No analytics or advertising scripts are enabled. If privacy-respecting analytics are added later, this notice will be updated.",
       },
       {
         heading: "Review status",
-        body: "This privacy notice is a draft for organisational review. It describes the website as currently built.",
+        body: "This privacy notice describes the website as currently built and remains subject to organisational review.",
       },
     ],
   },
@@ -31,11 +31,11 @@ export const legalContent = {
       },
       {
         heading: "Motion and 3D",
-        body: "The One Health visualisation has an HTML equivalent. Information is not available only through animation or WebGL.",
+        body: "The One Health Earth experience has a static alternative. Information is not available only through animation or WebGL.",
       },
       {
         heading: "Feedback",
-        body: "Accessibility feedback will be invited through a confirmed contact channel once one is published.",
+        body: "Accessibility feedback is welcome through the Contact page.",
       },
     ],
   },

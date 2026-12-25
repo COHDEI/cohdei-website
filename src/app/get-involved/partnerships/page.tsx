@@ -29,8 +29,14 @@ export default async function PartnershipsPage() {
         eyebrow="Partnerships"
         title="Collaboration should be useful to communities."
         body="COHDEI intends to work with institutions that share a serious interest in community health, prevention and local capacity."
+        image={{
+          src: "/images/health/healthcare-rural-visit.jpg",
+          alt: "Health workers speaking with women and children outside a mud-brick home",
+          width: 2400,
+          height: 1600,
+        }}
       />
-      <Reveal className="site-wrap py-8">
+      <Reveal className="site-wrap py-24">
         <h2 className="display-sub">Potential collaboration</h2>
         <ul className="mt-6 grid gap-3 md:grid-cols-2">
           {partners.map((item) => (
@@ -51,8 +57,8 @@ export default async function PartnershipsPage() {
             </p>
           ) : (
             <p className="mt-4 text-[var(--color-slate)] body-lg">
-              An official partnership email has not yet been confirmed. This page will be updated
-              when that channel is approved. No inactive enquiry form is shown.
+              COHDEI welcomes institutions that want to support responsible community health work.
+              Partnership conversations can begin through the Contact page.
             </p>
           )}
         </div>

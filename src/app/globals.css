@@ -16,10 +16,6 @@
   --color-amber: var(--color-amber);
   --font-sans: var(--font-manrope);
   --font-serif: var(--font-instrument);
-  --radius-sm: var(--radius-sm);
-  --radius-md: var(--radius-md);
-  --radius-lg: var(--radius-lg);
-  --radius-xl: var(--radius-xl);
 }
 
 html {
@@ -45,7 +41,6 @@ body {
 :focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 3px;
-  border-radius: var(--radius-sm);
 }
 
 .skip-link {
@@ -78,13 +73,43 @@ body {
 
 .media-frame {
   overflow: hidden;
-  border-radius: var(--radius-lg);
 }
 
-.radius-md {
-  border-radius: var(--radius-md);
+.hero-scrim {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(4, 21, 45, 0.78) 0%,
+      rgba(4, 21, 45, 0.28) 52%,
+      rgba(4, 21, 45, 0.12) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(4, 21, 45, 0.28) 0%,
+      rgba(4, 21, 45, 0.08) 40%,
+      rgba(4, 21, 45, 0.72) 100%
+    );
 }
 
-.radius-lg {
-  border-radius: var(--radius-lg);
+.one-health-scroll {
+  height: 480vh;
+}
+
+.one-health-scroll .one-health-panel {
+  position: sticky;
+  top: 0;
+}
+
+.earth-fallback {
+  display: grid;
+  height: 100%;
+  place-items: center;
+}
+
+[data-section] {
+  scroll-margin-top: calc(var(--header-h) + 0.75rem);
+}
+
+.text-reveal {
+  overflow: hidden;
 }

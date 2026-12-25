@@ -27,6 +27,51 @@ test.describe("public routes", () => {
     });
   }
 
+  test("homepage presents the Earth experience", async ({ page }) => {
+    await page.goto("/");
+    await page.locator("#one-health-heading").scrollIntoViewIfNeeded();
+    await expect(page.locator('[data-earth="webgl"] canvas')).toBeVisible({ timeout: 15000 });
+  });
+
+  test("mobile menu opens as a full navigation surface", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+    await page.getByRole("button", { name: "Open menu" }).click();
+    const menu = page.getByRole("navigation", { name: "Mobile" });
+    await expect(menu).toBeVisible();
+    await expect(menu.getByRole("link", { name: "About" })).toBeVisible();
+    await expect(menu.getByRole("link", { name: "One Health" })).toBeVisible();
+    await expect(menu.getByRole("link", { name: "Our Work" })).toBeVisible();
+    await expect(menu.getByRole("link", { name: "Contact" })).toBeVisible();
+    await expect(menu.getByRole("link", { name: "Get Involved" })).toBeVisible();
+  });
+
+  test("homepage presents the Earth fallback when WebGL is unavailable", async ({ page }) => {
+    await page.addInitScript(() => {
+      const original = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function getContext(
+        this: HTMLCanvasElement,
+        contextId: string,
+        options?: unknown,
+      ) {
+        if (contextId === "webgl" || contextId === "webgl2" || contextId === "experimental-webgl") {
+          return null;
+        }
+        return original.call(this, contextId as "2d", options as CanvasRenderingContext2DSettings);
+      } as typeof HTMLCanvasElement.prototype.getContext;
+    });
+    await page.goto("/");
+    await page.locator("#one-health-heading").scrollIntoViewIfNeeded();
+    await expect(page.locator('[data-earth="fallback"]')).toBeVisible({ timeout: 8000 });
+  });
+
+  test("reduced motion keeps the Earth fallback available", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    await page.locator("#one-health-heading").scrollIntoViewIfNeeded();
+    await expect(page.locator('[data-earth="fallback"]')).toBeVisible({ timeout: 8000 });
+  });
+
   test("unpublished collections stay unavailable", async ({ page }) => {
     const projects = await page.goto("/projects/");
     expect(projects?.status()).toBe(404);

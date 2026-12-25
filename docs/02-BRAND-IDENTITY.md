@@ -2,22 +2,24 @@
 
 Proposed identity, pending organisational approval.
 
-## Concept
+## Selected concept
 
-Three nested organic arcs form a C around a shared centre. The outer arc is environmental health, the middle arc is animal health, and the inner arc is human health. A small amber point marks the human centre of the system.
+Community Emblem. A strong letter C holds a simplified human figure and a rising leaf. The mark is intended to suggest protection, shared life and community connection.
 
-Internal directions considered:
+## Concepts considered
 
-1. Three separate icons joined by a line. Rejected as too literal.
-2. A globe and leaf. Rejected as a generic NGO template.
-3. Nested C arcs with a shared centre. Selected for silhouette, small-size clarity and One Health meaning.
+1. Living Connection. Rejected as too abstract at small sizes.
+2. Community Emblem. Selected.
+3. Shared Life. Rejected as too close to a generic triad.
+
+Comparison artwork is in `public/brand/concepts/`.
 
 ## Assets
 
-All production files live in `public/brand/`.
+Production files live in `public/brand/`. Raster derivatives are generated in GitHub Actions.
 
 ## Usage
 
-- Navigation uses the concise lockup.
+- Navigation uses the horizontal lockup.
 - The full organisation name appears in the footer and About page.
 - Do not add medical crosses, Red Cross or Red Crescent marks, or Lucide-assembled logos.

@@ -26,6 +26,7 @@ for (const file of htmlFiles) {
       href.startsWith("/_next") ||
       href.startsWith("/brand") ||
       href.startsWith("/images") ||
+      href.startsWith("/earth") ||
       href.startsWith("/illustrations")
     ) {
       const asset = join("out", href);

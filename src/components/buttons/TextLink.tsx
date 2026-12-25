@@ -39,7 +39,7 @@ export function PrimaryAction({
 }) {
   const styles =
     tone === "solid"
-      ? "bg-[var(--color-primary)] text-white hover:bg-[var(--color-deep)]"
+      ? "bg-[var(--color-primary)] text-white hover:bg-[var(--color-institutional)]"
       : tone === "light"
         ? "bg-white text-[var(--color-midnight)] hover:bg-[var(--color-ice)]"
         : "bg-[var(--color-midnight)] text-white hover:bg-[var(--color-deep)]";

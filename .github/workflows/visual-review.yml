@@ -10,7 +10,7 @@ permissions:
 jobs:
   screenshots:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - name: Require lockfile
@@ -24,9 +24,10 @@ jobs:
           corepack prepare pnpm@12.30.1 --activate
       - run: pnpm install --frozen-lockfile
       - run: pnpm generate:brand
+      - run: pnpm prepare:earth
       - run: pnpm build
       - run: pnpm exec playwright install --with-deps chromium
-      - run: pnpm exec playwright test tests/visual/screenshots.spec.ts
+      - run: pnpm test:visual
       - uses: actions/upload-artifact@v4
         with:
           name: full-visual-review

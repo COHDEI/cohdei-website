@@ -13,49 +13,60 @@ export function FocusAreasInteractive({ areas }: { areas: FocusArea[] }) {
   if (!current) return null;
 
   return (
-    <section className="bg-[var(--color-soft)] py-24 md:py-32" aria-labelledby="focus-heading">
+    <section
+      className="bg-[var(--color-soft)] py-24 md:py-32"
+      aria-labelledby="focus-heading"
+      data-section="focus"
+    >
       <div className="site-wrap">
         <p className="label text-[var(--color-primary)]">Our work</p>
         <h2 id="focus-heading" className="display-section mt-4 max-w-3xl">
           Four areas of attention, held together.
         </h2>
-        <div className="mt-14 grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
-          <div className="flex flex-col">
+        <div className="mt-14 hidden gap-12 lg:grid lg:grid-cols-[0.85fr_1.15fr]">
+          <div className="flex flex-col justify-center">
             {areas.map((area, index) => (
               <button
                 key={area.slug}
                 type="button"
-                className={`rounded-[var(--radius-md)] border-0 px-4 py-5 text-left transition-colors duration-300 ${
-                  index === active
-                    ? "bg-white text-[var(--color-ink)]"
-                    : "text-[var(--color-slate)] hover:bg-white/70"
+                className={`py-5 text-left transition-colors duration-300 ${
+                  index === active ? "text-[var(--color-ink)]" : "text-[var(--color-slate)]"
                 }`}
                 onMouseEnter={() => setActive(index)}
                 onFocus={() => setActive(index)}
                 onClick={() => setActive(index)}
               >
                 <span className="block text-sm text-[var(--color-primary)]">0{index + 1}</span>
-                <span className="mt-1 block text-3xl font-semibold tracking-[-0.04em]">
+                <span className="mt-1 block text-4xl font-semibold tracking-[-0.045em]">
                   {area.title}
-                </span>
-                <span className="mt-2 block max-w-md text-[var(--color-slate)]">
-                  {area.summary}
                 </span>
               </button>
             ))}
           </div>
           <div>
-            <ImageReveal
-              key={current.slug}
-              immediate
-              className="relative aspect-[4/5] md:aspect-[5/4]"
-            >
+            <ImageReveal key={current.slug} immediate className="relative aspect-[5/4]">
               <SiteImage image={current.image} sizes="(max-width: 1024px) 100vw, 50vw" />
             </ImageReveal>
-            <div className="mt-6">
+            <p className="mt-6 max-w-xl text-[var(--color-slate)] body-lg">{current.summary}</p>
+            <div className="mt-5">
               <TextLink href={`/our-work/${current.slug}/`}>Read about {current.title}</TextLink>
             </div>
           </div>
+        </div>
+        <div className="mt-12 grid gap-12 lg:hidden">
+          {areas.map((area, index) => (
+            <article key={area.slug}>
+              <ImageReveal className="relative aspect-[4/5]">
+                <SiteImage image={area.image} />
+              </ImageReveal>
+              <p className="mt-5 text-sm text-[var(--color-primary)]">0{index + 1}</p>
+              <h3 className="display-sub mt-2">{area.title}</h3>
+              <p className="mt-3 text-[var(--color-slate)]">{area.summary}</p>
+              <div className="mt-4">
+                <TextLink href={`/our-work/${area.slug}/`}>Read about {area.title}</TextLink>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>

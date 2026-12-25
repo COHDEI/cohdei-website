@@ -9,21 +9,21 @@ type LogoProps = {
 };
 
 export function Logo({ variant = "dark", compact = false, className }: LogoProps) {
-  const src = variant === "light" ? "/brand/cohdei-logo-white.svg" : "/brand/cohdei-logo.svg";
+  const src = compact
+    ? variant === "light"
+      ? "/brand/cohdei-symbol-white.svg"
+      : "/brand/cohdei-symbol.svg"
+    : variant === "light"
+      ? "/brand/cohdei-logo-white.svg"
+      : "/brand/cohdei-logo.svg";
 
   return (
     <Link href="/" className={cn("inline-flex items-center", className)} aria-label="COHDEI home">
       <Image
-        src={
-          compact
-            ? variant === "light"
-              ? "/brand/cohdei-symbol-white.svg"
-              : "/brand/cohdei-symbol.svg"
-            : src
-        }
+        src={src}
         alt="COHDEI"
-        width={compact ? 40 : 196}
-        height={compact ? 40 : 34}
+        width={compact ? 40 : 188}
+        height={compact ? 40 : 32}
         priority
       />
     </Link>

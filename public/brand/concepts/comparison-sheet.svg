@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" fill="none" role="img" aria-label="COHDEI logo concept comparison">
+  <rect width="960" height="420" fill="#FAFBFD"/>
+  <text x="40" y="48" fill="#101B2D" font-family="Arial, sans-serif" font-size="22">COHDEI logo concepts</text>
+  <g transform="translate(40 80)">
+    <rect width="280" height="300" fill="#F0F7FF"/>
+    <image href="concept-a-living-connection.svg" x="76" y="36" width="128" height="128"/>
+    <text x="24" y="200" fill="#101B2D" font-family="Arial, sans-serif" font-size="16">A. Living Connection</text>
+    <text x="24" y="228" fill="#4C5D72" font-family="Arial, sans-serif" font-size="13">Unified, but too abstract at small sizes.</text>
+  </g>
+  <g transform="translate(340 80)">
+    <rect width="280" height="300" fill="#04152D"/>
+    <image href="concept-b-community-emblem.svg" x="76" y="36" width="128" height="128"/>
+    <text x="24" y="200" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="16">B. Community Emblem</text>
+    <text x="24" y="228" fill="#DCEEFF" font-family="Arial, sans-serif" font-size="13">Selected. Clear C, human form and leaf.</text>
+  </g>
+  <g transform="translate(640 80)">
+    <rect width="280" height="300" fill="#F0F7FF"/>
+    <image href="concept-c-shared-life.svg" x="76" y="36" width="128" height="128"/>
+    <text x="24" y="200" fill="#101B2D" font-family="Arial, sans-serif" font-size="16">C. Shared Life</text>
+    <text x="24" y="228" fill="#4C5D72" font-family="Arial, sans-serif" font-size="13">Readable, but close to generic triad marks.</text>
+  </g>
+</svg>

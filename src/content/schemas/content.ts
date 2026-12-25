@@ -8,6 +8,7 @@ export const imageAssetSchema = z.object({
   width: z.number().positive(),
   height: z.number().positive(),
   mobileSrc: z.string().startsWith("/").optional(),
+  mobileAlt: z.string().min(8).optional(),
 });
 
 export const focusAreaSchema = z.object({

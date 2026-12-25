@@ -1,17 +1,19 @@
 .display-hero {
   font-family: var(--font-manrope), sans-serif;
   font-weight: 600;
-  font-size: clamp(2.6rem, 7vw, 6.6rem);
-  line-height: 0.96;
-  letter-spacing: -0.045em;
+  font-size: clamp(2.8rem, 7.4vw, 7.2rem);
+  line-height: 0.94;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
 }
 
 .display-section {
   font-family: var(--font-manrope), sans-serif;
   font-weight: 600;
-  font-size: clamp(2rem, 4.6vw, 4.6rem);
+  font-size: clamp(2.1rem, 4.8vw, 4.8rem);
   line-height: 1.02;
-  letter-spacing: -0.038em;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
 }
 
 .display-sub {
@@ -20,6 +22,7 @@
   font-size: clamp(1.5rem, 2.4vw, 2.4rem);
   line-height: 1.15;
   letter-spacing: -0.03em;
+  text-wrap: balance;
 }
 
 .serif-em {
@@ -30,13 +33,13 @@
 }
 
 .body-lg {
-  font-size: clamp(1.05rem, 1.2vw, 1.2rem);
+  font-size: clamp(1.05rem, 1.2vw, 1.22rem);
   line-height: 1.65;
 }
 
 .label {
-  font-size: 0.78rem;
-  letter-spacing: 0.12em;
+  font-size: 0.76rem;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   font-weight: 600;
 }

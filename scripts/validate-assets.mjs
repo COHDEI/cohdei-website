@@ -9,9 +9,14 @@ const required = [
   "public/brand/cohdei-wordmark.svg",
   "public/brand/cohdei-monochrome.svg",
   "public/brand/favicon.svg",
-  "public/illustrations/one-health-fallback.svg",
+  "public/earth/earth-color-2k.jpg",
+  "public/earth/earth-color-4k.jpg",
+  "public/earth/earth-bump.jpg",
+  "public/earth/earth-clouds.png",
+  "public/earth/earth-fallback.jpg",
   "public/images/hero/hero-farmer-cattle.jpg",
   "public/images/health/kaduna-clinician.jpg",
+  "public/images/health/healthcare-rural-visit.jpg",
   "public/images/animals/farmer-cattle-adamawa.jpg",
   "public/images/environment/river-fields-abuja.jpg",
   "public/images/community/aerial-village-kaduna.jpg",
@@ -35,4 +40,5 @@ function walk(dir) {
 }
 
 walk("public/images");
+walk("public/earth");
 console.log("Asset validation passed.");

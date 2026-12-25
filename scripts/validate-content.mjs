@@ -28,9 +28,10 @@ if (new Set(slugs).size !== slugs.length) {
   process.exit(1);
 }
 
-const imageRefs = [
-  ...readFileSync("src/content/homepage.ts", "utf8").matchAll(/src: "(\/images\/[^"]+)"/g),
-].map((match) => match[1]);
+const homepageSource = readFileSync("src/content/homepage.ts", "utf8");
+const imageRefs = [...homepageSource.matchAll(/(?:src|mobileSrc): "(\/images\/[^"]+)"/g)].map(
+  (match) => match[1],
+);
 for (const src of imageRefs) {
   if (!existsSync(`public${src}`)) {
     console.error(`Missing homepage image: ${src}`);

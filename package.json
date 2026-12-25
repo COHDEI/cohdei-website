@@ -9,6 +9,7 @@
   },
   "scripts": {
     "dev": "next dev",
+    "prebuild": "pnpm generate:brand && pnpm prepare:earth",
     "build": "next build",
     "start": "npx serve out",
     "lint": "eslint .",
@@ -16,12 +17,14 @@
     "format:write": "prettier --write .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:e2e": "playwright test",
+    "test:e2e": "playwright test tests/e2e tests/accessibility",
+    "test:visual": "playwright test tests/visual",
     "validate:content": "node scripts/validate-content.mjs",
     "validate:assets": "node scripts/validate-assets.mjs",
     "validate:links": "node scripts/validate-links.mjs",
     "optimize:images": "node scripts/optimize-images.mjs",
-    "generate:brand": "node scripts/generate-brand-rasters.mjs"
+    "generate:brand": "node scripts/generate-brand-rasters.mjs",
+    "prepare:earth": "node scripts/prepare-earth-textures.mjs"
   },
   "dependencies": {
     "@react-three/drei": "10.7.9",

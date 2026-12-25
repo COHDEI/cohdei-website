@@ -23,7 +23,7 @@ export const focusAreas: FocusArea[] = [
     ],
     image: {
       src: "/images/health/kaduna-clinician.jpg",
-      alt: "A clinician checking blood pressure during a community health visit",
+      alt: "A clinician taking a man's blood pressure during an outdoor health visit",
       width: 2400,
       height: 1720,
     },
@@ -51,7 +51,7 @@ export const focusAreas: FocusArea[] = [
     ],
     image: {
       src: "/images/animals/farmer-cattle-adamawa.jpg",
-      alt: "A herder walking with cattle through a rural village",
+      alt: "A herder walking toward cattle grazing beside village buildings",
       width: 2400,
       height: 3200,
     },
@@ -107,7 +107,7 @@ export const focusAreas: FocusArea[] = [
     ],
     image: {
       src: "/images/community/woman-harvesting-yams.jpg",
-      alt: "A woman preparing harvested yams in a rural community setting",
+      alt: "A woman seated outdoors preparing yams beside dense green foliage",
       width: 2400,
       height: 2015,
     },

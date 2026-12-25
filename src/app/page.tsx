@@ -1,9 +1,11 @@
-import { PrimaryAction, TextLink } from "@/components/buttons/TextLink";
+import { TextLink } from "@/components/buttons/TextLink";
 import { SiteImage } from "@/components/media/SiteImage";
 import { ImageReveal } from "@/components/motion/ImageReveal";
 import { Reveal } from "@/components/motion/Reveal";
+import { TextReveal } from "@/components/motion/TextReveal";
 import { ApproachJourney } from "@/components/sections/ApproachJourney";
 import { FocusAreasInteractive } from "@/components/sections/FocusAreasInteractive";
+import { HeroCinematic } from "@/components/sections/HeroCinematic";
 import { OneHealthExperience } from "@/components/sections/OneHealthExperience";
 import { contentRepository } from "@/content/repositories/content-repository";
 import { createMetadata } from "@/lib/seo/metadata";
@@ -21,54 +23,24 @@ export default async function HomePage() {
 
   return (
     <>
-      <section className="relative min-h-[100dvh] bg-[var(--color-soft)] pt-[var(--header-h)]">
-        <div className="grid min-h-[calc(100dvh-var(--header-h))] grid-cols-1 lg:grid-cols-[0.92fr_1.08fr]">
-          <div className="site-wrap hero-copy flex flex-col justify-end py-12 lg:max-w-none lg:px-[max(var(--space-gutter),calc((100vw-var(--content-max))/2))] lg:py-20">
-            <p className="label text-[var(--color-primary)]">{homepage.hero.eyebrow}</p>
-            <h1 className="display-hero mt-6 max-w-xl">
-              Health begins with <span className="serif-em">connection.</span>
-            </h1>
-            <p className="mt-6 max-w-lg text-[var(--color-slate)] body-lg">
-              {homepage.hero.support}
-            </p>
-            <div className="mt-10 flex flex-wrap items-center gap-5">
-              <PrimaryAction href={homepage.hero.primary.href} tone="solid">
-                {homepage.hero.primary.label}
-              </PrimaryAction>
-              <TextLink href={homepage.hero.secondary.href}>
-                {homepage.hero.secondary.label}
-              </TextLink>
-            </div>
-          </div>
-          <div className="px-4 pb-6 lg:py-6 lg:pr-6 lg:pl-0">
-            <ImageReveal
-              immediate
-              className="relative min-h-[58vh] w-full lg:min-h-[calc(100dvh-var(--header-h)-3rem)]"
-            >
-              <SiteImage
-                image={homepage.hero.image}
-                priority
-                sizes="(max-width: 1024px) 100vw, 55vw"
-              />
-            </ImageReveal>
-          </div>
-        </div>
-      </section>
+      <HeroCinematic hero={homepage.hero} />
 
-      <section className="py-24 md:py-32">
-        <div className="site-wrap grid items-end gap-12 lg:grid-cols-[1.1fr_0.9fr]">
-          <Reveal>
+      <section className="py-24 md:py-32" data-section="challenge">
+        <div className="site-wrap">
+          <Reveal className="max-w-4xl">
             <p className="label text-[var(--color-primary)]">The challenge</p>
-            <h2 className="display-section mt-4">{homepage.challenge.title}</h2>
-            <p className="mt-6 max-w-xl text-[var(--color-slate)] body-lg">
+            <TextReveal as="h2" className="display-section mt-4">
+              {homepage.challenge.title}
+            </TextReveal>
+            <p className="mt-6 max-w-2xl text-[var(--color-slate)] body-lg">
               {homepage.challenge.body}
             </p>
           </Reveal>
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-1">
-            <ImageReveal className="relative aspect-[4/3]">
+          <div className="mt-14 grid gap-6 md:grid-cols-[1.25fr_0.75fr]">
+            <ImageReveal className="relative min-h-[22rem] md:min-h-[34rem]">
               <SiteImage image={homepage.challenge.image} />
             </ImageReveal>
-            <ImageReveal className="relative hidden aspect-[5/4] md:block lg:ml-16 lg:w-[78%]">
+            <ImageReveal className="relative min-h-[22rem] md:mt-20">
               <SiteImage image={homepage.challenge.secondaryImage} />
             </ImageReveal>
           </div>
@@ -79,22 +51,21 @@ export default async function HomePage() {
       <FocusAreasInteractive areas={areas} />
       <ApproachJourney />
 
-      <section className="bg-[var(--color-ice)] py-24 md:py-32">
-        <div className="site-wrap grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr]">
-          <ImageReveal className="relative aspect-[3/4]">
-            <SiteImage image={homepage.communities.image} />
-          </ImageReveal>
-          <Reveal>
-            <p className="label text-[var(--color-primary)]">Communities</p>
+      <section className="relative min-h-[80dvh] overflow-hidden" data-section="communities">
+        <ImageReveal className="absolute inset-0">
+          <SiteImage image={homepage.communities.image} sizes="100vw" />
+        </ImageReveal>
+        <div className="absolute inset-0 bg-[rgba(4,21,45,0.48)]" />
+        <div className="site-wrap relative flex min-h-[80dvh] items-end py-20 text-white">
+          <Reveal className="max-w-2xl">
+            <p className="label text-[var(--color-sky)]">Communities</p>
             <h2 className="display-section mt-4">{homepage.communities.title}</h2>
-            <p className="mt-6 max-w-xl text-[var(--color-slate)] body-lg">
-              {homepage.communities.body}
-            </p>
+            <p className="mt-6 text-white/80 body-lg">{homepage.communities.body}</p>
           </Reveal>
         </div>
       </section>
 
-      <section className="py-24 md:py-32">
+      <section className="py-24 md:py-32" data-section="accountability">
         <Reveal className="site-wrap max-w-4xl">
           <p className="label text-[var(--color-primary)]">Accountability</p>
           <h2 className="display-section mt-4">{homepage.accountability.title}</h2>
@@ -102,7 +73,7 @@ export default async function HomePage() {
         </Reveal>
       </section>
 
-      <section className="relative overflow-hidden bg-[var(--color-deep)] py-24 text-white md:py-32">
+      <section className="bg-[var(--color-deep)] py-24 text-white md:py-32" data-section="involved">
         <div className="site-wrap grid items-center gap-12 lg:grid-cols-2">
           <Reveal>
             <h2 className="display-section">{homepage.involved.title}</h2>
@@ -110,7 +81,7 @@ export default async function HomePage() {
               {homepage.involved.pathways.map((pathway) => (
                 <div key={pathway.title}>
                   <h3 className="text-2xl font-semibold tracking-[-0.03em]">{pathway.title}</h3>
-                  <p className="mt-2 max-w-md text-white/75">{pathway.body}</p>
+                  <p className="mt-2 max-w-md text-white/90">{pathway.body}</p>
                   <div className="mt-3">
                     <TextLink href={pathway.href} tone="light">
                       Continue

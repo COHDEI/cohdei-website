@@ -12,10 +12,7 @@ export function Logo({ variant = "dark", compact = false, className }: LogoProps
   const src = variant === "light" ? "/brand/cohdei-logo-white.svg" : "/brand/cohdei-logo.svg";
 
   return (
-    <Link
-      href="/"
-      className={cn("inline-flex flex-col items-start", className)}
-    >
+    <Link href="/" className={cn("inline-flex flex-col items-start", className)}>
       <Image
         src={src}
         alt="COHDEI"

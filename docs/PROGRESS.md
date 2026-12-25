@@ -1,8 +1,8 @@
-# Progress
+﻿# Progress
 
 - Creative audit: Complete
 - Art direction: Complete
-- Brand redesign: Replaced rejected Community Emblem with the Confluence direction; awaiting visual CI review
+- Brand redesign: Replaced rejected pictorial and abstract concepts with a type-led Three Pillars identity; awaiting visual CI review
 - Design system: Implemented
 - Homepage and Earth: Reliability items implemented; context-loss browser assertion corrected, pending CI
 - Internal pages and copy: Implemented

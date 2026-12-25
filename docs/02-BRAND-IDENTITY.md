@@ -1,46 +1,46 @@
-# Brand identity
+﻿# Brand identity
 
 Proposed identity, pending organisational approval.
 
 ## Selected concept
 
-Confluence. Three blue currents meet and rise into a leaf. The currents represent people, animals and the environment working as one health system. The leaf gives the mark an environmental anchor without enclosing it in a letterform or combining small figurative icons.
+Three Pillars. A type-led COHDEI wordmark sits beside three blue pillars joined by one baseline. The pillars stand for people, animals and environment; the baseline signals shared health. A plain-language descriptor names those areas beneath the wordmark.
 
 ## Concepts considered
 
 1. Living Connection. Human, animal and leaf forms in one symbol. Rejected because the animal and leaf collapse at favicon size.
-2. Community Emblem. Human figure and livestock face held inside an open C with a leaf. Rejected after review because the symbol felt crowded and did not suit the requested identity.
-3. Shared Life. Three forms around a shared centre. Rejected as too close to a generic triad.
+2. Community Emblem. Human figure and livestock face held inside an open C with a leaf. Rejected after review because the symbol felt crowded.
+3. Confluence. Three currents rising into a leaf. Rejected after review because the symbol felt too abstract.
 
-The internal comparison sheet is `public/brand/concepts/comparison-sheet.svg` and records the earlier shortlist. Confluence replaces that shortlist as the selected direction. It uses one symbol at mobile and desktop sizes; the desktop lockup adds “People · Animals · Environment”.
+The earlier concept artwork was removed from public assets. Three Pillars uses the same wordmark and signature on mobile and desktop, with the descriptor "People / Animals / Environment".
 
 ## Wordmark
 
-The COHDEI wordmark is drawn as outlined letterforms. It does not depend on a webfont. Capitals share one baseline and cap height. Tracking is even, with optical space after C and around O.
+The COHDEI wordmark uses outlined uppercase letterforms. It does not depend on a webfont. Capitals share one baseline and cap height, with optical spacing around the O. The descriptor remains readable in both header sizes.
 
-The site interface continues to use Manrope and Instrument Serif, both available under the SIL Open Font License through `next/font`.
+The site interface continues to use Manrope and Instrument Serif through `next/font`.
 
 ## Assets
 
 - Primary horizontal logo: `public/brand/cohdei-logo.svg`
 - White horizontal logo: `public/brand/cohdei-logo-white.svg`
-- Primary symbol: `public/brand/cohdei-symbol.svg`
-- White symbol: `public/brand/cohdei-symbol-white.svg`
-- Monochrome symbol: `public/brand/cohdei-monochrome.svg`
+- Primary signature: `public/brand/cohdei-symbol.svg`
+- White signature: `public/brand/cohdei-symbol-white.svg`
+- Monochrome signature: `public/brand/cohdei-monochrome.svg`
 - Standalone wordmark: `public/brand/cohdei-wordmark.svg`
 - White wordmark: `public/brand/cohdei-wordmark-white.svg`
-- Compact mobile lockup: `public/brand/cohdei-lockup-compact.svg`
+- Compact lockup: `public/brand/cohdei-lockup-compact.svg`
 - Favicon: `public/brand/favicon.svg`
-- Raster derivatives, including Apple touch, transparent PNG, social profile and Open Graph: generated in GitHub Actions by `scripts/generate-brand-rasters.mjs`
+- Raster derivatives generated in GitHub Actions by `scripts/generate-brand-rasters.mjs`
 
 ## Usage
 
-- Keep clear space around the symbol equal to the leaf height.
-- Navigation uses the horizontal lockup and descriptor on desktop, and the confluence symbol on narrow screens.
+- Keep clear space around the signature equal to one pillar width.
+- Navigation uses the complete wordmark and descriptor at desktop and mobile sizes.
 - Use the white lockup on midnight, photography and deep navy.
-- Use the monochrome symbol for single-colour print, stamps and embroidery.
-- Do not stretch, rotate, recolour outside the palette, or add shadows, outlines or three-dimensional effects.
-- Do not restore the previous crescent mark or the rejected Community Emblem.
-- Do not add medical crosses, Red Cross or Red Crescent marks, or Lucide-assembled logos.
+- Use the monochrome signature for single-colour print, stamps and embroidery.
+- Do not stretch, rotate, recolour outside the palette, or add shadows or three-dimensional effects.
+- Do not restore the previous crescent, Community Emblem or Confluence marks.
+- Do not add medical crosses or Lucide-assembled logos.
 - The full organisation name appears in the footer and About page.
-- Minimum symbol size is 24 px on screen and 12 mm in print.
+- Minimum signature size is 24 px on screen and 12 mm in print.

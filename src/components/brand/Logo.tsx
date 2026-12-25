@@ -9,13 +9,7 @@ type LogoProps = {
 };
 
 export function Logo({ variant = "dark", compact = false, className }: LogoProps) {
-  const src = compact
-    ? variant === "light"
-      ? "/brand/cohdei-symbol-white.svg"
-      : "/brand/cohdei-symbol.svg"
-    : variant === "light"
-      ? "/brand/cohdei-logo-white.svg"
-      : "/brand/cohdei-logo.svg";
+  const src = variant === "light" ? "/brand/cohdei-logo-white.svg" : "/brand/cohdei-logo.svg";
 
   return (
     <Link
@@ -26,20 +20,19 @@ export function Logo({ variant = "dark", compact = false, className }: LogoProps
       <Image
         src={src}
         alt="COHDEI"
-        width={compact ? 40 : 196}
-        height={compact ? 40 : 44}
+        width={compact ? 156 : 196}
+        height={compact ? 35 : 44}
         priority
       />
-      {!compact ? (
-        <span
-          className={cn(
-            "mt-0.5 pl-[3.45rem] text-[0.5rem] leading-none font-semibold tracking-[0.13em] uppercase",
-            variant === "light" ? "text-white/80" : "text-[var(--color-ink)]",
-          )}
-        >
-          People · Animals · Environment
-        </span>
-      ) : null}
+      <span
+        className={cn(
+          "mt-0.5 leading-none font-semibold tracking-[0.08em] uppercase",
+          compact ? "pl-[2.68rem] text-[0.5rem]" : "pl-[3.45rem] text-[0.5rem]",
+          variant === "light" ? "text-white/80" : "text-[var(--color-ink)]",
+        )}
+      >
+        People / Animals / Environment
+      </span>
     </Link>
   );
 }

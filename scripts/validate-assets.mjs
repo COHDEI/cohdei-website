@@ -16,7 +16,6 @@ const required = [
   "public/brand/favicon-32.png",
   "public/brand/cohdei-social.png",
   "public/brand/cohdei-social-profile.png",
-  "public/brand/concepts/comparison-sheet.svg",
   "public/earth/earth-color-2k.jpg",
   "public/earth/earth-color-4k.jpg",
   "public/earth/earth-bump.jpg",

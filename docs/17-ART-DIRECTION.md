@@ -26,7 +26,7 @@ Midnight `#04152D`, deep navy `#062754`, institutional blue `#0649C9`, primary `
 
 ## Logo
 
-Selected concept: Community Emblem. An open C holds a human figure and a livestock face, with a rising leaf to complete the One Health story. The earlier crescent mark is retired. The identity remains subject to organisational approval.
+Selected concept: Confluence. Three blue currents meet and rise into a leaf, representing people, animals and environment connected through One Health. The earlier crescent and Community Emblem concepts are retired. The identity remains subject to organisational approval.
 
 ## Motion
 

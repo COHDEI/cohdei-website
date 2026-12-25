@@ -18,7 +18,11 @@ export function Logo({ variant = "dark", compact = false, className }: LogoProps
       : "/brand/cohdei-logo.svg";
 
   return (
-    <Link href="/" className={cn("inline-flex items-center", className)} aria-label="COHDEI home">
+    <Link
+      href="/"
+      className={cn("inline-flex flex-col items-start", className)}
+      aria-label="COHDEI home: people, animals and environment"
+    >
       <Image
         src={src}
         alt="COHDEI"
@@ -26,6 +30,16 @@ export function Logo({ variant = "dark", compact = false, className }: LogoProps
         height={compact ? 40 : 44}
         priority
       />
+      {!compact ? (
+        <span
+          className={cn(
+            "mt-0.5 pl-[3.45rem] text-[0.5rem] leading-none font-semibold tracking-[0.13em] uppercase",
+            variant === "light" ? "text-white/80" : "text-[var(--color-ink)]",
+          )}
+        >
+          People · Animals · Environment
+        </span>
+      ) : null}
     </Link>
   );
 }

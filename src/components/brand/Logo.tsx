@@ -15,7 +15,6 @@ export function Logo({ variant = "dark", compact = false, className }: LogoProps
     <Link
       href="/"
       className={cn("inline-flex flex-col items-start", className)}
-      aria-label="COHDEI home: people, animals and environment"
     >
       <Image
         src={src}

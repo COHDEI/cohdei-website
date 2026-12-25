@@ -28,8 +28,7 @@ export function HeroCinematic({ hero }: { hero: Hero }) {
         .from(".hero-line", { yPercent: 110, duration: 0.9, stagger: 0.1 }, 0.28)
         .from(".hero-em", { y: 16, opacity: 0, duration: 0.7 }, 0.58)
         .from(".hero-support", { y: 18, opacity: 0, duration: 0.7 }, 0.7)
-        .from(".hero-actions", { y: 16, opacity: 0, duration: 0.65 }, 0.84)
-        .from(".hero-scroll", { opacity: 0, duration: 0.5 }, 1.02);
+        .from(".hero-actions", { y: 16, opacity: 0, duration: 0.65 }, 0.84);
 
       gsap.to(".hero-photo", {
         yPercent: 12,
@@ -86,9 +85,6 @@ export function HeroCinematic({ hero }: { hero: Hero }) {
             {hero.secondary.label}
           </TextLink>
         </div>
-        <p className="hero-scroll mt-12 text-sm tracking-[0.18em] text-white/90 uppercase">
-          Scroll
-        </p>
       </div>
     </section>
   );

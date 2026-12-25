@@ -14,6 +14,9 @@
 - Disposed Earth GPU resources on unmount and suspended rendering while the panel is offscreen or the page is hidden.
 - Capped Earth pixel ratio and geometry, and made camera and rotation damping independent of refresh rate.
 - Fixed the WebGL context-loss browser assertion to target the visible fallback element.
+- Refined the Community Emblem to show human, animal and environmental health in the mobile symbol and desktop lockup.
+- Retired the rejected Community Emblem, introduced the Confluence mark and desktop descriptor, and removed the hero “Scroll” prompt.
+- Replaced the rejected Confluence mark with a type-led COHDEI wordmark, Three Pillars signature and people/animals/environment descriptor.
 
 ## 2026-12-24
 

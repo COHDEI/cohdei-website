@@ -26,7 +26,7 @@ Midnight `#04152D`, deep navy `#062754`, institutional blue `#0649C9`, primary `
 
 ## Logo
 
-Selected concept: Community Emblem. A strong letter C holds a human figure and a solid leaf, with negative space that suggests shared life. The earlier crescent mark is retired. The identity remains subject to organisational approval.
+Selected concept: Three Pillars. A type-led COHDEI wordmark sits beside three blue pillars on one shared baseline, with "People / Animals / Environment" beneath it. The signature states the organization's One Health scope directly. The earlier crescent, Community Emblem and Confluence concepts are retired. The identity remains subject to organisational approval.
 
 ## Motion
 

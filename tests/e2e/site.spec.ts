@@ -66,6 +66,20 @@ test.describe("public routes", () => {
     await expect(page.locator('[data-earth="fallback"]')).toBeVisible({ timeout: 8000 });
   });
 
+  test("homepage shows the Earth fallback after WebGL context loss", async ({ page }) => {
+    await page.goto("/");
+    await page.locator("#one-health-heading").scrollIntoViewIfNeeded();
+    await expect(page.locator('[data-earth="webgl"] canvas')).toBeVisible({ timeout: 15000 });
+    await page.evaluate(() => {
+      const canvas = document.querySelector('[data-earth="webgl"] canvas');
+      if (!(canvas instanceof HTMLCanvasElement)) return;
+      const gl = canvas.getContext("webgl2");
+      gl?.getExtension("WEBGL_lose_context")?.loseContext();
+    });
+    await expect(page.locator('[data-earth="fallback"]')).toBeVisible({ timeout: 8000 });
+    await expect(page.locator("#one-health-heading")).toBeVisible();
+  });
+
   test("reduced motion keeps the Earth fallback available", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");

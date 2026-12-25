@@ -8,6 +8,7 @@
 - Replaced the crescent mark with the Community Emblem, added a full brand asset set, required WebGL2 for the Earth scene, and restored sticky chapter framing.
 - Moved Earth canvas listeners, texture loading and first-frame signalling into effects that clean up on unmount.
 - Isolated Earth and One Health failures behind error boundaries so the fallback and surrounding page stay available.
+- Handled WebGL context loss by pausing the Earth scene, showing the fallback, and resuming if the context is restored.
 
 ## 2026-12-24
 

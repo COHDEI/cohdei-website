@@ -24,6 +24,7 @@ Three.js 0.188 requires WebGL2. If WebGL2 is missing, or the maximum texture siz
 - Canvas setup, context-loss listeners, night-texture loading and first-frame signalling all run in effects and clean up on unmount.
 - An Earth error boundary catches scene, texture and chunk-load failures and keeps the static fallback in place.
 - A section boundary keeps the One Health narrative available if the interactive chapter itself fails.
+- If the WebGL context is lost, rendering stops and the static fallback returns. The canvas stays mounted so a restored context can draw again.
 - Reduced motion, missing WebGL2, limited texture capability, context loss, or load failure shows `/earth/earth-fallback.jpg`.
 - Colour textures use mipmaps and linear filtering. Geometry is denser on desktop than on mobile.
 - Mobile uses the 2K colour texture, native scrolling and chapter controls.

@@ -91,7 +91,15 @@ void main() {
 }
 `;
 
-function SceneLifecycle({ onFail }: { onFail: () => void }) {
+function SceneLifecycle({
+  onFail,
+  onLost,
+  onRestored,
+}: {
+  onFail: () => void;
+  onLost: () => void;
+  onRestored: () => void;
+}) {
   const { gl, invalidate } = useThree();
 
   useEffect(() => {
@@ -102,18 +110,29 @@ function SceneLifecycle({ onFail }: { onFail: () => void }) {
       return () => cancelAnimationFrame(frame);
     }
 
-    const onLost = (event: Event) => {
+    if (context.isContextLost()) {
+      const frame = requestAnimationFrame(() => onLost());
+      return () => cancelAnimationFrame(frame);
+    }
+
+    const handleLost = (event: Event) => {
       event.preventDefault();
-      onFail();
+      onLost();
+    };
+    const handleRestored = () => {
+      onRestored();
+      invalidate();
     };
 
-    canvas.addEventListener("webglcontextlost", onLost);
+    canvas.addEventListener("webglcontextlost", handleLost);
+    canvas.addEventListener("webglcontextrestored", handleRestored);
     invalidate();
 
     return () => {
-      canvas.removeEventListener("webglcontextlost", onLost);
+      canvas.removeEventListener("webglcontextlost", handleLost);
+      canvas.removeEventListener("webglcontextrestored", handleRestored);
     };
-  }, [gl, invalidate, onFail]);
+  }, [gl, invalidate, onFail, onLost, onRestored]);
 
   return null;
 }
@@ -319,10 +338,21 @@ export default function EarthScene({
   const [nightMap, setNightMap] = useState<Texture | null>(null);
   const [failed, setFailed] = useState(false);
   const [ready, setReady] = useState(false);
+  const [lost, setLost] = useState(false);
+  const [restoreId, setRestoreId] = useState(0);
   const useTwoK = mobile || maxTextureSize < 4096;
   const anisotropy = Math.max(1, Math.min(8, maxAnisotropy));
   const handleFail = useCallback(() => setFailed(true), []);
   const handleReady = useCallback(() => setReady(true), []);
+  const handleLost = useCallback(() => {
+    setLost(true);
+    setReady(false);
+  }, []);
+  const handleRestored = useCallback(() => {
+    setLost(false);
+    setReady(false);
+    setRestoreId((value) => value + 1);
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -350,10 +380,12 @@ export default function EarthScene({
 
   if (failed) return <EarthFallback />;
 
+  const showScene = ready && !lost;
+
   return (
-    <div className="relative h-full w-full" data-earth={ready ? "webgl" : "fallback"}>
-      {!ready ? <EarthFallback /> : null}
-      <div className={ready ? "h-full w-full" : "pointer-events-none absolute inset-0 opacity-0"}>
+    <div className="relative h-full w-full" data-earth={showScene ? "webgl" : "fallback"}>
+      {!showScene ? <EarthFallback /> : null}
+      <div className={showScene ? "h-full w-full" : "pointer-events-none absolute inset-0 opacity-0"}>
         <Canvas
           dpr={mobile ? [1, 1.25] : [1, 1.75]}
           camera={{ position: [0, 0, 3.55], fov: 36 }}
@@ -363,12 +395,12 @@ export default function EarthScene({
             powerPreference: "high-performance",
             failIfMajorPerformanceCaveat: false,
           }}
-          frameloop={reduced || !active ? "demand" : "always"}
+          frameloop={lost ? "never" : reduced || !active ? "demand" : "always"}
           onCreated={({ gl }) => {
             gl.setClearColor(new Color("#04152D"), 0);
           }}
         >
-          <SceneLifecycle onFail={handleFail} />
+          <SceneLifecycle onFail={handleFail} onLost={handleLost} onRestored={handleRestored} />
           <ambientLight intensity={0.22} />
           <directionalLight position={[4.5, 1.6, 3.2]} intensity={1.2} />
           <Suspense fallback={null}>
@@ -379,7 +411,7 @@ export default function EarthScene({
               nightMap={nightMap}
               anisotropy={anisotropy}
             />
-            <ReadySignal onReady={handleReady} />
+            <ReadySignal key={restoreId} onReady={handleReady} />
           </Suspense>
         </Canvas>
       </div>

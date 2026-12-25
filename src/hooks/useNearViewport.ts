@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type RefObject } from "react";
 
-export function useNearViewport(ref: RefObject<Element | null>, rootMargin = "240px") {
+export function useNearViewport(ref: RefObject<Element | null>, rootMargin = "480px 0px") {
   const [near, setNear] = useState(false);
 
   useEffect(() => {

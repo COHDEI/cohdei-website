@@ -3,7 +3,7 @@
 - Phase: premium redesign verification
 - Branch: `feat/cohdei-premium-redesign`
 - Objective: deliver the remaining brand, Earth reliability and fallback work
-- Last completed: Earth texture loading recovery, with a 2K colour retry and optional secondary maps
+- Last completed: progressive Earth loading, with a 2K colour preview before optional maps and the desktop 4K upgrade
 - Blockers: Pull request #4 is open and must not be merged without authorisation
-- CI: `7961aed` verify succeeded. Later pull request #4 checks still need confirmation on the newest commit
-- Next: push the texture-recovery commit, monitor pull request #4, inspect screenshot and brand artifacts
+- CI: `cd48bf5` failed format on `EarthScene.tsx`. Progressive loading and that format fix still need GitHub Actions confirmation
+- Next: push the progressive-loading commit, monitor pull request #4, inspect screenshot and brand artifacts

@@ -56,12 +56,11 @@ async function loadOptionalTexture(url: string) {
   }
 }
 
-async function loadColorTexture(preferTwoK: boolean) {
-  if (preferTwoK) return loadTexture("/earth/earth-color-2k.jpg");
+async function loadInitialColorTexture() {
   try {
-    return await loadTexture("/earth/earth-color-4k.jpg");
+    return { texture: await loadTexture("/earth/earth-color-2k.jpg"), level: "2k" as const };
   } catch {
-    return loadTexture("/earth/earth-color-2k.jpg");
+    return { texture: await loadTexture("/earth/earth-color-4k.jpg"), level: "4k" as const };
   }
 }
 
@@ -69,6 +68,10 @@ function disposeMaps(maps: EarthMaps | null) {
   maps?.color.dispose();
   maps?.bump?.dispose();
   maps?.clouds?.dispose();
+}
+
+function releaseTexture(texture: Texture | null | undefined) {
+  texture?.dispose();
 }
 
 const atmosphereVertex = `
@@ -373,6 +376,11 @@ export default function EarthScene({
   const [ready, setReady] = useState(false);
   const [lost, setLost] = useState(false);
   const [restoreId, setRestoreId] = useState(0);
+  const mapsRef = useRef<EarthMaps | null>(null);
+  const nightRef = useRef<Texture | null>(null);
+  const retiringRef = useRef<Texture[]>([]);
+  const colorLevel = useRef<"2k" | "4k">("2k");
+  const mapsReady = Boolean(maps);
   const useTwoK = mobile || maxTextureSize < 4096;
   const anisotropy = Math.max(1, Math.min(8, maxAnisotropy));
   const handleFail = useCallback(() => setFailed(true), []);
@@ -387,28 +395,38 @@ export default function EarthScene({
     setRestoreId((value) => value + 1);
   }, []);
 
+  const commitMaps = useCallback((next: EarthMaps | null) => {
+    mapsRef.current = next;
+    setMaps(next);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      disposeMaps(mapsRef.current);
+      releaseTexture(nightRef.current);
+      retiringRef.current.forEach((texture) => texture.dispose());
+      mapsRef.current = null;
+      nightRef.current = null;
+      retiringRef.current = [];
+    };
+  }, []);
+
   useEffect(() => {
     let cancelled = false;
 
     void (async () => {
       try {
-        const color = await loadColorTexture(useTwoK);
-        const [bump, clouds] = await Promise.all([
-          loadOptionalTexture("/earth/earth-bump.jpg"),
-          loadOptionalTexture("/earth/earth-clouds.png"),
-        ]);
-
+        const loaded = await loadInitialColorTexture();
         if (cancelled) {
-          color.dispose();
-          bump?.dispose();
-          clouds?.dispose();
+          loaded.texture.dispose();
           return;
         }
 
-        setMaps({
-          color: configureTexture(color, SRGBColorSpace, anisotropy),
-          bump: bump ? configureTexture(bump, LinearSRGBColorSpace, anisotropy) : null,
-          clouds: clouds ? configureTexture(clouds, SRGBColorSpace, anisotropy) : null,
+        colorLevel.current = loaded.level;
+        commitMaps({
+          color: configureTexture(loaded.texture, SRGBColorSpace, anisotropy),
+          bump: null,
+          clouds: null,
         });
       } catch {
         if (!cancelled) handleFail();
@@ -418,11 +436,48 @@ export default function EarthScene({
     return () => {
       cancelled = true;
     };
-  }, [anisotropy, handleFail, useTwoK]);
-
-  useEffect(() => () => disposeMaps(maps), [maps]);
+  }, [anisotropy, commitMaps, handleFail]);
 
   useEffect(() => {
+    if (!mapsReady) return;
+    let cancelled = false;
+
+    void Promise.all([
+      loadOptionalTexture("/earth/earth-bump.jpg"),
+      loadOptionalTexture("/earth/earth-clouds.png"),
+    ]).then(([bump, clouds]) => {
+      if (cancelled) {
+        releaseTexture(bump);
+        releaseTexture(clouds);
+        return;
+      }
+
+      setMaps((current) => {
+        if (!current) {
+          releaseTexture(bump);
+          releaseTexture(clouds);
+          return current;
+        }
+
+        releaseTexture(current.bump);
+        releaseTexture(current.clouds);
+        const next = {
+          ...current,
+          bump: bump ? configureTexture(bump, LinearSRGBColorSpace, anisotropy) : null,
+          clouds: clouds ? configureTexture(clouds, SRGBColorSpace, anisotropy) : null,
+        };
+        mapsRef.current = next;
+        return next;
+      });
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [anisotropy, mapsReady]);
+
+  useEffect(() => {
+    if (!mapsReady) return;
     let cancelled = false;
     const loader = new TextureLoader();
     loader.load(
@@ -432,7 +487,10 @@ export default function EarthScene({
           texture.dispose();
           return;
         }
-        setNightMap(configureTexture(texture, SRGBColorSpace, anisotropy));
+        const next = configureTexture(texture, SRGBColorSpace, anisotropy);
+        releaseTexture(nightRef.current);
+        nightRef.current = next;
+        setNightMap(next);
       },
       undefined,
       () => {
@@ -442,18 +500,60 @@ export default function EarthScene({
     return () => {
       cancelled = true;
     };
-  }, [anisotropy]);
+  }, [anisotropy, mapsReady]);
 
-  useEffect(() => () => nightMap?.dispose(), [nightMap]);
+  useEffect(() => {
+    if (!ready || useTwoK || colorLevel.current === "4k") return;
+    let cancelled = false;
+
+    void loadTexture("/earth/earth-color-4k.jpg")
+      .then((texture) => {
+        if (cancelled) {
+          texture.dispose();
+          return;
+        }
+
+        const nextColor = configureTexture(texture, SRGBColorSpace, anisotropy);
+        setMaps((current) => {
+          if (!current) {
+            nextColor.dispose();
+            return current;
+          }
+
+          const previous = current.color;
+          const next = { ...current, color: nextColor };
+          mapsRef.current = next;
+          colorLevel.current = "4k";
+          retiringRef.current.push(previous);
+          requestAnimationFrame(() => {
+            retiringRef.current = retiringRef.current.filter((item) => item !== previous);
+            previous.dispose();
+          });
+          return next;
+        });
+      })
+      .catch(() => undefined);
+
+    return () => {
+      cancelled = true;
+    };
+  }, [anisotropy, ready, useTwoK]);
 
   if (failed || !maps) return <EarthFallback />;
 
   const showScene = ready && !lost;
+  const loadState = colorLevel.current === "4k" || useTwoK ? "complete" : "preview";
 
   return (
-    <div className="relative h-full w-full" data-earth={showScene ? "webgl" : "fallback"}>
+    <div
+      className="relative h-full w-full"
+      data-earth={showScene ? "webgl" : "fallback"}
+      data-earth-load={showScene ? loadState : "pending"}
+    >
       {!showScene ? <EarthFallback /> : null}
-      <div className={showScene ? "h-full w-full" : "pointer-events-none absolute inset-0 opacity-0"}>
+      <div
+        className={showScene ? "h-full w-full" : "pointer-events-none absolute inset-0 opacity-0"}
+      >
         <Canvas
           dpr={mobile ? [1, 1.25] : [1, 1.75]}
           camera={{ position: [0, 0, 3.55], fov: 36 }}

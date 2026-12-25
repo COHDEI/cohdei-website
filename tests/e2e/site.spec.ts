@@ -33,6 +33,44 @@ test.describe("public routes", () => {
     await expect(page.locator('[data-earth="webgl"] canvas')).toBeVisible({ timeout: 15000 });
   });
 
+  test("homepage keeps Earth maps out of the initial hero load", async ({ page }) => {
+    const earthMaps: string[] = [];
+    page.on("request", (request) => {
+      const url = request.url();
+      if (
+        url.includes("/earth/earth-color-") ||
+        url.includes("/earth/earth-bump") ||
+        url.includes("/earth/earth-clouds") ||
+        url.includes("/earth/earth-night")
+      ) {
+        earthMaps.push(url);
+      }
+    });
+    await page.goto("/");
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await page.waitForTimeout(400);
+    expect(earthMaps).toEqual([]);
+    await page.locator("#one-health-heading").scrollIntoViewIfNeeded();
+    await expect(page.locator('[data-earth="webgl"] canvas')).toBeVisible({ timeout: 15000 });
+    expect(earthMaps.some((url) => url.includes("/earth/earth-color-2k.jpg"))).toBeTruthy();
+  });
+
+  test("desktop Earth remains available when the 4K colour map fails", async ({ page }) => {
+    await page.route("**/earth/earth-color-4k.jpg", (route) => route.abort());
+    await page.goto("/");
+    await page.locator("#one-health-heading").scrollIntoViewIfNeeded();
+    await expect(page.locator('[data-earth="webgl"] canvas')).toBeVisible({ timeout: 15000 });
+  });
+
+  test("optional Earth maps do not block the scene", async ({ page }) => {
+    await page.route("**/earth/earth-bump.jpg", (route) => route.abort());
+    await page.route("**/earth/earth-clouds.png", (route) => route.abort());
+    await page.route("**/earth/earth-night.jpg", (route) => route.abort());
+    await page.goto("/");
+    await page.locator("#one-health-heading").scrollIntoViewIfNeeded();
+    await expect(page.locator('[data-earth="webgl"] canvas')).toBeVisible({ timeout: 15000 });
+  });
+
   test("mobile menu opens as a full navigation surface", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/");

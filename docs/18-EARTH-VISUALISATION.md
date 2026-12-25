@@ -20,12 +20,13 @@ Three.js 0.188 requires WebGL2. If WebGL2 is missing, or the maximum texture siz
 - Desktop scroll progress moves the camera and rotation through five chapters.
 - Chapter controls remain keyboard accessible.
 - The scene loads when the section approaches the viewport.
+- Three.js stays out of the initial hero bundle. The 2K colour map loads first, then optional maps, then the 4K colour map on capable desktop devices.
 - The static fallback stays visible until the first WebGL frame has drawn.
 - Canvas setup, context-loss listeners, night-texture loading and first-frame signalling all run in effects and clean up on unmount.
 - An Earth error boundary catches scene, texture and chunk-load failures and keeps the static fallback in place.
 - A section boundary keeps the One Health narrative available if the interactive chapter itself fails.
 - If the WebGL context is lost, rendering stops and the static fallback returns. The canvas stays mounted so a restored context can draw again.
-- If the 4K colour map fails, the scene retries the 2K map. If both colour maps fail, the static fallback is shown.
+- If the 2K colour map fails, the scene retries the 4K map. If both colour maps fail, the static fallback is shown. A later 4K upgrade failure leaves the 2K scene in place.
 - Night, bump and cloud maps are optional. A missing optional map does not take down the scene.
 - Reduced motion, missing WebGL2, limited texture capability, context loss, or load failure shows `/earth/earth-fallback.jpg`.
 - Colour textures use mipmaps and linear filtering. Geometry is denser on desktop than on mobile.

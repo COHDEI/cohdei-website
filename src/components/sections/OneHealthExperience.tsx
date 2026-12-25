@@ -39,7 +39,15 @@ export function OneHealthExperience() {
   const mobile = useIsMobile();
   const near = useNearViewport(sectionRef);
   const current = stages[stage] ?? stages[0];
-  const useScene = capabilities.supported && capabilities.webgl2 && !reduced && near;
+  const canLoadScene = capabilities.supported && capabilities.webgl2 && !reduced;
+  const useScene = canLoadScene && near;
+
+  useEffect(() => {
+    if (!near || !canLoadScene) return;
+    const colour = new Image();
+    colour.src = "/earth/earth-color-2k.jpg";
+    void import("@/components/three/EarthScene");
+  }, [canLoadScene, near]);
 
   useEffect(() => {
     const section = sectionRef.current;

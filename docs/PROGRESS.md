@@ -7,4 +7,4 @@
 - Homepage and Earth: Reliability items implemented; context-loss browser assertion corrected, pending CI
 - Internal pages and copy: Implemented
 - CI visual review expansion: Implemented
-- Pull request and artifact inspection: Prior revision passed CI, visual review and Vercel preview; new logo update awaits CI, merge access is blocked
+- Pull request and artifact inspection: PR #4 merged; logo update is pushed as `a403582` but awaits a follow-up PR because GitHub integration denied PR creation

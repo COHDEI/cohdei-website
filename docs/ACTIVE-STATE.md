@@ -2,8 +2,8 @@
 
 - Phase: premium redesign verification
 - Branch: `feat/cohdei-premium-redesign`
-- Objective: refine the Community Emblem so it clearly represents human, animal and environmental health across desktop and mobile
-- Last completed: added a livestock cue to the open C emblem and updated light, dark, monochrome and favicon SVG variants
-- Blockers: PR #4 merge needs GitHub pull request write access; the logo update needs CI review
-- CI: Earlier PR head `3d5e49f` passed CI, visual review and Vercel preview; this logo update has not run through CI
-- Next: push the responsive logo update, review CI and visual artifacts, then merge once GitHub access is restored
+- Objective: get the refined Community Emblem reviewed and merged
+- Last completed: added human, livestock and leaf cues to responsive, light, dark, monochrome and favicon SVG variants; pushed as `a403582`
+- Blockers: PR #4 merged at `3d5e49f` before the logo push; GitHub integration returned 403 when creating a follow-up PR
+- CI: logo commit `a403582` has no pull request checks yet; PR #4 checks passed on its merged head
+- Next: restore GitHub pull request write access or open a PR from `feat/cohdei-premium-redesign`, then review CI and visual artifacts

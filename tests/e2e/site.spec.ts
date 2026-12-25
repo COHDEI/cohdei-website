@@ -80,6 +80,14 @@ test.describe("public routes", () => {
     await expect(page.locator("#one-health-heading")).toBeVisible();
   });
 
+  test("homepage shows the Earth fallback when colour textures fail", async ({ page }) => {
+    await page.route("**/earth/earth-color-*.jpg", (route) => route.abort());
+    await page.goto("/");
+    await page.locator("#one-health-heading").scrollIntoViewIfNeeded();
+    await expect(page.locator("#one-health-heading")).toBeVisible();
+    await expect(page.locator('[data-earth="fallback"]')).toBeVisible({ timeout: 8000 });
+  });
+
   test("reduced motion keeps the Earth fallback available", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");

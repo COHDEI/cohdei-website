@@ -1,15 +1,7 @@
 "use client";
 
-import { Canvas, useFrame, useLoader, useThree } from "@react-three/fiber";
-import {
-  Suspense,
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  type MutableRefObject,
-} from "react";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { useCallback, useEffect, useMemo, useRef, useState, type MutableRefObject } from "react";
 import {
   AdditiveBlending,
   BackSide,
@@ -29,6 +21,12 @@ import { EarthFallback } from "@/components/three/EarthFallback";
 
 const AFRICA_YAW = -0.42;
 
+type EarthMaps = {
+  color: Texture;
+  bump: Texture | null;
+  clouds: Texture | null;
+};
+
 function configureTexture(texture: Texture, colorSpace: Texture["colorSpace"], anisotropy: number) {
   texture.colorSpace = colorSpace;
   texture.anisotropy = anisotropy;
@@ -37,6 +35,40 @@ function configureTexture(texture: Texture, colorSpace: Texture["colorSpace"], a
   texture.generateMipmaps = true;
   texture.needsUpdate = true;
   return texture;
+}
+
+function loadTexture(url: string) {
+  return new Promise<Texture>((resolve, reject) => {
+    new TextureLoader().load(
+      url,
+      (texture) => resolve(texture),
+      undefined,
+      () => reject(new Error(`Unable to load ${url}`)),
+    );
+  });
+}
+
+async function loadOptionalTexture(url: string) {
+  try {
+    return await loadTexture(url);
+  } catch {
+    return null;
+  }
+}
+
+async function loadColorTexture(preferTwoK: boolean) {
+  if (preferTwoK) return loadTexture("/earth/earth-color-2k.jpg");
+  try {
+    return await loadTexture("/earth/earth-color-4k.jpg");
+  } catch {
+    return loadTexture("/earth/earth-color-2k.jpg");
+  }
+}
+
+function disposeMaps(maps: EarthMaps | null) {
+  maps?.color.dispose();
+  maps?.bump?.dispose();
+  maps?.clouds?.dispose();
 }
 
 const atmosphereVertex = `
@@ -70,6 +102,7 @@ uniform sampler2D dayMap;
 uniform sampler2D nightMap;
 uniform sampler2D bumpMap;
 uniform float hasNight;
+uniform float hasBump;
 uniform vec3 sunDirection;
 varying vec2 vUv;
 varying vec3 vNormal;
@@ -81,7 +114,7 @@ vec3 sRGBToLinear(vec3 colour) {
 void main() {
   vec3 day = sRGBToLinear(texture2D(dayMap, vUv).rgb);
   vec3 night = hasNight > 0.5 ? sRGBToLinear(texture2D(nightMap, vUv).rgb) : day * 0.08;
-  float bump = texture2D(bumpMap, vUv).r;
+  float bump = hasBump > 0.5 ? texture2D(bumpMap, vUv).r : 0.5;
   float intensity = dot(normalize(vNormal), normalize(sunDirection));
   float mixValue = smoothstep(-0.18, 0.28, intensity);
   vec3 lit = day * (0.28 + 0.72 * max(intensity, 0.0) + bump * 0.08);
@@ -200,12 +233,14 @@ function Globe({
   progressRef,
   reduced,
   mobile,
+  maps,
   nightMap,
   anisotropy,
 }: {
   progressRef: MutableRefObject<number>;
   reduced: boolean;
   mobile: boolean;
+  maps: EarthMaps;
   nightMap: Texture | null;
   anisotropy: number;
 }) {
@@ -213,23 +248,17 @@ function Globe({
   const clouds = useRef<Mesh>(null);
   const dragging = useRef(false);
   const dragYaw = useRef(0);
-  const loadedColor = useLoader(
-    TextureLoader,
-    mobile ? "/earth/earth-color-2k.jpg" : "/earth/earth-color-4k.jpg",
-  );
-  const loadedBump = useLoader(TextureLoader, "/earth/earth-bump.jpg");
-  const loadedClouds = useLoader(TextureLoader, "/earth/earth-clouds.png");
   const colorMap = useMemo(
-    () => configureTexture(loadedColor, SRGBColorSpace, anisotropy),
-    [anisotropy, loadedColor],
+    () => configureTexture(maps.color, SRGBColorSpace, anisotropy),
+    [anisotropy, maps.color],
   );
   const bumpMap = useMemo(
-    () => configureTexture(loadedBump, LinearSRGBColorSpace, anisotropy),
-    [anisotropy, loadedBump],
+    () => (maps.bump ? configureTexture(maps.bump, LinearSRGBColorSpace, anisotropy) : colorMap),
+    [anisotropy, colorMap, maps.bump],
   );
   const cloudMap = useMemo(
-    () => configureTexture(loadedClouds, SRGBColorSpace, anisotropy),
-    [anisotropy, loadedClouds],
+    () => (maps.clouds ? configureTexture(maps.clouds, SRGBColorSpace, anisotropy) : null),
+    [anisotropy, maps.clouds],
   );
 
   const material = useMemo(
@@ -240,12 +269,13 @@ function Globe({
           nightMap: { value: nightMap ?? colorMap },
           bumpMap: { value: bumpMap },
           hasNight: { value: nightMap ? 1 : 0 },
+          hasBump: { value: maps.bump ? 1 : 0 },
           sunDirection: { value: new Vector3(0.72, 0.28, 0.64) },
         },
         vertexShader: earthVertex,
         fragmentShader: earthFragment,
       }),
-    [bumpMap, colorMap, nightMap],
+    [bumpMap, colorMap, maps.bump, nightMap],
   );
 
   useEffect(() => () => material.dispose(), [material]);
@@ -304,17 +334,19 @@ function Globe({
         <sphereGeometry args={[1, mobile ? 64 : 128, mobile ? 64 : 128]} />
         <primitive object={material} attach="material" />
       </mesh>
-      <mesh ref={clouds} scale={1.018}>
-        <sphereGeometry args={[1, mobile ? 48 : 80, mobile ? 48 : 80]} />
-        <meshStandardMaterial
-          map={cloudMap}
-          transparent
-          opacity={0.62}
-          depthWrite={false}
-          roughness={1}
-          metalness={0}
-        />
-      </mesh>
+      {cloudMap ? (
+        <mesh ref={clouds} scale={1.018}>
+          <sphereGeometry args={[1, mobile ? 48 : 80, mobile ? 48 : 80]} />
+          <meshStandardMaterial
+            map={cloudMap}
+            transparent
+            opacity={0.62}
+            depthWrite={false}
+            roughness={1}
+            metalness={0}
+          />
+        </mesh>
+      ) : null}
       <Atmosphere />
     </group>
   );
@@ -335,6 +367,7 @@ export default function EarthScene({
   maxTextureSize: number;
   maxAnisotropy: number;
 }) {
+  const [maps, setMaps] = useState<EarthMaps | null>(null);
   const [nightMap, setNightMap] = useState<Texture | null>(null);
   const [failed, setFailed] = useState(false);
   const [ready, setReady] = useState(false);
@@ -353,6 +386,41 @@ export default function EarthScene({
     setReady(false);
     setRestoreId((value) => value + 1);
   }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    void (async () => {
+      try {
+        const color = await loadColorTexture(useTwoK);
+        const [bump, clouds] = await Promise.all([
+          loadOptionalTexture("/earth/earth-bump.jpg"),
+          loadOptionalTexture("/earth/earth-clouds.png"),
+        ]);
+
+        if (cancelled) {
+          color.dispose();
+          bump?.dispose();
+          clouds?.dispose();
+          return;
+        }
+
+        setMaps({
+          color: configureTexture(color, SRGBColorSpace, anisotropy),
+          bump: bump ? configureTexture(bump, LinearSRGBColorSpace, anisotropy) : null,
+          clouds: clouds ? configureTexture(clouds, SRGBColorSpace, anisotropy) : null,
+        });
+      } catch {
+        if (!cancelled) handleFail();
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [anisotropy, handleFail, useTwoK]);
+
+  useEffect(() => () => disposeMaps(maps), [maps]);
 
   useEffect(() => {
     let cancelled = false;
@@ -378,7 +446,7 @@ export default function EarthScene({
 
   useEffect(() => () => nightMap?.dispose(), [nightMap]);
 
-  if (failed) return <EarthFallback />;
+  if (failed || !maps) return <EarthFallback />;
 
   const showScene = ready && !lost;
 
@@ -403,16 +471,15 @@ export default function EarthScene({
           <SceneLifecycle onFail={handleFail} onLost={handleLost} onRestored={handleRestored} />
           <ambientLight intensity={0.22} />
           <directionalLight position={[4.5, 1.6, 3.2]} intensity={1.2} />
-          <Suspense fallback={null}>
-            <Globe
-              progressRef={progressRef}
-              reduced={reduced}
-              mobile={useTwoK}
-              nightMap={nightMap}
-              anisotropy={anisotropy}
-            />
-            <ReadySignal key={restoreId} onReady={handleReady} />
-          </Suspense>
+          <Globe
+            progressRef={progressRef}
+            reduced={reduced}
+            mobile={useTwoK}
+            maps={maps}
+            nightMap={nightMap}
+            anisotropy={anisotropy}
+          />
+          <ReadySignal key={restoreId} onReady={handleReady} />
         </Canvas>
       </div>
     </div>

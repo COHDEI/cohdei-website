@@ -9,6 +9,7 @@
 - Moved Earth canvas listeners, texture loading and first-frame signalling into effects that clean up on unmount.
 - Isolated Earth and One Health failures behind error boundaries so the fallback and surrounding page stay available.
 - Handled WebGL context loss by pausing the Earth scene, showing the fallback, and resuming if the context is restored.
+- Recovered Earth texture failures by retrying the 2K colour map and treating night, bump and cloud maps as optional.
 
 ## 2026-12-24
 

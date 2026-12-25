@@ -9,6 +9,7 @@ import {
   LinearFilter,
   LinearMipmapLinearFilter,
   LinearSRGBColorSpace,
+  MathUtils,
   Mesh,
   ShaderMaterial,
   SRGBColorSpace,
@@ -18,8 +19,21 @@ import {
   type Texture,
 } from "three";
 import { EarthFallback } from "@/components/three/EarthFallback";
+import { useControlledDpr } from "@/hooks/useControlledDpr";
 
 const AFRICA_YAW = -0.42;
+const MAX_FRAME_DELTA = 1 / 30;
+
+function resolveEarthQuality(mobile: boolean, maxTextureSize: number) {
+  const limited = mobile || maxTextureSize < 4096;
+  return {
+    limited,
+    dprCap: maxTextureSize < 4096 ? 1 : mobile ? 1.25 : 1.75,
+    earthSegments: limited ? 64 : 128,
+    cloudSegments: limited ? 40 : 80,
+    atmosphereSegments: limited ? 48 : 64,
+  };
+}
 
 type EarthMaps = {
   color: Texture;
@@ -237,7 +251,7 @@ function ReadySignal({ onReady }: { onReady: () => void }) {
   return null;
 }
 
-function Atmosphere() {
+function Atmosphere({ segments }: { segments: number }) {
   const material = useMemo(
     () =>
       new ShaderMaterial({
@@ -255,7 +269,7 @@ function Atmosphere() {
 
   return (
     <mesh scale={1.12}>
-      <sphereGeometry args={[1, 64, 64]} />
+      <sphereGeometry args={[1, segments, segments]} />
       <primitive object={material} attach="material" />
     </mesh>
   );
@@ -264,19 +278,23 @@ function Atmosphere() {
 function Globe({
   progressRef,
   reduced,
-  mobile,
   active,
   maps,
   nightMap,
   anisotropy,
+  earthSegments,
+  cloudSegments,
+  atmosphereSegments,
 }: {
   progressRef: MutableRefObject<number>;
   reduced: boolean;
-  mobile: boolean;
   active: boolean;
   maps: EarthMaps;
   nightMap: Texture | null;
   anisotropy: number;
+  earthSegments: number;
+  cloudSegments: number;
+  atmosphereSegments: number;
 }) {
   const group = useRef<Group>(null);
   const clouds = useRef<Mesh>(null);
@@ -336,14 +354,15 @@ function Globe({
       group.current.rotation.x = stageTilt;
       return;
     }
-    group.current.rotation.y += (stageYaw - group.current.rotation.y) * Math.min(1, delta * 2.2);
-    group.current.rotation.x += (stageTilt - group.current.rotation.x) * Math.min(1, delta * 2.2);
-    if (!dragging.current) group.current.rotation.y += delta * 0.028;
-    if (clouds.current) clouds.current.rotation.y += delta * 0.046;
+    const step = Math.min(Math.max(delta, 0), MAX_FRAME_DELTA);
+    group.current.rotation.y = MathUtils.damp(group.current.rotation.y, stageYaw, 2.2, step);
+    group.current.rotation.x = MathUtils.damp(group.current.rotation.x, stageTilt, 2.2, step);
+    if (!dragging.current) group.current.rotation.y += step * 0.028;
+    if (clouds.current) clouds.current.rotation.y += step * 0.046;
     const targetZ = 3.55 - Math.sin(progress * Math.PI) * 0.7;
-    state.camera.position.z += (targetZ - state.camera.position.z) * Math.min(1, delta * 1.6);
-    state.camera.position.x +=
-      ((progress - 0.5) * 0.18 - state.camera.position.x) * Math.min(1, delta);
+    const targetX = (progress - 0.5) * 0.18;
+    state.camera.position.z = MathUtils.damp(state.camera.position.z, targetZ, 1.6, step);
+    state.camera.position.x = MathUtils.damp(state.camera.position.x, targetX, 1, step);
   });
 
   return (
@@ -365,12 +384,12 @@ function Globe({
       }}
     >
       <mesh>
-        <sphereGeometry args={[1, mobile ? 64 : 128, mobile ? 64 : 128]} />
+        <sphereGeometry args={[1, earthSegments, earthSegments]} />
         <primitive object={material} attach="material" />
       </mesh>
       {cloudMap ? (
         <mesh ref={clouds} scale={1.018}>
-          <sphereGeometry args={[1, mobile ? 48 : 80, mobile ? 48 : 80]} />
+          <sphereGeometry args={[1, cloudSegments, cloudSegments]} />
           <meshStandardMaterial
             map={cloudMap}
             transparent
@@ -381,7 +400,7 @@ function Globe({
           />
         </mesh>
       ) : null}
-      <Atmosphere />
+      <Atmosphere segments={atmosphereSegments} />
     </group>
   );
 }
@@ -412,7 +431,9 @@ export default function EarthScene({
   const retiringRef = useRef<Texture[]>([]);
   const [colorLevel, setColorLevel] = useState<"2k" | "4k">("2k");
   const mapsReady = Boolean(maps);
-  const useTwoK = mobile || maxTextureSize < 4096;
+  const quality = resolveEarthQuality(mobile, maxTextureSize);
+  const useTwoK = quality.limited;
+  const dpr = useControlledDpr(quality.dprCap);
   const anisotropy = Math.max(1, Math.min(8, maxAnisotropy));
   const handleFail = useCallback(() => setFailed(true), []);
   const handleReady = useCallback(() => setReady(true), []);
@@ -582,13 +603,15 @@ export default function EarthScene({
       data-earth={showScene ? "webgl" : "fallback"}
       data-earth-load={showScene ? loadState : "pending"}
       data-earth-render={rendering ? "active" : "paused"}
+      data-earth-dpr={dpr}
+      data-earth-segments={quality.earthSegments}
     >
       {!showScene ? <EarthFallback /> : null}
       <div
         className={showScene ? "h-full w-full" : "pointer-events-none absolute inset-0 opacity-0"}
       >
         <Canvas
-          dpr={mobile ? [1, 1.25] : [1, 1.75]}
+          dpr={dpr}
           camera={{ position: [0, 0, 3.55], fov: 36 }}
           gl={{
             antialias: true,
@@ -609,11 +632,13 @@ export default function EarthScene({
           <Globe
             progressRef={progressRef}
             reduced={reduced}
-            mobile={useTwoK}
             active={active}
             maps={maps}
             nightMap={nightMap}
             anisotropy={anisotropy}
+            earthSegments={quality.earthSegments}
+            cloudSegments={quality.cloudSegments}
+            atmosphereSegments={quality.atmosphereSegments}
           />
           <ReadySignal key={restoreId} onReady={handleReady} />
         </Canvas>

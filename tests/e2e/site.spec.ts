@@ -90,6 +90,27 @@ test.describe("public routes", () => {
     await expect(page.locator("canvas")).toHaveCount(0);
   });
 
+  test("homepage caps Earth pixel ratio and geometry", async ({ page }) => {
+    await page.goto("/");
+    await page.locator("#one-health-heading").scrollIntoViewIfNeeded();
+    const scene = page.locator('[data-earth="webgl"]');
+    await expect(scene.locator("canvas")).toBeVisible({ timeout: 15000 });
+    const desktopDpr = Number(await scene.getAttribute("data-earth-dpr"));
+    const desktopSegments = Number(await scene.getAttribute("data-earth-segments"));
+    expect(desktopDpr).toBeGreaterThanOrEqual(1);
+    expect(desktopDpr).toBeLessThanOrEqual(1.75);
+    expect([64, 128]).toContain(desktopSegments);
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.locator("#one-health-heading").scrollIntoViewIfNeeded();
+    await expect(scene.locator("canvas")).toBeVisible({ timeout: 15000 });
+    const mobileDpr = Number(await scene.getAttribute("data-earth-dpr"));
+    const mobileSegments = Number(await scene.getAttribute("data-earth-segments"));
+    expect(mobileDpr).toBeGreaterThanOrEqual(1);
+    expect(mobileDpr).toBeLessThanOrEqual(1.25);
+    expect(mobileSegments).toBe(64);
+  });
+
   test("mobile menu opens as a full navigation surface", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/");

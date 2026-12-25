@@ -3,7 +3,7 @@
 - Phase: premium redesign verification
 - Branch: `feat/cohdei-premium-redesign`
 - Objective: deliver the remaining brand, Earth reliability and fallback work
-- Last completed: Earth resource disposal and offscreen rendering suspension
+- Last completed: controlled Earth pixel ratio, geometry resolution, and refresh-rate-independent camera and rotation
 - Blockers: Pull request #4 is open and must not be merged without authorisation
-- CI: `9f14bbe` failed lint because a ref was read during render. Disposal, suspension and that lint fix still need GitHub Actions confirmation
-- Next: push the disposal and suspension commit, monitor pull request #4, inspect screenshot and brand artifacts
+- CI: `a6a43af` passed lint, format, typecheck and unit tests; later verify steps still need confirmation
+- Next: push the pixel-ratio and animation commit, monitor pull request #4, inspect screenshot and brand artifacts

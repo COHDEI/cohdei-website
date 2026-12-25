@@ -30,7 +30,9 @@ Three.js 0.188 requires WebGL2. If WebGL2 is missing, or the maximum texture siz
 - If the 2K colour map fails, the scene retries the 4K map. If both colour maps fail, the static fallback is shown. A later 4K upgrade failure leaves the 2K scene in place.
 - Night, bump and cloud maps are optional. A missing optional map does not take down the scene.
 - Reduced motion, missing WebGL2, limited texture capability, context loss, or load failure shows `/earth/earth-fallback.jpg`.
-- Colour textures use mipmaps and linear filtering. Geometry is denser on desktop than on mobile.
+- Colour textures use mipmaps and linear filtering. Geometry is denser on desktop than on mobile or limited texture devices.
+- Device pixel ratio is capped at 1.75 on desktop, 1.25 on mobile, and 1 when the maximum texture size is below 4096.
+- Camera and rotation use elapsed frame time with exponential damping, and large frame gaps are clamped so motion stays independent of refresh rate.
 - Mobile uses the 2K colour texture, native scrolling and chapter controls.
 - Rendering pauses when the Earth panel is offscreen or the page is hidden, then resumes when the panel is visible again.
 

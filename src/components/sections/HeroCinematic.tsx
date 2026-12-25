@@ -77,7 +77,7 @@ export function HeroCinematic({ hero }: { hero: Hero }) {
             <span className="hero-line hero-em serif-em">connection.</span>
           </span>
         </h1>
-        <p className="hero-support mt-6 max-w-xl text-white/80 body-lg">{hero.support}</p>
+        <p className="hero-support mt-6 max-w-xl text-white/90 body-lg">{hero.support}</p>
         <div className="hero-actions mt-10 flex flex-wrap items-center gap-5">
           <PrimaryAction href={hero.primary.href} tone="light">
             {hero.primary.label}
@@ -86,7 +86,7 @@ export function HeroCinematic({ hero }: { hero: Hero }) {
             {hero.secondary.label}
           </TextLink>
         </div>
-        <p className="hero-scroll mt-12 text-sm tracking-[0.18em] text-white/80 uppercase">
+        <p className="hero-scroll mt-12 text-sm tracking-[0.18em] text-white/90 uppercase">
           Scroll
         </p>
       </div>

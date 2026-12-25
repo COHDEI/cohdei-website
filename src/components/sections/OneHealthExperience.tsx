@@ -11,7 +11,7 @@ import { homepageContent } from "@/content/homepage";
 import { useIsMobile } from "@/hooks/useIsMobile";
 import { useNearViewport } from "@/hooks/useNearViewport";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { useWebGLSupport } from "@/hooks/useWebGLSupport";
+import { useWebGLCapabilities } from "@/hooks/useWebGLSupport";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -26,12 +26,12 @@ export function OneHealthExperience() {
   const progressRef = useRef(0);
   const [stage, setStage] = useState(0);
   const [active, setActive] = useState(true);
-  const webgl = useWebGLSupport();
+  const capabilities = useWebGLCapabilities();
   const reduced = useReducedMotion();
   const mobile = useIsMobile();
   const near = useNearViewport(sectionRef);
   const current = stages[stage] ?? stages[0];
-  const useScene = webgl && !reduced && near;
+  const useScene = capabilities.supported && capabilities.webgl2 && !reduced && near;
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -148,6 +148,8 @@ export function OneHealthExperience() {
                 reduced={reduced}
                 mobile={mobile}
                 active={active}
+                maxTextureSize={capabilities.maxTextureSize}
+                maxAnisotropy={capabilities.maxAnisotropy}
               />
             </EarthErrorBoundary>
           ) : (

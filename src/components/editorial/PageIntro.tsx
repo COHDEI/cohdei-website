@@ -22,7 +22,7 @@ export function PageIntro({
         <div className="site-wrap hero-copy relative flex min-h-[78dvh] flex-col justify-end pb-16 pt-[calc(var(--header-h)+3rem)]">
           <p className="label text-[var(--color-sky)]">{eyebrow}</p>
           <h1 className="display-hero mt-5 max-w-4xl">{title}</h1>
-          <p className="mt-6 max-w-2xl text-white/80 body-lg">{body}</p>
+          <p className="mt-6 max-w-2xl text-white/90 body-lg">{body}</p>
         </div>
       </section>
     );

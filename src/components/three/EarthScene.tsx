@@ -1,11 +1,21 @@
 "use client";
 
 import { Canvas, useFrame, useLoader, useThree } from "@react-three/fiber";
-import { Suspense, useEffect, useMemo, useRef, useState, type MutableRefObject } from "react";
+import {
+  Suspense,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type MutableRefObject,
+} from "react";
 import {
   AdditiveBlending,
   BackSide,
   Color,
+  LinearFilter,
+  LinearMipmapLinearFilter,
   LinearSRGBColorSpace,
   ShaderMaterial,
   SRGBColorSpace,
@@ -19,10 +29,12 @@ import { EarthFallback } from "@/components/three/EarthFallback";
 
 const AFRICA_YAW = -0.42;
 
-function prepareTexture(source: Texture, colorSpace: Texture["colorSpace"]) {
-  const texture = source.clone();
+function configureTexture(texture: Texture, colorSpace: Texture["colorSpace"], anisotropy: number) {
   texture.colorSpace = colorSpace;
-  texture.anisotropy = 8;
+  texture.anisotropy = anisotropy;
+  texture.minFilter = LinearMipmapLinearFilter;
+  texture.magFilter = LinearFilter;
+  texture.generateMipmaps = true;
   texture.needsUpdate = true;
   return texture;
 }
@@ -61,9 +73,14 @@ uniform float hasNight;
 uniform vec3 sunDirection;
 varying vec2 vUv;
 varying vec3 vNormal;
+
+vec3 sRGBToLinear(vec3 colour) {
+  return mix(colour / 12.92, pow((colour + 0.055) / 1.055, vec3(2.4)), step(0.04045, colour));
+}
+
 void main() {
-  vec3 day = texture2D(dayMap, vUv).rgb;
-  vec3 night = hasNight > 0.5 ? texture2D(nightMap, vUv).rgb : day * 0.08;
+  vec3 day = sRGBToLinear(texture2D(dayMap, vUv).rgb);
+  vec3 night = hasNight > 0.5 ? sRGBToLinear(texture2D(nightMap, vUv).rgb) : day * 0.08;
   float bump = texture2D(bumpMap, vUv).r;
   float intensity = dot(normalize(vNormal), normalize(sunDirection));
   float mixValue = smoothstep(-0.18, 0.28, intensity);
@@ -73,6 +90,68 @@ void main() {
   #include <colorspace_fragment>
 }
 `;
+
+function SceneLifecycle({ onFail }: { onFail: () => void }) {
+  const { gl, invalidate } = useThree();
+
+  useEffect(() => {
+    const canvas = gl.domElement;
+    const context = gl.getContext();
+    if (!(context instanceof WebGL2RenderingContext)) {
+      const frame = requestAnimationFrame(() => onFail());
+      return () => cancelAnimationFrame(frame);
+    }
+
+    const onLost = (event: Event) => {
+      event.preventDefault();
+      onFail();
+    };
+
+    canvas.addEventListener("webglcontextlost", onLost);
+    invalidate();
+
+    return () => {
+      canvas.removeEventListener("webglcontextlost", onLost);
+    };
+  }, [gl, invalidate, onFail]);
+
+  return null;
+}
+
+function ReadySignal({ onReady }: { onReady: () => void }) {
+  const { invalidate } = useThree();
+  const framed = useRef(false);
+
+  useFrame(() => {
+    framed.current = true;
+  });
+
+  useEffect(() => {
+    invalidate();
+  }, [invalidate]);
+
+  useEffect(() => {
+    let frame = 0;
+    let cancelled = false;
+
+    const waitForFrame = () => {
+      if (cancelled) return;
+      if (framed.current) {
+        onReady();
+        return;
+      }
+      frame = requestAnimationFrame(waitForFrame);
+    };
+
+    frame = requestAnimationFrame(waitForFrame);
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(frame);
+    };
+  }, [onReady]);
+
+  return null;
+}
 
 function Atmosphere() {
   const material = useMemo(
@@ -103,37 +182,35 @@ function Globe({
   reduced,
   mobile,
   nightMap,
-  onReady,
+  anisotropy,
 }: {
   progressRef: MutableRefObject<number>;
   reduced: boolean;
   mobile: boolean;
   nightMap: Texture | null;
-  onReady: () => void;
+  anisotropy: number;
 }) {
   const group = useRef<Group>(null);
   const clouds = useRef<Mesh>(null);
   const dragging = useRef(false);
   const dragYaw = useRef(0);
-  const reported = useRef(false);
   const loadedColor = useLoader(
     TextureLoader,
     mobile ? "/earth/earth-color-2k.jpg" : "/earth/earth-color-4k.jpg",
   );
   const loadedBump = useLoader(TextureLoader, "/earth/earth-bump.jpg");
   const loadedClouds = useLoader(TextureLoader, "/earth/earth-clouds.png");
-  const colorMap = useMemo(() => prepareTexture(loadedColor, SRGBColorSpace), [loadedColor]);
-  const bumpMap = useMemo(() => prepareTexture(loadedBump, LinearSRGBColorSpace), [loadedBump]);
-  const cloudMap = useMemo(() => prepareTexture(loadedClouds, SRGBColorSpace), [loadedClouds]);
-  const { gl } = useThree();
-
-  useEffect(
-    () => () => {
-      colorMap.dispose();
-      bumpMap.dispose();
-      cloudMap.dispose();
-    },
-    [bumpMap, cloudMap, colorMap],
+  const colorMap = useMemo(
+    () => configureTexture(loadedColor, SRGBColorSpace, anisotropy),
+    [anisotropy, loadedColor],
+  );
+  const bumpMap = useMemo(
+    () => configureTexture(loadedBump, LinearSRGBColorSpace, anisotropy),
+    [anisotropy, loadedBump],
+  );
+  const cloudMap = useMemo(
+    () => configureTexture(loadedClouds, SRGBColorSpace, anisotropy),
+    [anisotropy, loadedClouds],
   );
 
   const material = useMemo(
@@ -155,19 +232,18 @@ function Globe({
   useEffect(() => () => material.dispose(), [material]);
 
   useEffect(() => {
-    const canvas = gl.domElement;
-    const onLost = (event: Event) => {
-      event.preventDefault();
+    const stopDragging = () => {
+      dragging.current = false;
     };
-    canvas.addEventListener("webglcontextlost", onLost);
-    return () => canvas.removeEventListener("webglcontextlost", onLost);
-  }, [gl]);
+    window.addEventListener("pointerup", stopDragging);
+    window.addEventListener("pointercancel", stopDragging);
+    return () => {
+      window.removeEventListener("pointerup", stopDragging);
+      window.removeEventListener("pointercancel", stopDragging);
+    };
+  }, []);
 
   useFrame((state, delta) => {
-    if (!reported.current) {
-      reported.current = true;
-      onReady();
-    }
     if (!group.current) return;
     const progress = progressRef.current;
     const stageYaw = AFRICA_YAW + progress * 0.55 + dragYaw.current;
@@ -206,17 +282,18 @@ function Globe({
       }}
     >
       <mesh>
-        <sphereGeometry args={[1, mobile ? 48 : 96, mobile ? 48 : 96]} />
+        <sphereGeometry args={[1, mobile ? 64 : 128, mobile ? 64 : 128]} />
         <primitive object={material} attach="material" />
       </mesh>
       <mesh ref={clouds} scale={1.018}>
-        <sphereGeometry args={[1, mobile ? 32 : 64, mobile ? 32 : 64]} />
+        <sphereGeometry args={[1, mobile ? 48 : 80, mobile ? 48 : 80]} />
         <meshStandardMaterial
           map={cloudMap}
           transparent
-          opacity={0.72}
+          opacity={0.62}
           depthWrite={false}
-          alphaTest={0.08}
+          roughness={1}
+          metalness={0}
         />
       </mesh>
       <Atmosphere />
@@ -229,28 +306,47 @@ export default function EarthScene({
   reduced,
   mobile,
   active,
+  maxTextureSize,
+  maxAnisotropy,
 }: {
   progressRef: MutableRefObject<number>;
   reduced: boolean;
   mobile: boolean;
   active: boolean;
+  maxTextureSize: number;
+  maxAnisotropy: number;
 }) {
   const [nightMap, setNightMap] = useState<Texture | null>(null);
   const [failed, setFailed] = useState(false);
   const [ready, setReady] = useState(false);
+  const useTwoK = mobile || maxTextureSize < 4096;
+  const anisotropy = Math.max(1, Math.min(8, maxAnisotropy));
+  const handleFail = useCallback(() => setFailed(true), []);
+  const handleReady = useCallback(() => setReady(true), []);
 
   useEffect(() => {
+    let cancelled = false;
     const loader = new TextureLoader();
     loader.load(
       "/earth/earth-night.jpg",
       (texture) => {
-        texture.colorSpace = SRGBColorSpace;
-        setNightMap(texture);
+        if (cancelled) {
+          texture.dispose();
+          return;
+        }
+        setNightMap(configureTexture(texture, SRGBColorSpace, anisotropy));
       },
       undefined,
-      () => setNightMap(null),
+      () => {
+        if (!cancelled) setNightMap(null);
+      },
     );
-  }, []);
+    return () => {
+      cancelled = true;
+    };
+  }, [anisotropy]);
+
+  useEffect(() => () => nightMap?.dispose(), [nightMap]);
 
   if (failed) return <EarthFallback />;
 
@@ -259,25 +355,31 @@ export default function EarthScene({
       {!ready ? <EarthFallback /> : null}
       <div className={ready ? "h-full w-full" : "pointer-events-none absolute inset-0 opacity-0"}>
         <Canvas
-          dpr={mobile ? [1, 1.25] : [1, 1.6]}
+          dpr={mobile ? [1, 1.25] : [1, 1.75]}
           camera={{ position: [0, 0, 3.55], fov: 36 }}
-          gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+          gl={{
+            antialias: true,
+            alpha: true,
+            powerPreference: "high-performance",
+            failIfMajorPerformanceCaveat: false,
+          }}
           frameloop={reduced || !active ? "demand" : "always"}
           onCreated={({ gl }) => {
             gl.setClearColor(new Color("#04152D"), 0);
-            gl.domElement.addEventListener("webglcontextlost", () => setFailed(true));
           }}
         >
+          <SceneLifecycle onFail={handleFail} />
           <ambientLight intensity={0.22} />
           <directionalLight position={[4.5, 1.6, 3.2]} intensity={1.2} />
           <Suspense fallback={null}>
             <Globe
               progressRef={progressRef}
               reduced={reduced}
-              mobile={mobile}
+              mobile={useTwoK}
               nightMap={nightMap}
-              onReady={() => setReady(true)}
+              anisotropy={anisotropy}
             />
+            <ReadySignal onReady={handleReady} />
           </Suspense>
         </Canvas>
       </div>

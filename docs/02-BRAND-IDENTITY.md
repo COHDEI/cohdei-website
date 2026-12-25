@@ -4,22 +4,43 @@ Proposed identity, pending organisational approval.
 
 ## Selected concept
 
-Community Emblem. A strong letter C holds a simplified human figure and a rising leaf. The mark is intended to suggest protection, shared life and community connection.
+Community Emblem. A strong letter C holds a simplified human figure and a solid leaf. The mark suggests protection, shared life and community connection.
 
 ## Concepts considered
 
-1. Living Connection. Rejected as too abstract at small sizes.
-2. Community Emblem. Selected.
-3. Shared Life. Rejected as too close to a generic triad.
+1. Living Connection. Human, animal and leaf forms in one symbol. Rejected because the animal and leaf collapse at favicon size.
+2. Community Emblem. Selected for recognisability, small-size reading, monochrome use and print.
+3. Shared Life. Three forms around a shared centre. Rejected as too close to a generic triad.
 
-Comparison artwork is in `public/brand/concepts/`.
+The internal comparison sheet is `public/brand/concepts/comparison-sheet.svg`. Scores cover recognisability, meaning, originality, simplicity, small-size readability, memorability, monochrome performance, professional credibility, scalability, and embroidery or print suitability.
+
+## Wordmark
+
+The COHDEI wordmark is drawn as outlined letterforms. It does not depend on a webfont. Capitals share one baseline and cap height. The C is slightly open, in keeping with the symbol. Tracking is even, with optical space after C and around O.
+
+The site interface continues to use Manrope and Instrument Serif, both available under the SIL Open Font License through `next/font`.
 
 ## Assets
 
-Production files live in `public/brand/`. Raster derivatives are generated in GitHub Actions.
+- Primary horizontal logo: `public/brand/cohdei-logo.svg`
+- White horizontal logo: `public/brand/cohdei-logo-white.svg`
+- Primary symbol: `public/brand/cohdei-symbol.svg`
+- White symbol: `public/brand/cohdei-symbol-white.svg`
+- Monochrome symbol: `public/brand/cohdei-monochrome.svg`
+- Standalone wordmark: `public/brand/cohdei-wordmark.svg`
+- White wordmark: `public/brand/cohdei-wordmark-white.svg`
+- Compact mobile lockup: `public/brand/cohdei-lockup-compact.svg`
+- Favicon: `public/brand/favicon.svg`
+- Raster derivatives, including Apple touch, transparent PNG, social profile and Open Graph: generated in GitHub Actions by `scripts/generate-brand-rasters.mjs`
 
 ## Usage
 
-- Navigation uses the horizontal lockup.
-- The full organisation name appears in the footer and About page.
+- Keep clear space around the symbol equal to the height of the human head.
+- Navigation uses the horizontal lockup from the small breakpoint upward, and the symbol alone on the narrowest screens.
+- Use the white lockup on midnight, photography and deep navy.
+- Use the monochrome symbol for single-colour print, stamps and embroidery.
+- Do not stretch, rotate, recolour outside the palette, or add shadows, outlines or three-dimensional effects.
+- Do not restore the previous crescent mark.
 - Do not add medical crosses, Red Cross or Red Crescent marks, or Lucide-assembled logos.
+- The full organisation name appears in the footer and About page.
+- Minimum symbol size is 24 px on screen and 12 mm in print.

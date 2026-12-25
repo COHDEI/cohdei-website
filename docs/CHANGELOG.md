@@ -5,6 +5,8 @@
 - Began the premium redesign: new Community Emblem identity, cinematic homepage, realistic Earth visualisation, and public copy without internal development notes.
 - Extended the redesign with GSAP hero choreography, scroll-linked Earth chapters, cinematic internal page openings, and expanded visual review coverage.
 - Corrected the mobile menu overlay, held the Earth fallback until WebGL is ready, and applied Prettier formatting from GitHub Actions.
+- Replaced the crescent mark with the Community Emblem, added a full brand asset set, required WebGL2 for the Earth scene, and restored sticky chapter framing.
+- Moved Earth canvas listeners, texture loading and first-frame signalling into effects that clean up on unmount.
 
 ## 2026-12-24
 

@@ -60,7 +60,7 @@ export default async function HomePage() {
           <Reveal className="max-w-2xl">
             <p className="label text-[var(--color-sky)]">Communities</p>
             <h2 className="display-section mt-4">{homepage.communities.title}</h2>
-            <p className="mt-6 text-white/80 body-lg">{homepage.communities.body}</p>
+            <p className="mt-6 text-white/90 body-lg">{homepage.communities.body}</p>
           </Reveal>
         </div>
       </section>

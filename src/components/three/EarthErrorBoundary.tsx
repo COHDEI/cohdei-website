@@ -1,17 +1,19 @@
 "use client";
 
-import { Component, type ReactNode } from "react";
+import { type ReactNode } from "react";
+import { ErrorBoundary } from "@/components/layout/ErrorBoundary";
 import { EarthFallback } from "@/components/three/EarthFallback";
 
-export class EarthErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
-  state = { failed: false };
-
-  static getDerivedStateFromError() {
-    return { failed: true };
-  }
-
-  render() {
-    if (this.state.failed) return <EarthFallback />;
-    return this.props.children;
-  }
+export function EarthErrorBoundary({
+  children,
+  resetKey,
+}: {
+  children: ReactNode;
+  resetKey?: string | number;
+}) {
+  return (
+    <ErrorBoundary fallback={<EarthFallback />} resetKey={resetKey}>
+      {children}
+    </ErrorBoundary>
+  );
 }

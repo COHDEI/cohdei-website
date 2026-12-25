@@ -10,41 +10,56 @@ import { EarthFallback } from "@/components/three/EarthFallback";
 import { homepageContent } from "@/content/homepage";
 import { useIsMobile } from "@/hooks/useIsMobile";
 import { useNearViewport } from "@/hooks/useNearViewport";
+import { useOnscreen } from "@/hooks/useOnscreen";
+import { usePageVisible } from "@/hooks/usePageVisible";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { useWebGLSupport } from "@/hooks/useWebGLSupport";
+import { useWebGLCapabilities } from "@/hooks/useWebGLSupport";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const EarthScene = dynamic(() => import("@/components/three/EarthScene"), {
-  ssr: false,
-  loading: () => <EarthFallback />,
-});
+const EarthScene = dynamic(
+  () =>
+    import("@/components/three/EarthScene").catch(() => ({
+      default: function EarthSceneUnavailable() {
+        return <EarthFallback />;
+      },
+    })),
+  {
+    ssr: false,
+    loading: () => <EarthFallback />,
+  },
+);
 
 export function OneHealthExperience() {
   const stages = homepageContent.oneHealth.stages;
   const sectionRef = useRef<HTMLElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef(0);
   const [stage, setStage] = useState(0);
-  const [active, setActive] = useState(true);
-  const webgl = useWebGLSupport();
+  const capabilities = useWebGLCapabilities();
   const reduced = useReducedMotion();
   const mobile = useIsMobile();
   const near = useNearViewport(sectionRef);
+  const panelVisible = useOnscreen(panelRef);
+  const pageVisible = usePageVisible();
+  const active = panelVisible && pageVisible;
   const current = stages[stage] ?? stages[0];
-  const useScene = webgl && !reduced && near;
+  const canLoadScene = capabilities.supported && capabilities.webgl2 && !reduced;
+  const useScene = canLoadScene && near;
+
+  useEffect(() => {
+    if (!near || !canLoadScene) return;
+    const colour = new Image();
+    colour.src = "/earth/earth-color-2k.jpg";
+    void import("@/components/three/EarthScene");
+  }, [canLoadScene, near]);
 
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => setActive(Boolean(entries[0]?.isIntersecting)),
-      { threshold: 0.12 },
-    );
-    observer.observe(section);
-
     if (mobile || reduced) {
-      return () => observer.disconnect();
+      return;
     }
 
     const trigger = ScrollTrigger.create({
@@ -60,7 +75,6 @@ export function OneHealthExperience() {
     });
 
     return () => {
-      observer.disconnect();
       trigger.kill();
     };
   }, [mobile, reduced, stages.length]);
@@ -136,18 +150,21 @@ export function OneHealthExperience() {
           </div>
         </div>
         <div
+          ref={panelRef}
           id="one-health-panel"
           role="tabpanel"
           aria-labelledby={`one-health-tab-${current.id}`}
           className="relative mx-auto h-[26rem] w-full max-w-[36rem] md:h-[36rem]"
         >
           {useScene ? (
-            <EarthErrorBoundary>
+            <EarthErrorBoundary resetKey={`${mobile}-${reduced}-${capabilities.maxTextureSize}`}>
               <EarthScene
                 progressRef={progressRef}
                 reduced={reduced}
                 mobile={mobile}
                 active={active}
+                maxTextureSize={capabilities.maxTextureSize}
+                maxAnisotropy={capabilities.maxAnisotropy}
               />
             </EarthErrorBoundary>
           ) : (

@@ -36,7 +36,7 @@ export default async function AboutPage() {
         <div className="site-wrap relative flex min-h-[70dvh] items-end py-20 text-white">
           <Reveal className="max-w-2xl">
             <h2 className="display-section">Organisational direction</h2>
-            <p className="mt-6 text-white/80 body-lg">{about.direction}</p>
+            <p className="mt-6 text-white/90 body-lg">{about.direction}</p>
           </Reveal>
         </div>
       </section>

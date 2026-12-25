@@ -27,6 +27,10 @@ export const metadata: Metadata = {
   description: siteConfig.purpose,
   icons: {
     icon: "/brand/favicon.svg",
+    apple: "/brand/apple-touch-icon.png",
+  },
+  openGraph: {
+    images: ["/brand/cohdei-social.png"],
   },
 };
 

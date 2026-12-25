@@ -2,8 +2,8 @@
 
 - Phase: premium redesign verification
 - Branch: `feat/cohdei-premium-redesign`
-- Objective: deliver the creative redesign from the current master prompt
-- Last completed: contrast corrections on dark sections after the homepage accessibility scan
-- Blockers: GitHub Actions has not yet passed on this branch
-- CI: verify on `4489dfa` passed lint, format, typecheck and build; the pull request browser job failed homepage colour contrast
-- Next: push the contrast fix, monitor pull request checks, inspect screenshot and motion artifacts
+- Objective: resolve the pull request #4 browser check and merge after all CI passes
+- Last completed: fixed the context-loss browser check to target the visible Earth fallback element
+- Blockers: corrected commit is awaiting GitHub Actions
+- CI: PR #4 verify failed because a context-loss assertion matched both the Earth wrapper and fallback element; visual review passed
+- Next: push the selector correction, monitor all pull request checks, then merge when green

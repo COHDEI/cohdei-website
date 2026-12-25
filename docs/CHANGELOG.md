@@ -5,6 +5,15 @@
 - Began the premium redesign: new Community Emblem identity, cinematic homepage, realistic Earth visualisation, and public copy without internal development notes.
 - Extended the redesign with GSAP hero choreography, scroll-linked Earth chapters, cinematic internal page openings, and expanded visual review coverage.
 - Corrected the mobile menu overlay, held the Earth fallback until WebGL is ready, and applied Prettier formatting from GitHub Actions.
+- Replaced the crescent mark with the Community Emblem, added a full brand asset set, required WebGL2 for the Earth scene, and restored sticky chapter framing.
+- Moved Earth canvas listeners, texture loading and first-frame signalling into effects that clean up on unmount.
+- Isolated Earth and One Health failures behind error boundaries so the fallback and surrounding page stay available.
+- Handled WebGL context loss by pausing the Earth scene, showing the fallback, and resuming if the context is restored.
+- Recovered Earth texture failures by retrying the 2K colour map and treating night, bump and cloud maps as optional.
+- Loaded the Earth scene progressively: keep Three.js out of the hero bundle, start near the One Health section, show the 2K colour map first, then upgrade.
+- Disposed Earth GPU resources on unmount and suspended rendering while the panel is offscreen or the page is hidden.
+- Capped Earth pixel ratio and geometry, and made camera and rotation damping independent of refresh rate.
+- Fixed the WebGL context-loss browser assertion to target the visible fallback element.
 
 ## 2026-12-24
 

@@ -1,4 +1,5 @@
 import { TextLink } from "@/components/buttons/TextLink";
+import { ErrorBoundary } from "@/components/layout/ErrorBoundary";
 import { SiteImage } from "@/components/media/SiteImage";
 import { ImageReveal } from "@/components/motion/ImageReveal";
 import { Reveal } from "@/components/motion/Reveal";
@@ -7,6 +8,8 @@ import { ApproachJourney } from "@/components/sections/ApproachJourney";
 import { FocusAreasInteractive } from "@/components/sections/FocusAreasInteractive";
 import { HeroCinematic } from "@/components/sections/HeroCinematic";
 import { OneHealthExperience } from "@/components/sections/OneHealthExperience";
+import { EarthFallback } from "@/components/three/EarthFallback";
+import { homepageContent } from "@/content/homepage";
 import { contentRepository } from "@/content/repositories/content-repository";
 import { createMetadata } from "@/lib/seo/metadata";
 
@@ -47,7 +50,32 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <OneHealthExperience />
+      <ErrorBoundary
+        fallback={
+          <section
+            className="bg-[var(--color-midnight)] py-24 text-white"
+            data-section="one-health"
+            aria-labelledby="one-health-heading"
+          >
+            <div className="site-wrap grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+              <div>
+                <p className="label text-[var(--color-sky)]">One Health</p>
+                <h2 id="one-health-heading" className="display-section mt-4">
+                  {homepageContent.oneHealth.stages[0]?.title}
+                </h2>
+                <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/90">
+                  {homepageContent.oneHealth.stages[0]?.body}
+                </p>
+              </div>
+              <div className="relative mx-auto h-[26rem] w-full max-w-[36rem] md:h-[36rem]">
+                <EarthFallback />
+              </div>
+            </div>
+          </section>
+        }
+      >
+        <OneHealthExperience />
+      </ErrorBoundary>
       <FocusAreasInteractive areas={areas} />
       <ApproachJourney />
 
@@ -60,7 +88,7 @@ export default async function HomePage() {
           <Reveal className="max-w-2xl">
             <p className="label text-[var(--color-sky)]">Communities</p>
             <h2 className="display-section mt-4">{homepage.communities.title}</h2>
-            <p className="mt-6 text-white/80 body-lg">{homepage.communities.body}</p>
+            <p className="mt-6 text-white/90 body-lg">{homepage.communities.body}</p>
           </Reveal>
         </div>
       </section>

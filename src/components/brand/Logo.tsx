@@ -22,8 +22,8 @@ export function Logo({ variant = "dark", compact = false, className }: LogoProps
       <Image
         src={src}
         alt="COHDEI"
-        width={compact ? 40 : 188}
-        height={compact ? 40 : 32}
+        width={compact ? 40 : 196}
+        height={compact ? 40 : 44}
         priority
       />
     </Link>

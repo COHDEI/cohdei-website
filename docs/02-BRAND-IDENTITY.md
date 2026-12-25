@@ -4,12 +4,12 @@ Proposed identity, pending organisational approval.
 
 ## Selected concept
 
-Community Emblem. A strong letter C holds a simplified human figure and a solid leaf. The mark suggests protection, shared life and community connection.
+Community Emblem. The open C carries a human figure, a livestock face and a rising leaf. Together they identify community, animal health and the environment in one compact mark. The human remains the central figure, and the open C suggests care and connection.
 
 ## Concepts considered
 
 1. Living Connection. Human, animal and leaf forms in one symbol. Rejected because the animal and leaf collapse at favicon size.
-2. Community Emblem. Selected for recognisability, small-size reading, monochrome use and print.
+2. Community Emblem. Selected and refined to include a clear animal cue alongside the human and leaf. The open C keeps the three connected while preserving a compact silhouette.
 3. Shared Life. Three forms around a shared centre. Rejected as too close to a generic triad.
 
 The internal comparison sheet is `public/brand/concepts/comparison-sheet.svg`. Scores cover recognisability, meaning, originality, simplicity, small-size readability, memorability, monochrome performance, professional credibility, scalability, and embroidery or print suitability.
@@ -36,7 +36,7 @@ The site interface continues to use Manrope and Instrument Serif, both available
 ## Usage
 
 - Keep clear space around the symbol equal to the height of the human head.
-- Navigation uses the horizontal lockup from the small breakpoint upward, and the symbol alone on the narrowest screens.
+- Navigation uses the horizontal lockup on desktop and a square symbol on narrow screens. Both use the same human, animal and leaf emblem.
 - Use the white lockup on midnight, photography and deep navy.
 - Use the monochrome symbol for single-colour print, stamps and embroidery.
 - Do not stretch, rotate, recolour outside the palette, or add shadows, outlines or three-dimensional effects.

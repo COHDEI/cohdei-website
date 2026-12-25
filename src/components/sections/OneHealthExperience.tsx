@@ -10,6 +10,8 @@ import { EarthFallback } from "@/components/three/EarthFallback";
 import { homepageContent } from "@/content/homepage";
 import { useIsMobile } from "@/hooks/useIsMobile";
 import { useNearViewport } from "@/hooks/useNearViewport";
+import { useOnscreen } from "@/hooks/useOnscreen";
+import { usePageVisible } from "@/hooks/usePageVisible";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useWebGLCapabilities } from "@/hooks/useWebGLSupport";
 
@@ -31,13 +33,16 @@ const EarthScene = dynamic(
 export function OneHealthExperience() {
   const stages = homepageContent.oneHealth.stages;
   const sectionRef = useRef<HTMLElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef(0);
   const [stage, setStage] = useState(0);
-  const [active, setActive] = useState(true);
   const capabilities = useWebGLCapabilities();
   const reduced = useReducedMotion();
   const mobile = useIsMobile();
   const near = useNearViewport(sectionRef);
+  const panelVisible = useOnscreen(panelRef);
+  const pageVisible = usePageVisible();
+  const active = panelVisible && pageVisible;
   const current = stages[stage] ?? stages[0];
   const canLoadScene = capabilities.supported && capabilities.webgl2 && !reduced;
   const useScene = canLoadScene && near;
@@ -53,14 +58,8 @@ export function OneHealthExperience() {
     const section = sectionRef.current;
     if (!section) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => setActive(Boolean(entries[0]?.isIntersecting)),
-      { threshold: 0.12 },
-    );
-    observer.observe(section);
-
     if (mobile || reduced) {
-      return () => observer.disconnect();
+      return;
     }
 
     const trigger = ScrollTrigger.create({
@@ -76,7 +75,6 @@ export function OneHealthExperience() {
     });
 
     return () => {
-      observer.disconnect();
       trigger.kill();
     };
   }, [mobile, reduced, stages.length]);
@@ -152,6 +150,7 @@ export function OneHealthExperience() {
           </div>
         </div>
         <div
+          ref={panelRef}
           id="one-health-panel"
           role="tabpanel"
           aria-labelledby={`one-health-tab-${current.id}`}

@@ -71,6 +71,25 @@ test.describe("public routes", () => {
     await expect(page.locator('[data-earth="webgl"] canvas')).toBeVisible({ timeout: 15000 });
   });
 
+  test("homepage suspends Earth rendering when the panel is offscreen", async ({ page }) => {
+    await page.goto("/");
+    await page.locator("#one-health-heading").scrollIntoViewIfNeeded();
+    await expect(page.locator('[data-earth="webgl"] canvas')).toBeVisible({ timeout: 15000 });
+    await expect(page.locator('[data-earth-render="active"]')).toBeVisible();
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect(page.locator('[data-earth-render="paused"]')).toBeAttached({ timeout: 8000 });
+    await page.locator("#one-health-heading").scrollIntoViewIfNeeded();
+    await expect(page.locator('[data-earth-render="active"]')).toBeVisible({ timeout: 8000 });
+  });
+
+  test("leaving the homepage disposes the Earth canvas", async ({ page }) => {
+    await page.goto("/");
+    await page.locator("#one-health-heading").scrollIntoViewIfNeeded();
+    await expect(page.locator('[data-earth="webgl"] canvas')).toBeVisible({ timeout: 15000 });
+    await page.goto("/about/");
+    await expect(page.locator("canvas")).toHaveCount(0);
+  });
+
   test("mobile menu opens as a full navigation surface", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/");

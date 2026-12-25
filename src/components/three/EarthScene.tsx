@@ -9,12 +9,12 @@ import {
   LinearFilter,
   LinearMipmapLinearFilter,
   LinearSRGBColorSpace,
+  Mesh,
   ShaderMaterial,
   SRGBColorSpace,
   TextureLoader,
   Vector3,
   type Group,
-  type Mesh,
   type Texture,
 } from "three";
 import { EarthFallback } from "@/components/three/EarthFallback";
@@ -173,6 +173,35 @@ function SceneLifecycle({
   return null;
 }
 
+function SceneDisposal() {
+  const { gl, scene } = useThree();
+
+  useEffect(() => {
+    return () => {
+      scene.traverse((object) => {
+        if (!(object instanceof Mesh)) return;
+        object.geometry?.dispose();
+        const material = object.material;
+        if (Array.isArray(material)) material.forEach((item) => item.dispose());
+        else material?.dispose();
+      });
+      gl.dispose();
+    };
+  }, [gl, scene]);
+
+  return null;
+}
+
+function ResumeSignal({ active }: { active: boolean }) {
+  const { invalidate } = useThree();
+
+  useEffect(() => {
+    if (active) invalidate();
+  }, [active, invalidate]);
+
+  return null;
+}
+
 function ReadySignal({ onReady }: { onReady: () => void }) {
   const { invalidate } = useThree();
   const framed = useRef(false);
@@ -236,6 +265,7 @@ function Globe({
   progressRef,
   reduced,
   mobile,
+  active,
   maps,
   nightMap,
   anisotropy,
@@ -243,6 +273,7 @@ function Globe({
   progressRef: MutableRefObject<number>;
   reduced: boolean;
   mobile: boolean;
+  active: boolean;
   maps: EarthMaps;
   nightMap: Texture | null;
   anisotropy: number;
@@ -296,7 +327,7 @@ function Globe({
   }, []);
 
   useFrame((state, delta) => {
-    if (!group.current) return;
+    if (!group.current || !active) return;
     const progress = progressRef.current;
     const stageYaw = AFRICA_YAW + progress * 0.55 + dragYaw.current;
     const stageTilt = 0.08 + Math.sin(progress * Math.PI) * 0.08;
@@ -379,7 +410,7 @@ export default function EarthScene({
   const mapsRef = useRef<EarthMaps | null>(null);
   const nightRef = useRef<Texture | null>(null);
   const retiringRef = useRef<Texture[]>([]);
-  const colorLevel = useRef<"2k" | "4k">("2k");
+  const [colorLevel, setColorLevel] = useState<"2k" | "4k">("2k");
   const mapsReady = Boolean(maps);
   const useTwoK = mobile || maxTextureSize < 4096;
   const anisotropy = Math.max(1, Math.min(8, maxAnisotropy));
@@ -422,7 +453,7 @@ export default function EarthScene({
           return;
         }
 
-        colorLevel.current = loaded.level;
+        setColorLevel(loaded.level);
         commitMaps({
           color: configureTexture(loaded.texture, SRGBColorSpace, anisotropy),
           bump: null,
@@ -503,7 +534,7 @@ export default function EarthScene({
   }, [anisotropy, mapsReady]);
 
   useEffect(() => {
-    if (!ready || useTwoK || colorLevel.current === "4k") return;
+    if (!ready || useTwoK || colorLevel === "4k") return;
     let cancelled = false;
 
     void loadTexture("/earth/earth-color-4k.jpg")
@@ -523,7 +554,6 @@ export default function EarthScene({
           const previous = current.color;
           const next = { ...current, color: nextColor };
           mapsRef.current = next;
-          colorLevel.current = "4k";
           retiringRef.current.push(previous);
           requestAnimationFrame(() => {
             retiringRef.current = retiringRef.current.filter((item) => item !== previous);
@@ -531,24 +561,27 @@ export default function EarthScene({
           });
           return next;
         });
+        setColorLevel("4k");
       })
       .catch(() => undefined);
 
     return () => {
       cancelled = true;
     };
-  }, [anisotropy, ready, useTwoK]);
+  }, [anisotropy, colorLevel, ready, useTwoK]);
 
   if (failed || !maps) return <EarthFallback />;
 
   const showScene = ready && !lost;
-  const loadState = colorLevel.current === "4k" || useTwoK ? "complete" : "preview";
+  const loadState = colorLevel === "4k" || useTwoK ? "complete" : "preview";
+  const rendering = showScene && active && !lost;
 
   return (
     <div
       className="relative h-full w-full"
       data-earth={showScene ? "webgl" : "fallback"}
       data-earth-load={showScene ? loadState : "pending"}
+      data-earth-render={rendering ? "active" : "paused"}
     >
       {!showScene ? <EarthFallback /> : null}
       <div
@@ -563,18 +596,21 @@ export default function EarthScene({
             powerPreference: "high-performance",
             failIfMajorPerformanceCaveat: false,
           }}
-          frameloop={lost ? "never" : reduced || !active ? "demand" : "always"}
+          frameloop={lost || !active ? "never" : reduced ? "demand" : "always"}
           onCreated={({ gl }) => {
             gl.setClearColor(new Color("#04152D"), 0);
           }}
         >
           <SceneLifecycle onFail={handleFail} onLost={handleLost} onRestored={handleRestored} />
+          <SceneDisposal />
+          <ResumeSignal active={active && !lost} />
           <ambientLight intensity={0.22} />
           <directionalLight position={[4.5, 1.6, 3.2]} intensity={1.2} />
           <Globe
             progressRef={progressRef}
             reduced={reduced}
             mobile={useTwoK}
+            active={active}
             maps={maps}
             nightMap={nightMap}
             anisotropy={anisotropy}

@@ -11,6 +11,7 @@
 - Handled WebGL context loss by pausing the Earth scene, showing the fallback, and resuming if the context is restored.
 - Recovered Earth texture failures by retrying the 2K colour map and treating night, bump and cloud maps as optional.
 - Loaded the Earth scene progressively: keep Three.js out of the hero bundle, start near the One Health section, show the 2K colour map first, then upgrade.
+- Disposed Earth GPU resources on unmount and suspended rendering while the panel is offscreen or the page is hidden.
 
 ## 2026-12-24
 

@@ -1,10 +1,12 @@
 module.exports = {
   ci: {
     collect: {
-      startServerCommand: "npx serve out -l 4173 --no-clipboard",
+      startServerCommand: "pnpm exec serve out -l 4173 --no-clipboard",
+      startServerReadyPattern: "Accepting connections",
       url: [
         "http://127.0.0.1:4173/",
         "http://127.0.0.1:4173/about/",
+        "http://127.0.0.1:4173/one-health/",
         "http://127.0.0.1:4173/contact/",
       ],
       numberOfRuns: 1,
@@ -15,6 +17,8 @@ module.exports = {
         "categories:accessibility": ["warn", { minScore: 0.95 }],
         "categories:best-practices": ["warn", { minScore: 0.95 }],
         "categories:seo": ["warn", { minScore: 0.95 }],
+        "largest-contentful-paint": ["warn", { maxNumericValue: 2500 }],
+        "cumulative-layout-shift": ["warn", { maxNumericValue: 0.1 }],
       },
     },
     upload: {

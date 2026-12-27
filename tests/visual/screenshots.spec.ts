@@ -1,170 +1,138 @@
-import { test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+import { disableWebGL, expectPageFits, routes } from "../pages";
 
-const viewports = [
-  { name: "mobile-360", width: 360, height: 800 },
-  { name: "mobile-390", width: 390, height: 844 },
-  { name: "mobile-430", width: 430, height: 932 },
-  { name: "tablet-768", width: 768, height: 1024 },
-  { name: "laptop-1024", width: 1024, height: 768 },
-  { name: "laptop-1366", width: 1366, height: 768 },
-  { name: "desktop-1440", width: 1440, height: 900 },
-  { name: "desktop-1920", width: 1920, height: 1080 },
+const matrix = [
+  { width: 390, height: 844, name: "mobile", batch: "preview" },
+  { width: 1440, height: 900, name: "desktop", batch: "preview" },
+  { width: 768, height: 1024, name: "tablet", batch: "details" },
+  { width: 1280, height: 800, name: "laptop", batch: "details" },
 ];
 
-const routes = [
-  "/",
-  "/about/",
-  "/one-health/",
-  "/our-work/",
-  "/our-work/human-health/",
-  "/our-work/animal-health/",
-  "/our-work/environmental-health/",
-  "/our-work/community-empowerment/",
-  "/get-involved/",
-  "/get-involved/volunteer/",
-  "/get-involved/partnerships/",
-  "/contact/",
-];
-
-const fullMatrix = new Set(["mobile-390", "tablet-768", "desktop-1440", "desktop-1920"]);
+async function capture(page: Page, path: string, fullPage = false) {
+  await page.screenshot({ path: `screenshots/${path}.jpg`, fullPage, quality: 92 });
+  await expectPageFits(page);
+}
 
 async function revealPage(page: Page) {
   await page.evaluate(async () => {
-    const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
-    const height = document.body.scrollHeight;
-    for (let y = 0; y < height; y += 520) {
+    await document.fonts.ready;
+    for (let y = 0; y < document.body.scrollHeight; y += window.innerHeight * 0.8) {
       window.scrollTo(0, y);
-      await delay(80);
+      await new Promise((resolve) => setTimeout(resolve, 80));
     }
     window.scrollTo(0, 0);
-    await delay(300);
+    await Promise.all(
+      [...document.images]
+        .filter((img) => img.getClientRects().length)
+        .map((img) => img.decode().catch(() => null)),
+    );
   });
+  // Allow the final intersection and page entrance transitions to finish.
+  await page.waitForTimeout(1100);
 }
 
-async function waitForEarth(page: Page) {
-  const section = page.locator('[data-section="one-health"]');
-  if ((await section.count()) === 0) return;
-  await section.scrollIntoViewIfNeeded();
-  await page.waitForFunction(
-    () => {
-      if (document.querySelector('[data-earth="webgl"] canvas')) return true;
-      const fallback = document.querySelector('[data-earth="fallback"]');
-      return Boolean(fallback) && document.querySelectorAll("canvas").length === 0;
-    },
-    undefined,
-    { timeout: 15000 },
-  );
-  await page.waitForTimeout(600);
-}
-
-for (const viewport of viewports) {
-  for (const route of routes) {
-    if (route !== "/" && !fullMatrix.has(viewport.name)) continue;
-    test(`screenshot ${viewport.name} ${route}`, async ({ page }) => {
-      await page.setViewportSize({ width: viewport.width, height: viewport.height });
-      await page.goto(route, { waitUntil: "networkidle" });
-      await page.waitForTimeout(1200);
-      await waitForEarth(page);
+for (const { width, height, name, batch } of matrix) {
+  for (const route of [...routes, "/not-found/"]) {
+    test(`@${batch} ${name} ${route}`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      const result = await page.goto(route);
+      expect(result?.status()).toBe(route === "/not-found/" ? 404 : 200);
       await revealPage(page);
-      const slug = route === "/" ? "home" : route.replaceAll("/", "-").replace(/^-|-$/g, "");
-      await page.screenshot({
-        path: `screenshots/${viewport.name}/${slug}-full.png`,
-        fullPage: true,
-      });
-      await page.screenshot({
-        path: `screenshots/${viewport.name}/${slug}-viewport.png`,
-        fullPage: false,
-      });
+      const slug = route.split("/").at(-2) || "home";
+      await capture(page, `${batch}/${name}-${width}/${slug}`);
+      await capture(page, `${batch}/${name}-${width}-full/${slug}`, true);
     });
   }
 }
 
-const sections = [
-  { name: "hero", selector: '[data-section="hero"]' },
-  { name: "challenge", selector: '[data-section="challenge"]' },
-  { name: "one-health", selector: '[data-section="one-health"]' },
-  { name: "focus", selector: '[data-section="focus"]' },
-  { name: "approach", selector: '[data-section="approach"]' },
-  { name: "involved", selector: '[data-section="involved"]' },
-  { name: "footer", selector: '[data-section="footer"]' },
-];
-
-for (const section of sections) {
-  test(`homepage section ${section.name}`, async ({ page }) => {
-    await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto("/", { waitUntil: "networkidle" });
-    await page.locator(section.selector).evaluate((node) => {
-      const top = node.getBoundingClientRect().top + window.scrollY - 88;
-      window.scrollTo(0, Math.max(0, top));
-    });
-    if (section.name === "one-health") await waitForEarth(page);
-    await page.waitForTimeout(1400);
-    await page.screenshot({ path: `screenshots/desktop-1440/section-${section.name}.png` });
+for (const [width, height] of [
+  [320, 568],
+  [360, 800],
+  [375, 812],
+  [414, 896],
+  [430, 932],
+  [844, 390],
+  [1024, 768],
+  [1366, 768],
+  [1920, 1080],
+] as const) {
+  test(`responsive homepage ${width}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto("/");
+    await revealPage(page);
+    const kind = width < 600 ? "mobile" : "wide";
+    await capture(page, `details/${kind}-hero/${width}x${height}`);
+    await capture(page, `details/${kind}-full/${width}x${height}`, true);
   });
 }
 
-for (const stage of [0, 1, 2, 3, 4]) {
-  test(`one health stage ${stage}`, async ({ page }) => {
-    await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto("/", { waitUntil: "networkidle" });
-    await page.locator("#one-health-heading").scrollIntoViewIfNeeded();
-    await waitForEarth(page);
-    await page.getByRole("tab").nth(stage).click();
-    await page.waitForTimeout(1200);
-    await page.screenshot({ path: `screenshots/desktop-1440/earth-stage-${stage}.png` });
+for (const { width, height, name } of matrix.slice(0, 2)) {
+  const folder = `details/${name}-states`;
+
+  test(`${name} chapters and live Earth`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto("/");
+    const story = page.locator('[data-section="one-health"]');
+    await story.evaluate((el) => el.scrollIntoView());
+    await expect(story.locator('[data-earth="webgl"] canvas')).toBeVisible({ timeout: 20000 });
+    for (let stage = 0; stage < 6; stage++) {
+      await story.getByRole("tab").nth(stage).click();
+      await expect(story).toHaveAttribute("data-earth-stage", String(stage));
+      await page.waitForTimeout(stage === 2 ? 2400 : 1700);
+      await story.screenshot({ path: `screenshots/${folder}/chapter-${stage}.jpg`, quality: 93 });
+      await expectPageFits(page);
+    }
+  });
+
+  test(`${name} artwork and menu states`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await disableWebGL(page);
+    await page.goto("/");
+    for (const key of ["challenge", "one-health", "focus", "approach", "communities", "involved", "footer"]) {
+      const section = page.locator(key === "footer" ? "footer" : `[data-section="${key}"]`).first();
+      await section.evaluate((el) => el.scrollIntoView());
+      await page.waitForTimeout(1100);
+      await capture(page, `${folder}/${key}`);
+    }
+    if (width < 1024) {
+      await page.getByRole("button", { name: "Open menu" }).click();
+      await page.waitForTimeout(600);
+      await capture(page, `${folder}/menu`);
+    }
+    await page.locator('summary[aria-label="Show Our work links"]:visible').click();
+    await page.waitForTimeout(500);
+    await capture(page, `${folder}/submenu`);
+  });
+
+  test(`${name} reduced motion and emblem detail`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    await revealPage(page);
+    await capture(page, `details/${name}-${width}-full/reduced-motion`, true);
+    await page.goto("/one-health/");
+    const emblem = page.locator("fieldset[data-emblem]");
+    await emblem.evaluate((el) => el.scrollIntoView({ block: "center" }));
+    await emblem.getByRole("radio", { checked: true }).press("ArrowLeft");
+    await capture(page, `${folder}/emblem`);
   });
 }
 
-test("earth fallback screenshot", async ({ page }) => {
-  await page.addInitScript(() => {
-    const original = HTMLCanvasElement.prototype.getContext;
-    HTMLCanvasElement.prototype.getContext = function getContext(
-      this: HTMLCanvasElement,
-      contextId: string,
-      options?: unknown,
-    ) {
-      if (contextId === "webgl" || contextId === "webgl2" || contextId === "experimental-webgl") {
-        return null;
-      }
-      return original.call(this, contextId as "2d", options as CanvasRenderingContext2DSettings);
-    } as typeof HTMLCanvasElement.prototype.getContext;
+test("Earth loading state", async ({ page }) => {
+  const pending = Promise.withResolvers<void>();
+  await page.route("**/earth/earth-color-2k.jpg", async (route) => {
+    await pending.promise;
+    await route.continue();
   });
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/", { waitUntil: "networkidle" });
-  await page.locator("#one-health-heading").scrollIntoViewIfNeeded();
-  await page.waitForTimeout(800);
-  await page.screenshot({ path: "screenshots/desktop-1440/earth-fallback.png" });
-});
-
-test("mobile menu open", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/", { waitUntil: "networkidle" });
-  await page.getByRole("button", { name: "Open menu" }).click();
-  await page
-    .getByRole("navigation", { name: "Mobile" })
-    .getByRole("link", { name: "Contact" })
-    .waitFor();
-  await page.waitForTimeout(500);
-  await page.screenshot({ path: "screenshots/mobile-390/menu-open.png" });
-});
-
-test("navigation after scrolling", async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/", { waitUntil: "networkidle" });
-  await page.evaluate(() => window.scrollTo(0, 900));
-  await page.waitForTimeout(400);
-  await page.screenshot({ path: "screenshots/desktop-1440/nav-scrolled.png" });
-});
-
-test("reduced motion homepage", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/", { waitUntil: "networkidle" });
-  await page.screenshot({ path: "screenshots/desktop-1440/reduced-motion.png", fullPage: true });
-});
-
-test("error and not found pages", async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/this-route-does-not-exist/", { waitUntil: "networkidle" });
-  await page.screenshot({ path: "screenshots/desktop-1440/not-found.png" });
+  await page.goto("/");
+  const request = page.waitForRequest("**/earth/earth-color-2k.jpg");
+  await page.locator('[data-section="one-health"]').evaluate((section) => section.scrollIntoView());
+  await request;
+  try {
+    await expect(page.locator(".earth-fallback")).toBeVisible();
+    await capture(page, "details/desktop-states/loading");
+  } finally {
+    pending.resolve();
+  }
+  await expect(page.locator('[data-earth="webgl"] canvas')).toBeVisible({ timeout: 15000 });
 });

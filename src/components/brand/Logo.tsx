@@ -1,34 +1,33 @@
 import Image from "next/image";
-import Link from "next/link";
+import { brand } from "@/config/brand";
+import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utilities/cn";
 
+const dimensions = {
+  header: [965, 186],
+  dark: [965, 186],
+  primary: [1090, 300],
+  ink: [1090, 300],
+  emblem: [300, 300],
+} as const;
+
 type LogoProps = {
-  variant?: "dark" | "light";
-  compact?: boolean;
+  variant?: keyof typeof dimensions;
   className?: string;
+  alt?: string;
 };
 
-export function Logo({ variant = "dark", compact = false, className }: LogoProps) {
-  const src = variant === "light" ? "/brand/cohdei-logo-white.svg" : "/brand/cohdei-logo.svg";
-
+export function Logo({ variant = "header", className, alt }: LogoProps) {
+  const [width, height] = dimensions[variant];
+  const full = variant === "primary" || variant === "ink";
   return (
-    <Link href="/" className={cn("inline-flex flex-col items-start", className)}>
-      <Image
-        src={src}
-        alt="COHDEI"
-        width={compact ? 156 : 196}
-        height={compact ? 35 : 44}
-        priority
-      />
-      <span
-        className={cn(
-          "mt-0.5 leading-none font-semibold tracking-[0.08em] uppercase",
-          compact ? "pl-[2.68rem] text-[0.5rem]" : "pl-[3.45rem] text-[0.5rem]",
-          variant === "light" ? "text-white/80" : "text-[var(--color-ink)]",
-        )}
-      >
-        People / Animals / Environment
-      </span>
-    </Link>
+    <Image
+      src={brand[variant]}
+      width={width}
+      height={height}
+      alt={alt ?? (full ? siteConfig.name : siteConfig.shortName)}
+      loading={variant === "header" ? "eager" : "lazy"}
+      className={cn("h-auto", className)}
+    />
   );
 }

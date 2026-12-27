@@ -1,61 +1,47 @@
-import { PageIntro } from "@/components/editorial/PageIntro";
 import { PrimaryAction, TextLink } from "@/components/buttons/TextLink";
+import { PageIntro } from "@/components/editorial/PageIntro";
+import { SiteImage } from "@/components/media/SiteImage";
+import { ImageReveal } from "@/components/motion/ImageReveal";
 import { Reveal } from "@/components/motion/Reveal";
+import { contentRepository } from "@/content/repositories/content-repository";
 import { createMetadata } from "@/lib/seo/metadata";
 
 export const metadata = createMetadata({
-  title: "Get Involved",
-  description: "Volunteer, contribute professional expertise, or explore partnership with COHDEI.",
+  title: "Get involved",
+  description: "Volunteer your time, contribute professional skills or explore an institutional partnership with COHDEI.",
   path: "/get-involved/",
 });
 
-export default function GetInvolvedPage() {
+export default async function GetInvolvedPage() {
+  const { participation } = await contentRepository.getContactInformation();
+
   return (
     <>
-      <PageIntro
-        eyebrow="Get Involved"
-        title="Better health starts with people who show up."
-        body="COHDEI is building a volunteer network and institutional relationships. There are practical ways to take part, even at this foundation stage."
-        image={{
-          src: "/images/editorial/woman-harvesting-tea-taraba.jpg",
-          alt: "A woman harvesting leaves in a green field",
-          width: 2400,
-          height: 1600,
-        }}
-      />
-      <section className="site-wrap grid gap-12 py-24 md:grid-cols-3">
-        <Reveal>
-          <h2 className="display-sub">Volunteer</h2>
-          <p className="mt-4 text-[var(--color-slate)]">
-            Core team support, occasional volunteering, professional skills and community
-            mobilisation.
-          </p>
-          <div className="mt-5">
-            <TextLink href="/get-involved/volunteer/">Volunteer pathways</TextLink>
+      <div className="site-wrap editorial-opening editorial-pair">
+        <div>
+          <PageIntro eyebrow="Get involved" title={participation.title} body={participation.intro} />
+          <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
+            <PrimaryAction href="/get-involved/volunteer/" tone="solid">Volunteer</PrimaryAction>
+            <TextLink href="/get-involved/partnerships/">Partner with us</TextLink>
           </div>
-        </Reveal>
-        <Reveal>
-          <h2 className="display-sub">Expertise</h2>
-          <p className="mt-4 text-[var(--color-slate)]">
-            Healthcare, veterinary, environmental and community professionals can help shape
-            responsible practice.
-          </p>
-        </Reveal>
-        <Reveal>
-          <h2 className="display-sub">Partnerships</h2>
-          <p className="mt-4 text-[var(--color-slate)]">
-            Public institutions, academic organisations and community groups can explore
-            collaboration.
-          </p>
-          <div className="mt-5">
-            <TextLink href="/get-involved/partnerships/">Partnership pathways</TextLink>
-          </div>
-        </Reveal>
-      </section>
-      <section className="site-wrap pb-24">
-        <PrimaryAction href="/contact/" tone="solid">
-          Contact
-        </PrimaryAction>
+        </div>
+        <ImageReveal className="relative aspect-[5/4] md:aspect-square" immediate>
+          <SiteImage image={participation.image} priority />
+        </ImageReveal>
+      </div>
+      <section className="bg-[var(--color-ice)]">
+        <div className="site-wrap section-space editorial-pair">
+          <Reveal>
+            <h2 className="display-sub">A question about your community?</h2>
+          </Reveal>
+          <Reveal>
+            <p className="body-lg max-w-xl">
+              Start with the issue that affects daily life. It might be a long journey to a clinic
+              or a water source shared by households and farms.
+            </p>
+            <TextLink href="/contact/" className="mt-4">Contact options</TextLink>
+          </Reveal>
+        </div>
       </section>
     </>
   );

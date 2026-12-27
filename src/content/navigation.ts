@@ -1,11 +1,12 @@
 import { featureFlags } from "@/config/features";
+import { stories } from "@/content/stories";
 import type { NavItem } from "@/content/types/content";
 
 export const primaryNavigation: NavItem[] = [
   { label: "About", href: "/about/" },
   { label: "One Health", href: "/one-health/" },
   {
-    label: "Our Work",
+    label: "Our work",
     href: "/our-work/",
     children: [
       { label: "Human Health", href: "/our-work/human-health/" },
@@ -14,7 +15,9 @@ export const primaryNavigation: NavItem[] = [
       { label: "Community Empowerment", href: "/our-work/community-empowerment/" },
     ],
   },
-  ...(featureFlags.storiesEnabled ? [{ label: "Stories", href: "/stories/" }] : []),
+  ...(featureFlags.storiesEnabled && stories.some((story) => story.status === "published")
+    ? [{ label: "Stories", href: "/stories/" }]
+    : []),
   { label: "Contact", href: "/contact/" },
 ];
 

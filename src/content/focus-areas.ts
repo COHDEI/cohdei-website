@@ -6,24 +6,23 @@ export const focusAreas: FocusArea[] = [
     title: "Human Health",
     shortTitle: "Human",
     summary:
-      "Community health education, disease prevention and stronger local health systems for people who are too often overlooked.",
-    challenge:
-      "In many rural and hard-to-reach communities, distance, cost and limited information still shape who can stay well.",
+      "Help families find trusted health information and reach care, especially where services are far away.",
+    challenge: "How far is the nearest clinic?",
     whyItMatters:
-      "Health is not only a clinical service. It is the daily capacity of families to learn, work, care for one another and recover from illness.",
+      "A clinic visit may mean a day away from work and money for transport. Local health education can help families understand how to prevent illness and where to turn for support.",
     approach: [
-      "Listen to community priorities before designing health education.",
-      "Support prevention, awareness and practical household knowledge.",
-      "Work with local leaders and health professionals to strengthen community systems.",
+      "Listen to families",
+      "Work with health professionals",
+      "Build local connections",
     ],
     benefits: [
-      "Clearer understanding of preventable health risks.",
-      "Stronger local capacity to share accurate health information.",
-      "More inclusive attention to underserved populations.",
+      "Learn what makes it hard to get advice or visit a health centre.",
+      "Shape prevention messages around the questions families actually ask.",
+      "Help local leaders and health workers share information about available care.",
     ],
     image: {
       src: "/images/health/kaduna-clinician.jpg",
-      alt: "A clinician taking a man's blood pressure during an outdoor health visit",
+      alt: "A clinician taking a man’s blood pressure during an outdoor health visit",
       width: 2400,
       height: 1720,
     },
@@ -34,24 +33,23 @@ export const focusAreas: FocusArea[] = [
     title: "Animal Health",
     shortTitle: "Animal",
     summary:
-      "Education on the relationship between animals and human health, with prevention at the centre of community engagement.",
-    challenge:
-      "Where people live closely with livestock and working animals, animal wellbeing and human wellbeing cannot be treated as separate concerns.",
+      "Bring herders, farmers and veterinary professionals together to protect livestock and the livelihoods they sustain.",
+    challenge: "What does a healthy herd mean for a family?",
     whyItMatters:
-      "Shared environments, food systems and daily labour mean that risks can move between animals and people. Prevention begins with understanding that connection.",
+      "Livestock can provide milk, income and a way to save for the future. When an animal falls ill, the effects reach the whole household.",
     approach: [
-      "Raise awareness of animal-related health risks in everyday community life.",
-      "Encourage collaboration across health, veterinary and community disciplines.",
-      "Keep prevention and respectful local practice at the centre of engagement.",
+      "Learn from livestock keepers",
+      "Connect veterinary and human care",
+      "Plan for prevention",
     ],
     benefits: [
-      "Greater awareness of shared health risks.",
-      "Stronger dialogue between communities and relevant professionals.",
-      "Prevention-focused conversations that respect livelihoods.",
+      "Start with what farmers notice as grazing, weather and water supplies change.",
+      "Bring animal and human health workers into the same conversations about disease prevention.",
+      "Make animal health education practical for people who work with livestock every day.",
     ],
     image: {
       src: "/images/animals/farmer-cattle-adamawa.jpg",
-      alt: "A herder walking toward cattle grazing beside village buildings",
+      alt: "A herder walking towards cattle grazing beside village buildings",
       width: 2400,
       height: 3200,
     },
@@ -62,24 +60,23 @@ export const focusAreas: FocusArea[] = [
     title: "Environmental Health",
     shortTitle: "Environment",
     summary:
-      "Environmental awareness, sanitation and healthier living conditions that support both people and the ecosystems around them.",
-    challenge:
-      "Water, waste, land and housing conditions shape whether a community can prevent illness and recover from environmental stress.",
+      "Protect the water, soil and plants that communities rely on for food, hygiene and a healthy place to live.",
+    challenge: "What flows from a field to a home?",
     whyItMatters:
-      "A healthy environment is not a backdrop to community life. It is part of the health system itself.",
+      "A stream that waters crops may also supply a village. The way people care for the land and manage waste upstream matters to families and animals downstream.",
     approach: [
-      "Promote environmental awareness grounded in local conditions.",
-      "Support community sanitation and healthier living environments.",
-      "Encourage sustainable practices that communities can maintain.",
+      "Clean water and hygiene",
+      "Sanitation and waste",
+      "Crops and ecosystems",
     ],
     benefits: [
-      "Clearer links between surroundings and everyday health.",
-      "Stronger community attention to sanitation and safe water.",
-      "Practical steps toward more resilient local environments.",
+      "Find out where households get water and what makes handwashing difficult.",
+      "Support local plans to keep waste away from homes and water sources.",
+      "Learn from farmers about protecting soil, growing food and keeping rivers healthy across seasons.",
     ],
     image: {
       src: "/images/environment/river-fields-abuja.jpg",
-      alt: "Farmland and a river landscape showing the relationship between land and water",
+      alt: "A river passing between fields of crops",
       width: 2400,
       height: 1350,
     },
@@ -90,24 +87,23 @@ export const focusAreas: FocusArea[] = [
     title: "Community Empowerment",
     shortTitle: "Community",
     summary:
-      "Humanitarian outreach, volunteer mobilisation and local capacity so communities can shape their own path to wellbeing.",
-    challenge:
-      "Development that arrives without listening rarely lasts. Communities need agency, information and trusted relationships.",
+      "Give residents a leading role in choosing local health priorities, sharing knowledge and deciding what changes next.",
+    challenge: "Who gets a say?",
     whyItMatters:
-      "Empowerment is how health work becomes durable: people are not only recipients of support, they are partners in it.",
+      "A plan to improve a village water supply needs the voices of people who collect the water. Their daily experience can reveal which changes will last.",
     approach: [
-      "Mobilise volunteers and community leaders around shared priorities.",
-      "Support inclusive participation, including vulnerable populations.",
-      "Strengthen local capacity rather than substituting for it.",
+      "Invite more voices",
+      "Share skills",
+      "Review progress together",
     ],
     benefits: [
-      "More confident local leadership.",
-      "Wider participation in community health and development.",
-      "Interventions that communities can carry forward.",
+      "Include residents who might otherwise miss out on local decisions.",
+      "Connect volunteers and community leaders with people who can share practical knowledge.",
+      "Ask residents what has changed and use their feedback to guide the next step.",
     ],
     image: {
       src: "/images/community/woman-harvesting-yams.jpg",
-      alt: "A woman seated outdoors preparing yams beside dense green foliage",
+      alt: "A woman seated with yams beside dense green foliage",
       width: 2400,
       height: 2015,
     },

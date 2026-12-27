@@ -46,11 +46,12 @@ async function download(urls, dest) {
 }
 
 async function cloudsToAlpha(src, dest) {
-  const { data, info } = await sharp(src)
-    .resize(2048, 1024)
-    .greyscale()
-    .raw()
-    .toBuffer({ resolveWithObject: true });
+  const source = sharp(src);
+  const { hasAlpha } = await source.metadata();
+  // The fallback PNG already encodes the cloud density in alpha. The NASA JPEG
+  // stores it as luminance. Read exactly one channel in either case.
+  const mask = hasAlpha ? source.extractChannel("alpha") : source.greyscale();
+  const { data, info } = await mask.resize(2048, 1024).blur(0.8).raw().toBuffer({ resolveWithObject: true });
   const rgba = Buffer.alloc(info.width * info.height * 4);
   for (let i = 0; i < info.width * info.height; i += 1) {
     const value = data[i];
@@ -66,17 +67,18 @@ async function cloudsToAlpha(src, dest) {
 }
 
 async function renderFallback(colorPath, dest) {
-  const size = 1400;
+  const size = 1000;
   const { data, info } = await sharp(colorPath)
     .resize(2048, 1024)
     .removeAlpha()
     .raw()
     .toBuffer({ resolveWithObject: true });
   const out = Buffer.alloc(size * size * 3);
-  const background = [4, 21, 45];
+  const background = [7, 41, 84];
   const centre = size / 2;
-  const radius = size * 0.36;
-  const yaw = (22 * Math.PI) / 180;
+  const radius = size * 0.435;
+  const yaw = (16 * Math.PI) / 180;
+  const tilt = (8 * Math.PI) / 180;
 
   for (let y = 0; y < size; y += 1) {
     for (let x = 0; x < size; x += 1) {
@@ -86,7 +88,7 @@ async function renderFallback(colorPath, dest) {
       const index = (y * size + x) * 3;
 
       if (radiusSquared > 1) {
-        const glow = Math.max(0, 1 - (Math.sqrt(radiusSquared) - 1) / 0.16);
+        const glow = Math.max(0, 1 - (Math.sqrt(radiusSquared) - 1) / 0.045) ** 2;
         out[index] = Math.min(255, background[0] + glow * 36);
         out[index + 1] = Math.min(255, background[1] + glow * 88);
         out[index + 2] = Math.min(255, background[2] + glow * 132);
@@ -94,16 +96,18 @@ async function renderFallback(colorPath, dest) {
       }
 
       const nz = Math.sqrt(1 - radiusSquared);
-      const rotatedX = nx * Math.cos(yaw) + nz * Math.sin(yaw);
-      const rotatedZ = -nx * Math.sin(yaw) + nz * Math.cos(yaw);
-      const latitude = Math.asin(Math.max(-1, Math.min(1, ny)));
+      const tiltedY = ny * Math.cos(tilt) + nz * Math.sin(tilt);
+      const tiltedZ = -ny * Math.sin(tilt) + nz * Math.cos(tilt);
+      const rotatedX = nx * Math.cos(yaw) + tiltedZ * Math.sin(yaw);
+      const rotatedZ = -nx * Math.sin(yaw) + tiltedZ * Math.cos(yaw);
+      const latitude = Math.asin(Math.max(-1, Math.min(1, tiltedY)));
       const longitude = Math.atan2(rotatedX, rotatedZ);
       const u = longitude / (2 * Math.PI) + 0.5;
       const v = 0.5 - latitude / Math.PI;
       const tx = Math.min(info.width - 1, Math.max(0, Math.floor(u * info.width)));
       const ty = Math.min(info.height - 1, Math.max(0, Math.floor(v * info.height)));
       const textureIndex = (ty * info.width + tx) * 3;
-      const light = Math.max(0.22, nx * -0.28 + ny * 0.22 + nz * 0.92);
+      const light = Math.sqrt(Math.max(0.055, nx * -0.43 + ny * 0.31 + nz * 0.91));
       out[index] = Math.min(255, data[textureIndex] * light);
       out[index + 1] = Math.min(255, data[textureIndex + 1] * light);
       out[index + 2] = Math.min(255, data[textureIndex + 2] * light);

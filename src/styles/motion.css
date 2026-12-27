@@ -1,172 +1,33 @@
-@keyframes hero-zoom {
-  from {
-    transform: scale(1.12);
-  }
-  to {
-    transform: scale(1);
-  }
+@keyframes enter {
+  from { transform: translateY(0.875rem); opacity: 0.35; }
+  to { transform: none; opacity: 1; }
 }
-
-@keyframes rise-in {
-  from {
-    opacity: 0;
-    transform: translateY(1.6rem);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+@keyframes open-menu {
+  from { opacity: 0; transform: translateY(-1.25rem); }
 }
-
-@keyframes menu-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+@keyframes uncover {
+  from { clip-path: inset(0 0 12%); }
+  to { clip-path: inset(0); }
 }
-
-@keyframes menu-item {
-  from {
-    opacity: 0;
-    transform: translateY(1.4rem);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes curtain {
-  from {
-    transform: scaleY(1);
-  }
-  to {
-    transform: scaleY(0);
-  }
-}
-
-.page-curtain {
-  pointer-events: none;
-  position: fixed;
-  inset: 0;
-  z-index: 80;
-  background: var(--color-midnight);
-  transform: scaleY(0);
-  transform-origin: top;
-}
-
-.page-curtain.is-active {
-  animation: curtain 0.42s var(--ease-out) both;
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  html.js .hero-mask {
-    display: block;
-    overflow: hidden;
-  }
-
-  html.js .hero-line {
-    display: block;
-  }
-
-  html.js .page-enter {
-    animation: rise-in 0.55s var(--ease-out) both;
-  }
-
-  html.js .mobile-menu {
-    animation: menu-in 0.35s var(--ease-out) both;
-  }
-
-  html.js .mobile-menu a,
-  html.js .mobile-menu .menu-cta {
-    animation: menu-item 0.55s var(--ease-out) both;
-  }
-
-  html.js .mobile-menu .menu-cta a {
-    animation: none;
-  }
-
-  html.js .reveal {
-    opacity: 0;
-    transform: translateY(2.2rem);
-    transition:
-      opacity 0.85s var(--ease-out),
-      transform 0.85s var(--ease-out);
-  }
-
-  html.js .reveal.is-revealed {
-    opacity: 1;
-    transform: none;
-  }
-
-  html.js .image-reveal {
-    clip-path: inset(10% 0 10% 0);
-    transform: scale(1.06);
-    transition:
-      clip-path 1.15s var(--ease-out),
-      transform 1.15s var(--ease-out);
-  }
-
-  html.js .image-reveal.is-revealed,
-  html.js .image-reveal.is-immediate {
-    clip-path: inset(0);
-    transform: none;
-  }
-
+  .page-enter .hero-copy { animation: enter var(--duration-reveal) var(--ease-out); }
+  .reveal.is-revealed { animation: enter var(--duration-reveal) var(--ease-out); }
+  .image-reveal.is-revealed { animation: uncover var(--duration-slow) var(--ease-out); }
+  .mobile-menu[open], .sub-links { animation: open-menu var(--duration-med) var(--ease-out); }
+  .mobile-menu[open] .nav-group { animation: enter 460ms var(--ease-out) both; }
+  .mobile-menu[open] .nav-group:nth-child(2) { animation-delay: 40ms; }
+  .mobile-menu[open] .nav-group:nth-child(3) { animation-delay: 80ms; }
+  .mobile-menu[open] .nav-group:nth-child(4) { animation-delay: 120ms; }
   .btn-motion {
-    transition:
-      transform var(--duration-fast) var(--ease-out),
-      background-color var(--duration-fast) ease,
-      color var(--duration-fast) ease;
+    transition: transform var(--duration-fast) var(--ease-out),
+      background-color var(--duration-fast) ease, color var(--duration-fast) ease;
   }
-
-  .btn-motion:hover {
-    transform: translateY(-2px);
-  }
-
-  .nav-link {
-    position: relative;
-  }
-
-  .nav-link::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: -0.35rem;
-    width: 100%;
-    height: 1.5px;
-    background: currentColor;
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.3s var(--ease-out);
-  }
-
-  .nav-link:hover::after,
-  .nav-link.is-active::after {
-    transform: scaleX(1);
-  }
+  .btn-motion:hover { transform: translateY(-2px); }
 }
-
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
     scroll-behavior: auto !important;
-  }
-
-  .reveal,
-  .image-reveal {
-    opacity: 1;
-    transform: none;
-    clip-path: none;
   }
 }

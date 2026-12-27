@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { brand } from "@/config/brand";
 import { siteConfig } from "@/config/site";
 
 export function createMetadata({
@@ -27,13 +28,13 @@ export function createMetadata({
       siteName: siteConfig.shortName,
       type: "website",
       locale: "en_GB",
-      images: ["/brand/cohdei-social.png"],
+      images: [brand.social],
     },
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
       description,
-      images: ["/brand/cohdei-social.png"],
+      images: [brand.social],
     },
   };
 }

@@ -1,68 +1,69 @@
-import { PageIntro } from "@/components/editorial/PageIntro";
+import { TextLink } from "@/components/buttons/TextLink";
+import { EmailLink } from "@/components/editorial/EmailLink";
+import { SiteImage } from "@/components/media/SiteImage";
+import { ImageReveal } from "@/components/motion/ImageReveal";
 import { Reveal } from "@/components/motion/Reveal";
 import { contentRepository } from "@/content/repositories/content-repository";
 import { createMetadata } from "@/lib/seo/metadata";
 
 export const metadata = createMetadata({
   title: "Partnerships",
-  description: "How institutions and organisations may collaborate with COHDEI.",
+  description: "Potential areas of collaboration with COHDEI in health education, community learning and support for local leadership.",
   path: "/get-involved/partnerships/",
 });
 
-const partners = [
-  "Public institutions",
-  "Healthcare organisations",
-  "Academic institutions",
-  "Development agencies",
-  "Corporate organisations",
-  "Community-based organisations",
-  "Relevant professional groups",
-];
-
 export default async function PartnershipsPage() {
-  const contact = await contentRepository.getContactInformation();
-  const email = contact.contact.partnershipEmail || contact.contact.contactEmail;
+  const { contact, partnership } = await contentRepository.getContactInformation();
+  const email = contact.partnershipEmail || contact.contactEmail;
 
   return (
     <>
-      <PageIntro
-        eyebrow="Partnerships"
-        title="Collaboration should be useful to communities."
-        body="COHDEI intends to work with institutions that share a serious interest in community health, prevention and local capacity."
-        image={{
-          src: "/images/health/healthcare-rural-visit.jpg",
-          alt: "Health workers speaking with women and children outside a mud-brick home",
-          width: 2400,
-          height: 1600,
-        }}
-      />
-      <Reveal className="site-wrap py-24">
-        <h2 className="display-sub">Potential collaboration</h2>
-        <ul className="mt-6 grid gap-3 md:grid-cols-2">
-          {partners.map((item) => (
-            <li key={item} className="text-[var(--color-slate)] body-lg">
-              {item}
-            </li>
-          ))}
-        </ul>
-        <div className="mt-12 max-w-2xl">
-          <h2 className="display-sub">Enquiry pathway</h2>
-          {email ? (
-            <p className="mt-4 text-[var(--color-slate)] body-lg">
-              Partnership enquiries can be sent to{" "}
-              <a className="font-semibold text-[var(--color-primary)]" href={`mailto:${email}`}>
-                {email}
-              </a>
-              .
-            </p>
-          ) : (
-            <p className="mt-4 text-[var(--color-slate)] body-lg">
-              COHDEI welcomes institutions that want to support responsible community health work.
-              Partnership conversations can begin through the Contact page.
-            </p>
-          )}
+      <div className="bg-[var(--color-deep)] text-white">
+        <div className="site-wrap editorial-opening">
+          <div className="hero-copy editorial-pair mb-10">
+            <div>
+              <p className="label text-[var(--color-sky)]">Partnerships</p>
+              <h1 className="editorial-title mt-4">{partnership.title}</h1>
+            </div>
+            <p className="body-lg max-w-xl">{partnership.intro}</p>
+          </div>
+          <ImageReveal immediate className="relative aspect-[4/3] md:aspect-[5/2]">
+            <SiteImage image={partnership.image} priority sizes="100vw" className="object-[center_36%]" />
+          </ImageReveal>
         </div>
-      </Reveal>
+      </div>
+      <section className="site-wrap section-space editorial-pair items-start">
+        <h2 className="display-section">Where we could work together</h2>
+        <div className="grid gap-9">
+          {partnership.themes.map(({ title, body }) => (
+            <Reveal key={title}>
+              <h3 className="text-xl font-semibold">{title}</h3>
+              <p className="mt-3 leading-relaxed text-[var(--color-slate)]">{body}</p>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+      <section className="bg-[var(--color-ice)]">
+        <Reveal className="site-wrap section-space editorial-pair">
+          <div>
+            <h2 className="display-sub">Partnership enquiries</h2>
+            <p className="body-lg mt-4 max-w-xl">
+              A useful introduction describes your organisation, the community priority and
+              the expertise or resources you could contribute.
+            </p>
+          </div>
+          <div>
+            {email ? (
+              <EmailLink email={email} />
+            ) : (
+              <p data-contact-unavailable>We don’t have a public partnership address yet.</p>
+            )}
+            <div className="mt-4">
+              <TextLink href="/contact/">Contact options</TextLink>
+            </div>
+          </div>
+        </Reveal>
+      </section>
     </>
   );
 }

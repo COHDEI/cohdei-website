@@ -9,8 +9,7 @@
   },
   "scripts": {
     "dev": "next dev",
-    "prebuild": "pnpm generate:brand && pnpm prepare:earth",
-    "build": "next build",
+    "build": "pnpm generate:brand && pnpm prepare:earth && pnpm optimize:images && next build",
     "start": "npx serve out",
     "lint": "eslint .",
     "format": "prettier --check .",

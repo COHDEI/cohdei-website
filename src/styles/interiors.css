@@ -1,0 +1,328 @@
+.editorial-opening {
+  padding-block: clamp(2.5rem, 5.5vw, 5.75rem) clamp(4rem, 7vw, 7rem);
+}
+
+.editorial-heading {
+  margin-block-end: clamp(2.25rem, 5vw, 5.5rem);
+}
+
+.editorial-title {
+  font: 700 clamp(2rem, 8.7vw, 3.5rem) / 1.06 var(--font-montserrat), sans-serif;
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.editorial-pair,
+.editorial-intro,
+.programme-intro,
+.emblem-explorer,
+.work-index {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: center;
+}
+
+.editorial-intro {
+  gap: 1.25rem;
+}
+
+.editorial-disclosure summary {
+  display: flex;
+  min-height: 3.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  list-style: none;
+  cursor: pointer;
+  color: var(--color-deep);
+  font-weight: 650;
+  padding-block: 0.75rem;
+}
+
+.editorial-disclosure summary::-webkit-details-marker {
+  display: none;
+}
+
+.editorial-disclosure summary svg {
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.editorial-disclosure[open] summary svg {
+  transform: rotate(45deg);
+}
+
+.editorial-disclosure summary:hover,
+.editorial-disclosure[open] summary {
+  color: var(--color-primary);
+}
+
+.editorial-disclosure p {
+  color: var(--color-slate);
+}
+
+/* The supplied emblem stays intact. Labels on top provide secondary pointer targets. */
+.emblem-explorer {
+  min-width: 0;
+}
+
+.emblem-map {
+  position: relative;
+  margin-inline: auto;
+  width: min(60vw, 15rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.emblem-map label {
+  position: absolute;
+  width: 50%;
+  height: 50%;
+  cursor: pointer;
+}
+
+.emblem-map [data-part="people"] {
+  inset: 0 auto auto 0;
+}
+
+.emblem-map [data-part="animals"] {
+  inset: 0 0 auto auto;
+}
+
+.emblem-map [data-part="plants"] {
+  inset: auto auto 0 0;
+}
+
+.emblem-map [data-part="water"] {
+  inset: auto 0 0 auto;
+}
+
+.emblem-map [data-part="shared"] {
+  inset: 27.5%;
+  width: 45%;
+  height: 45%;
+  clip-path: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%);
+}
+
+.emblem-choices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: 0.5rem;
+}
+
+.emblem-choice {
+  --accent: var(--color-deep);
+  position: relative;
+}
+
+.emblem-choice input {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.emblem-choice span {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  padding: 0.5rem 0.8rem;
+  border-radius: var(--radius-md);
+  background: var(--color-ice);
+  color: var(--color-deep);
+  font-weight: 600;
+  font-size: 0.94rem;
+  transition: background-color var(--duration-fast), color var(--duration-fast);
+}
+
+.emblem-choice input:focus-visible + span {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.emblem-choice:hover span,
+.emblem-choice input:checked + span {
+  background: var(--accent);
+  color: white;
+}
+
+.emblem-choice input:checked + span {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.emblem-choices [data-topic] {
+  flex-basis: 100%;
+  order: 1;
+  margin-top: 1.25rem;
+  min-height: 15rem;
+}
+
+.emblem-choice:has(input:not(:checked)) + [data-topic] {
+  display: none;
+}
+
+[data-programme="human-health"],
+.emblem-choice[data-part="people"] {
+  --accent: var(--color-primary);
+}
+
+[data-programme="animal-health"],
+.emblem-choice[data-part="animals"] {
+  --accent: var(--color-earth);
+}
+
+[data-programme="environmental-health"],
+.emblem-choice[data-part="plants"] {
+  --accent: var(--color-plant);
+}
+
+[data-programme="community-empowerment"] {
+  --accent: var(--color-primary);
+}
+
+.emblem-choice[data-part="water"],
+[data-programme="environmental-health"] .programme-context {
+  --accent: var(--color-water);
+}
+
+.programme-context {
+  background: color-mix(in srgb, var(--accent) 7%, white);
+  color: var(--color-deep);
+}
+
+.programme-context h2 {
+  text-wrap: balance;
+}
+
+.programme-context .media-frame svg {
+  width: 100%;
+  height: 100%;
+}
+
+.work-index {
+  align-items: start;
+  gap: clamp(3rem, 6vw, 6rem);
+}
+
+.work-thumb,
+.programme-photo {
+  aspect-ratio: 4 / 3;
+}
+
+.work-index h2 {
+  overflow-wrap: anywhere;
+}
+
+[data-programme="animal-health"] :is(.programme-photo, .work-thumb) {
+  aspect-ratio: 1;
+}
+
+[data-programme="environmental-health"] :is(.programme-photo, .work-thumb) {
+  aspect-ratio: 16 / 9;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .emblem-choices [data-topic],
+  .editorial-disclosure[open] p {
+    animation: editorial-enter 450ms var(--ease-out);
+  }
+}
+
+@keyframes editorial-enter {
+  from {
+    transform: translateY(0.5rem);
+    opacity: 0.5;
+  }
+}
+
+@media (min-width: 48rem) {
+  .editorial-pair,
+  .editorial-heading .editorial-intro,
+  .programme-intro,
+  .emblem-explorer {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .editorial-heading .editorial-intro {
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: end;
+  }
+
+  .editorial-title {
+    font-size: clamp(2.25rem, 4.9vw, 4.75rem);
+  }
+
+  .work-index {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 3vw;
+  }
+
+  .work-index article {
+    grid-column: span 7;
+  }
+
+  .work-index article:nth-child(2),
+  .work-index article:nth-child(4) {
+    grid-column: span 5;
+  }
+
+  [data-programme="animal-health"] :is(.work-thumb, .programme-photo) {
+    aspect-ratio: 4 / 5;
+  }
+
+  [data-programme="community-empowerment"] .work-thumb {
+    aspect-ratio: 1;
+  }
+
+  [data-programme="community-empowerment"] .programme-photo {
+    order: -1;
+    aspect-ratio: 4 / 5;
+  }
+
+  .programme-intro .editorial-title {
+    font-size: clamp(2rem, 4.4vw, 4.25rem);
+  }
+
+  [data-programme="environmental-health"] .programme-intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  [data-programme="environmental-health"] .programme-intro .editorial-intro {
+    grid-template-columns: 1.2fr 1fr;
+    align-items: end;
+  }
+
+  [data-programme="environmental-health"] .programme-photo {
+    aspect-ratio: 2.8;
+  }
+
+  [data-programme="human-health"] .programme-intro {
+    grid-template-columns: 0.8fr 1.2fr;
+  }
+
+  [data-programme="human-health"] .programme-photo {
+    aspect-ratio: 6 / 5;
+  }
+
+  .emblem-explorer {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+    gap: 5vw;
+  }
+
+  .emblem-map {
+    width: min(90%, 25rem);
+  }
+}
+
+@media (forced-colors: active) {
+  .emblem-choice span {
+    border: 1px solid ButtonText;
+  }
+}

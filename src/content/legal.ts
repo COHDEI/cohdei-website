@@ -2,41 +2,41 @@ export const legalContent = {
   privacy: {
     title: "Privacy",
     draft: true,
+    intro: "You can explore COHDEI’s work without creating an account or sharing your contact details.",
     sections: [
       {
-        heading: "What this website does",
-        body: "This website is a public information site. It does not operate user accounts, a contact form, a newsletter, analytics tracking or payment processing.",
+        heading: "Browsing this site",
+        body: "We don’t ask for personal details through forms on this site. We don’t run advertising or analytics scripts. The hosting service may process technical information to deliver pages to your browser.",
       },
       {
-        heading: "Information we collect",
-        body: "The site itself does not collect personal information through forms. If you later use an external registration form or email a confirmed organisational address, that service will have its own privacy terms.",
+        heading: "Email and external forms",
+        body: "An email link opens your email app. You choose what to include and when to send it. If you follow a link to an external registration form, review the service’s privacy terms before sharing information.",
       },
       {
-        heading: "Cookies and analytics",
-        body: "No analytics or advertising scripts are enabled. If privacy-respecting analytics are added later, this notice will be updated.",
-      },
-      {
-        heading: "Review status",
-        body: "This privacy notice describes the website as currently built and remains subject to organisational review.",
+        heading: "Photographs",
+        body: "The photographs illustrate community life and the issues that inform our work. Their appearance here does not imply that the people pictured have received services from COHDEI.",
       },
     ],
+    related: { label: "Accessibility", href: "/accessibility/" },
   },
   accessibility: {
     title: "Accessibility",
     draft: true,
+    intro: "Our aim is to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA.",
     sections: [
       {
-        heading: "Our aim",
-        body: "We aim to meet WCAG 2.2 AA. The site uses semantic structure, keyboard access, visible focus, alternative text and a reduced-motion experience.",
+        heading: "Keyboard navigation",
+        body: "Press Tab to move between links and controls. The first link takes you straight to the main content. Use Escape to close an open menu.",
       },
       {
-        heading: "Motion and 3D",
-        body: "The One Health Earth experience has a static alternative. Information is not available only through animation or WebGL.",
+        heading: "Exploring the emblem",
+        body: "On the One Health page, choose a symbol or its written label. With a keyboard, tab to the topic controls and use the arrow keys to move between topics.",
       },
       {
-        heading: "Feedback",
-        body: "Accessibility feedback is welcome through the Contact page.",
+        heading: "Motion and imagery",
+        body: "Your device’s reduced motion setting limits animation and replaces the rotating Earth with a still image. Text accompanies each stage of the One Health story.",
       },
     ],
+    related: { label: "Explore One Health", href: "/one-health/" },
   },
 } as const;

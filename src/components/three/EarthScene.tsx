@@ -21,7 +21,8 @@ import {
 import { EarthFallback } from "@/components/three/EarthFallback";
 import { useControlledDpr } from "@/hooks/useControlledDpr";
 
-const AFRICA_YAW = -0.42;
+// SphereGeometry places the prime meridian on +X. Centre 16° E toward +Z.
+const AFRICA_YAW = -Math.PI / 2 - MathUtils.degToRad(16);
 const MAX_FRAME_DELTA = 1 / 30;
 
 function resolveEarthQuality(mobile: boolean, maxTextureSize: number) {
@@ -70,10 +71,11 @@ async function loadOptionalTexture(url: string) {
   }
 }
 
-async function loadInitialColorTexture() {
+async function loadInitialColorTexture(limited: boolean) {
   try {
     return { texture: await loadTexture("/earth/earth-color-2k.jpg"), level: "2k" as const };
-  } catch {
+  } catch (error) {
+    if (limited) throw error;
     return { texture: await loadTexture("/earth/earth-color-4k.jpg"), level: "4k" as const };
   }
 }
@@ -99,8 +101,8 @@ void main() {
 const atmosphereFragment = `
 varying vec3 vNormal;
 void main() {
-  float intensity = pow(0.68 - dot(vNormal, vec3(0.0, 0.0, 1.0)), 2.6);
-  gl_FragColor = vec4(0.42, 0.74, 1.0, 1.0) * intensity;
+  float rim = pow(clamp(1.0 + normalize(vNormal).z * 2.5, 0.0, 1.0), 3.0);
+  gl_FragColor = vec4(0.32, 0.64, 0.98, 0.44 * rim);
 }
 `;
 
@@ -124,18 +126,18 @@ uniform vec3 sunDirection;
 varying vec2 vUv;
 varying vec3 vNormal;
 
-vec3 sRGBToLinear(vec3 colour) {
-  return mix(colour / 12.92, pow((colour + 0.055) / 1.055, vec3(2.4)), step(0.04045, colour));
-}
-
 void main() {
-  vec3 day = sRGBToLinear(texture2D(dayMap, vUv).rgb);
-  vec3 night = hasNight > 0.5 ? sRGBToLinear(texture2D(nightMap, vUv).rgb) : day * 0.08;
+  // SRGBColorSpace maps are already decoded to linear light by WebGL.
+  vec3 day = texture2D(dayMap, vUv).rgb;
+  vec3 night = hasNight > 0.5 ? texture2D(nightMap, vUv).rgb : day * 0.08;
   float bump = hasBump > 0.5 ? texture2D(bumpMap, vUv).r : 0.5;
-  float intensity = dot(normalize(vNormal), normalize(sunDirection));
-  float mixValue = smoothstep(-0.18, 0.28, intensity);
-  vec3 lit = day * (0.28 + 0.72 * max(intensity, 0.0) + bump * 0.08);
-  vec3 color = mix(night * 1.35, lit, mixValue);
+  vec3 normal = normalize(vNormal);
+  float intensity = dot(normal, normalize(sunDirection));
+  float mixValue = smoothstep(-0.16, 0.26, intensity);
+  vec3 lit = day * (0.22 + 0.92 * max(intensity, 0.0) + bump * 0.08);
+  float haze = pow(clamp(1.0 - normal.z, 0.0, 1.0), 3.4);
+  vec3 color = mix(night * 0.85, lit, mixValue);
+  color += vec3(0.12, 0.36, 0.68) * haze * (0.24 + 0.76 * mixValue);
   gl_FragColor = vec4(color, 1.0);
   #include <colorspace_fragment>
 }
@@ -160,11 +162,6 @@ function SceneLifecycle({
       return () => cancelAnimationFrame(frame);
     }
 
-    if (context.isContextLost()) {
-      const frame = requestAnimationFrame(() => onLost());
-      return () => cancelAnimationFrame(frame);
-    }
-
     const handleLost = (event: Event) => {
       event.preventDefault();
       onLost();
@@ -176,6 +173,7 @@ function SceneLifecycle({
 
     canvas.addEventListener("webglcontextlost", handleLost);
     canvas.addEventListener("webglcontextrestored", handleRestored);
+    if (context.isContextLost()) onLost();
     invalidate();
 
     return () => {
@@ -217,36 +215,18 @@ function ResumeSignal({ active }: { active: boolean }) {
 }
 
 function ReadySignal({ onReady }: { onReady: () => void }) {
-  const { invalidate } = useThree();
-  const framed = useRef(false);
-
-  useFrame(() => {
-    framed.current = true;
+  const frame = useRef<number | null>(null);
+  useFrame(({ gl }) => {
+    if (frame.current !== null) return;
+    frame.current = requestAnimationFrame(() => {
+      if (!gl.getContext().isContextLost() && gl.info.render.calls > 0) onReady();
+      else frame.current = null;
+    });
   });
-
-  useEffect(() => {
-    invalidate();
-  }, [invalidate]);
-
-  useEffect(() => {
-    let frame = 0;
-    let cancelled = false;
-
-    const waitForFrame = () => {
-      if (cancelled) return;
-      if (framed.current) {
-        onReady();
-        return;
-      }
-      frame = requestAnimationFrame(waitForFrame);
-    };
-
-    frame = requestAnimationFrame(waitForFrame);
-    return () => {
-      cancelled = true;
-      cancelAnimationFrame(frame);
-    };
-  }, [onReady]);
+  useEffect(() => () => {
+    if (frame.current !== null) cancelAnimationFrame(frame.current);
+    frame.current = null;
+  }, []);
 
   return null;
 }
@@ -268,7 +248,7 @@ function Atmosphere({ segments }: { segments: number }) {
   useEffect(() => () => material.dispose(), [material]);
 
   return (
-    <mesh scale={1.12}>
+    <mesh scale={1.058}>
       <sphereGeometry args={[1, segments, segments]} />
       <primitive object={material} attach="material" />
     </mesh>
@@ -277,7 +257,6 @@ function Atmosphere({ segments }: { segments: number }) {
 
 function Globe({
   progressRef,
-  reduced,
   active,
   maps,
   nightMap,
@@ -287,7 +266,6 @@ function Globe({
   atmosphereSegments,
 }: {
   progressRef: MutableRefObject<number>;
-  reduced: boolean;
   active: boolean;
   maps: EarthMaps;
   nightMap: Texture | null;
@@ -300,6 +278,7 @@ function Globe({
   const clouds = useRef<Mesh>(null);
   const dragging = useRef(false);
   const dragYaw = useRef(0);
+  const invalidate = useThree((state) => state.invalidate);
   const colorMap = useMemo(
     () => configureTexture(maps.color, SRGBColorSpace, anisotropy),
     [anisotropy, maps.color],
@@ -322,7 +301,7 @@ function Globe({
           bumpMap: { value: bumpMap },
           hasNight: { value: nightMap ? 1 : 0 },
           hasBump: { value: maps.bump ? 1 : 0 },
-          sunDirection: { value: new Vector3(0.72, 0.28, 0.64) },
+          sunDirection: { value: new Vector3(-0.43, 0.31, 0.91) },
         },
         vertexShader: earthVertex,
         fragmentShader: earthFragment,
@@ -333,36 +312,36 @@ function Globe({
   useEffect(() => () => material.dispose(), [material]);
 
   useEffect(() => {
+    if (!active) return;
     const stopDragging = () => {
       dragging.current = false;
     };
+    const redraw = () => invalidate();
+    window.addEventListener("scroll", redraw, { passive: true });
     window.addEventListener("pointerup", stopDragging);
     window.addEventListener("pointercancel", stopDragging);
     return () => {
+      dragging.current = false;
+      window.removeEventListener("scroll", redraw);
       window.removeEventListener("pointerup", stopDragging);
       window.removeEventListener("pointercancel", stopDragging);
     };
-  }, []);
+  }, [active, invalidate]);
 
   useFrame((state, delta) => {
     if (!group.current || !active) return;
     const progress = progressRef.current;
-    const stageYaw = AFRICA_YAW + progress * 0.55 + dragYaw.current;
-    const stageTilt = 0.08 + Math.sin(progress * Math.PI) * 0.08;
-    if (reduced) {
-      group.current.rotation.y = stageYaw;
-      group.current.rotation.x = stageTilt;
-      return;
-    }
+    const stageYaw = AFRICA_YAW + (progress - 0.65) * 0.29 + dragYaw.current;
+    const stageTilt = 0.07 + progress * 0.08;
     const step = Math.min(Math.max(delta, 0), MAX_FRAME_DELTA);
     group.current.rotation.y = MathUtils.damp(group.current.rotation.y, stageYaw, 2.2, step);
     group.current.rotation.x = MathUtils.damp(group.current.rotation.x, stageTilt, 2.2, step);
-    if (!dragging.current) group.current.rotation.y += step * 0.028;
-    if (clouds.current) clouds.current.rotation.y += step * 0.046;
-    const targetZ = 3.55 - Math.sin(progress * Math.PI) * 0.7;
-    const targetX = (progress - 0.5) * 0.18;
-    state.camera.position.z = MathUtils.damp(state.camera.position.z, targetZ, 1.6, step);
-    state.camera.position.x = MathUtils.damp(state.camera.position.x, targetX, 1, step);
+    if (clouds.current) clouds.current.rotation.y += step * 0.009;
+    const targetZ = 3.86 - progress * 0.35;
+    state.camera.position.z = MathUtils.damp(state.camera.position.z, targetZ, 2.8, step);
+    // Demand mode stops the render loop once the camera comes to rest.
+    if (Math.abs(group.current.rotation.y - stageYaw) > 0.0005 ||
+      Math.abs(state.camera.position.z - targetZ) > 0.0005) invalidate();
   });
 
   return (
@@ -381,6 +360,7 @@ function Globe({
       onPointerMove={(event) => {
         if (!dragging.current) return;
         dragYaw.current += event.movementX * 0.004;
+        invalidate();
       }}
     >
       <mesh>
@@ -388,12 +368,12 @@ function Globe({
         <primitive object={material} attach="material" />
       </mesh>
       {cloudMap ? (
-        <mesh ref={clouds} scale={1.018}>
+        <mesh ref={clouds} scale={1.006}>
           <sphereGeometry args={[1, cloudSegments, cloudSegments]} />
           <meshStandardMaterial
             map={cloudMap}
             transparent
-            opacity={0.62}
+            opacity={0.45}
             depthWrite={false}
             roughness={1}
             metalness={0}
@@ -407,14 +387,12 @@ function Globe({
 
 export default function EarthScene({
   progressRef,
-  reduced,
   mobile,
   active,
   maxTextureSize,
   maxAnisotropy,
 }: {
   progressRef: MutableRefObject<number>;
-  reduced: boolean;
   mobile: boolean;
   active: boolean;
   maxTextureSize: number;
@@ -468,7 +446,7 @@ export default function EarthScene({
 
     void (async () => {
       try {
-        const loaded = await loadInitialColorTexture();
+        const loaded = await loadInitialColorTexture(maxTextureSize < 4096 || window.matchMedia("(max-width: 768px)").matches);
         if (cancelled) {
           loaded.texture.dispose();
           return;
@@ -488,10 +466,10 @@ export default function EarthScene({
     return () => {
       cancelled = true;
     };
-  }, [anisotropy, commitMaps, handleFail]);
+  }, [anisotropy, commitMaps, handleFail, maxTextureSize]);
 
   useEffect(() => {
-    if (!mapsReady) return;
+    if (!mapsReady || useTwoK) return;
     let cancelled = false;
 
     void Promise.all([
@@ -526,10 +504,10 @@ export default function EarthScene({
     return () => {
       cancelled = true;
     };
-  }, [anisotropy, mapsReady]);
+  }, [anisotropy, mapsReady, useTwoK]);
 
   useEffect(() => {
-    if (!mapsReady) return;
+    if (!mapsReady || useTwoK) return;
     let cancelled = false;
     const loader = new TextureLoader();
     loader.load(
@@ -552,10 +530,10 @@ export default function EarthScene({
     return () => {
       cancelled = true;
     };
-  }, [anisotropy, mapsReady]);
+  }, [anisotropy, mapsReady, useTwoK]);
 
   useEffect(() => {
-    if (!ready || useTwoK || colorLevel === "4k") return;
+    if (!ready || !active || useTwoK || colorLevel === "4k") return;
     let cancelled = false;
 
     void loadTexture("/earth/earth-color-4k.jpg")
@@ -589,7 +567,7 @@ export default function EarthScene({
     return () => {
       cancelled = true;
     };
-  }, [anisotropy, colorLevel, ready, useTwoK]);
+  }, [active, anisotropy, colorLevel, ready, useTwoK]);
 
   if (failed || !maps) return <EarthFallback />;
 
@@ -616,22 +594,21 @@ export default function EarthScene({
           gl={{
             antialias: true,
             alpha: true,
-            powerPreference: "high-performance",
+            powerPreference: useTwoK ? "low-power" : "default",
             failIfMajorPerformanceCaveat: false,
           }}
-          frameloop={lost || !active ? "never" : reduced ? "demand" : "always"}
+          frameloop={lost || !active ? "never" : "demand"}
           onCreated={({ gl }) => {
-            gl.setClearColor(new Color("#04152D"), 0);
+            gl.setClearColor(new Color("#072954"), 0);
           }}
         >
           <SceneLifecycle onFail={handleFail} onLost={handleLost} onRestored={handleRestored} />
           <SceneDisposal />
           <ResumeSignal active={active && !lost} />
           <ambientLight intensity={0.22} />
-          <directionalLight position={[4.5, 1.6, 3.2]} intensity={1.2} />
+          <directionalLight position={[-2.2, 1.6, 4.6]} intensity={2.5} />
           <Globe
             progressRef={progressRef}
-            reduced={reduced}
             active={active}
             maps={maps}
             nightMap={nightMap}

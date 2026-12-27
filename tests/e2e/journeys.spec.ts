@@ -1,0 +1,181 @@
+import { expect, test } from "@playwright/test";
+import { expectPageFits } from "../pages";
+
+const folder = "/brand/COHDEI-Care-Final/";
+const prefix = folder + "COHDEI-Care-";
+
+test("approved logo, metadata, icon files and social preview", async ({ page, request }) => {
+  await page.goto("/");
+  const home = page.locator("header").getByRole("link", { name: /cohdei home/i });
+  await expect(home).toHaveAttribute("href", "/");
+  await expect(home.locator("img")).toHaveAttribute("src", prefix + "Header.svg");
+  await expect(page.locator(`footer img[src="${prefix}Dark.svg"]`)).toBeVisible();
+  for (const url of [
+    prefix + "Favicon.svg",
+    prefix + "Favicon.png",
+    folder + "favicon.ico",
+    prefix + "Apple-Touch-Icon.png",
+  ]) {
+    await expect(page.locator(`link[rel*="icon"][href="${url}"]`)).toBeAttached();
+    expect((await request.get(url)).ok()).toBeTruthy();
+  }
+  const manifest = await (await request.get("/manifest.webmanifest")).json();
+  expect(manifest.icons).toContainEqual(expect.objectContaining({ src: prefix + "Favicon.svg" }));
+  const schema = await page.locator('script[type="application/ld+json"]').first().textContent();
+  expect(JSON.parse(schema ?? "{}").logo.url).toContain(prefix + "Emblem.svg");
+  const size = await page.evaluate(async () => {
+    const preview = new Image();
+    preview.src = "/brand/social-care.png";
+    await preview.decode();
+    return [preview.naturalWidth, preview.naturalHeight];
+  });
+  expect(size).toEqual([1200, 630]);
+});
+
+test("desktop keyboard navigation and primary action", async ({ page }) => {
+  await page.goto("/");
+  await page.keyboard.press("Tab");
+  const skip = page.locator('a[href="#content"]');
+  await expect(skip).toBeFocused();
+  await skip.press("Enter");
+  await expect(page).toHaveURL(/#content$/);
+  const menu = page.locator('summary[aria-label="Show Our work links"]:visible');
+  await menu.press("Enter");
+  const submenu = page.locator('header a[href="/our-work/environmental-health/"]:visible');
+  await expect(submenu).toBeVisible();
+  await submenu.press("Escape");
+  await expect(menu).toBeFocused();
+  await expect(submenu).toBeHidden();
+  await menu.press("Enter");
+  await submenu.press("Enter");
+  await expect(page).toHaveURL(/\/our-work\/environmental-health\/?$/);
+  await page.locator("header").getByRole("link", { name: /cohdei home/i }).click();
+  await page.locator('[data-section="hero"] a[href="/our-work/"]').click();
+  await expect(page).toHaveURL(/\/our-work\/?$/);
+});
+
+test("phone rotation keeps the navigation reachable", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto("/");
+  const open = page.getByRole("button", { name: "Open menu" });
+  const size = await open.boundingBox();
+  expect(size?.height).toBeGreaterThanOrEqual(44);
+  expect(size?.width).toBeGreaterThanOrEqual(44);
+  await open.click();
+  await page.setViewportSize({ width: 844, height: 390 });
+  await expectPageFits(page);
+  const close = page.getByRole("button", { name: "Close menu" });
+  await expect(close).toBeInViewport();
+  await close.click();
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await expect(open).toBeHidden();
+  await expectPageFits(page);
+});
+
+test("all six chapters are operable with a keyboard and without motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const tabs = page.getByRole("tab");
+  await expect(tabs).toHaveCount(6);
+  await tabs.first().click();
+  for (let i = 1; i < 6; i++) {
+    await page.keyboard.press("ArrowRight");
+    await expect(tabs.nth(i)).toBeFocused();
+    await expect(tabs.nth(i)).toHaveAttribute("aria-selected", "true");
+    await expect(page.locator('[data-section="one-health"]')).toHaveAttribute("data-earth-stage", String(i));
+    await expect(page.locator("#one-health-heading")).toBeVisible();
+  }
+  await expect(page.getByRole("tabpanel").locator(`img[src="${prefix}Emblem.svg"]`)).toBeVisible();
+  await page.keyboard.press("Home");
+  await expect(tabs.first()).toBeFocused();
+  await page.keyboard.press("End");
+  await expect(tabs.last()).toBeFocused();
+  await page.getByRole("button", { name: /start again/i }).click();
+  await expect(tabs.first()).toHaveAttribute("aria-selected", "true");
+});
+
+test("all five emblem choices reveal related reading", async ({ page }) => {
+  await page.goto("/one-health/");
+  const explorer = page.locator("fieldset[data-emblem]");
+  await expect(explorer.getByRole("radio", { checked: true })).toHaveValue("shared");
+  for (const topic of ["people", "animals", "plants", "water", "shared"]) {
+    await explorer.locator(`label[for="emblem-${topic}"]`).click();
+    await expect(explorer.getByRole("radio", { checked: true })).toHaveValue(topic);
+    await expect(explorer.locator(`[data-topic="${topic}"] a`)).toBeVisible();
+  }
+  const sources = page.locator('main a[href^="https://"]');
+  expect(await sources.count()).toBeGreaterThan(0);
+  for (const link of await sources.all()) {
+    const href = new URL((await link.getAttribute("href")) ?? "");
+    expect(["www.who.int", "www.fao.org"]).toContain(href.hostname);
+    await expect(link).toHaveAccessibleName(/\S+/);
+    // Exercise navigation without depending on third-party uptime or sending visitor data.
+    await page.route(href.href, (route) => route.fulfill({ contentType: "text/html", body: "OK" }));
+    await link.click();
+    await expect(page).toHaveURL(href.href);
+    await page.goBack();
+  }
+});
+
+test("responsive photograph retries its original source", async ({ page }) => {
+  await page.route("**/hero/hero-farmer-cattle-*.webp", async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 400));
+    await route.abort();
+  });
+  await page.goto("/");
+  const photo = page.locator('[data-section="hero"] img[src$="hero-farmer-cattle.jpg"]');
+  await expect.poll(() => photo.evaluate((img) =>
+    img instanceof HTMLImageElement &&
+    img.currentSrc.endsWith("/images/hero/hero-farmer-cattle.jpg") && img.naturalWidth > 0,
+  )).toBe(true);
+});
+
+test("missing photography leaves a readable hero and usable links", async ({ page }) => {
+  await page.route(/\/hero\/hero-farmer-cattle.*\.(webp|jpe?g)$/, async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 400));
+    await route.abort();
+  });
+  await page.goto("/");
+  const hero = page.locator('[data-section="hero"]');
+  await expect(hero.locator("[data-image-fallback]")).toHaveAttribute("aria-label", /\S+/);
+  await expect(hero.getByRole("heading")).toBeVisible();
+  await hero.locator('a[href="/get-involved/"]').click();
+  await expect(page).toHaveURL(/\/get-involved\/?$/);
+});
+
+test("participation pages publish only configured channels", async ({ page }) => {
+  for (const path of ["/contact/", "/get-involved/volunteer/", "/get-involved/partnerships/"]) {
+    await page.goto(path);
+    await expect(page.locator("main form")).toHaveCount(0);
+    const links = page.locator('main a[href^="mailto:"], main a[href^="https:"]');
+    if ((await links.count()) === 0) {
+      await expect(page.locator("[data-contact-unavailable]").first()).toBeVisible();
+    }
+    const contacts = [
+      process.env.NEXT_PUBLIC_CONTACT_EMAIL,
+      process.env.NEXT_PUBLIC_VOLUNTEER_EMAIL,
+      process.env.NEXT_PUBLIC_PARTNERSHIP_EMAIL,
+      process.env.NEXT_PUBLIC_KOBO_VOLUNTEER_URL,
+    ].map((value) => value?.trim());
+    for (const link of await links.all()) {
+      const href = await link.getAttribute("href");
+      expect(contacts).toContain(href?.replace(/^mailto:/, ""));
+    }
+  }
+});
+
+test.describe("no JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("mission, chapter transcript and routes remain usable", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto("/");
+    await expect(page.locator("h1")).toBeVisible();
+    const transcript = page.locator('[data-section="one-health"] ol li');
+    await expect(transcript).toHaveCount(6);
+    await expect(transcript.last()).toBeVisible();
+    await expectPageFits(page);
+    await page.locator('footer a[href="/about/"]').first().click();
+    await expect(page).toHaveURL(/\/about\/?$/);
+  });
+});

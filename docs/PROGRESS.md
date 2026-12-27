@@ -2,6 +2,7 @@
 
 ## 27 December 2026
 
+- Reduced the five primary mobile menu labels by 7% across portrait and landscape. Retained the original row heights, submenu text, Donate button and desktop navigation.
 - Increased both navbar logo variants in two steps after the [redesign](https://github.com/COHDEI/cohdei-website/pull/7) merged. Added width, header height and open menu checks. Allowed more time to record three full slideshow intervals while retaining the timing checks on each photo.
 - Standardised Donate, page actions and chapter buttons at 44 px at default text size. Only the mobile menu uses a full-width white Donate button. The desktop version remains compact and purple.
 - Set the hero height to one dynamic viewport, including the sticky header. Blended the lower portion of all four photographs into the warm reading surface in portrait. Added gentle camera movement, scroll-linked photograph pairs, directional chapter transitions, staggered footer entrances and a white circular menu exit. Added browser coverage for the viewport height, direction and both menu exit actions.

@@ -230,8 +230,11 @@ body:has(.mobile-menu[open]) {
   justify-content: space-between;
 }
 .mobile-nav .nav-link {
-  letter-spacing: -0.044em;
   min-height: max(44px, 1.45em);
+}
+.mobile-nav .nav-title {
+  font-size: 0.93em;
+  letter-spacing: -0.044em;
 }
 .mobile-nav .nav-group:has(details) .nav-link {
   max-width: calc(100% - 3.25rem);

@@ -2,6 +2,7 @@
 
 ## 2026-12-27
 
+- Reduced the primary mobile menu text by 7% while preserving the row heights and desktop typography.
 - Increased the Compact navigation logo to 144–180 px on phones and small tablets and 192–224 px on desktop. Kept the header height, footer artwork and mobile Donate treatment unchanged.
 - Reduced actions to a consistent 44 px height. The mobile menu has a full-width white Donate button. Desktop Donate and other page actions fit their labels.
 - Fit the home hero and header into one visible screen. Added a soft fade between the photographs and headline on mobile. Added a white menu exit, subtle photograph movement, scroll-linked depth, directional chapter changes and staggered section and footer entrances. Reduced motion keeps interactions immediate.

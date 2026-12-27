@@ -2,30 +2,37 @@ import Link from "next/link";
 import { ArrowUp } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { siteConfig } from "@/config/site";
-import type { NavItem } from "@/content/types/content";
+import type { FooterGroup } from "@/content/navigation";
 
-export function SiteFooter({ items }: { items: NavItem[] }) {
+export function SiteFooter({ items }: { items: FooterGroup[] }) {
   return (
     <footer className="site-footer" data-section="footer">
       <div className="site-wrap">
-        <div className="footer-top">
-          <div>
-            <Logo variant="dark" className="w-52" />
-            <p className="mt-5 max-w-xs text-lg leading-snug">{siteConfig.name}</p>
-          </div>
-          <nav id="footer-navigation" aria-label="Footer">
-            {items.map((item) => (
-              <Link key={item.href} href={item.href}>
-                {item.label}
-              </Link>
-            ))}
-          </nav>
-        </div>
-        <div className="footer-end">
+        <nav id="footer-navigation" aria-label="Footer">
+          {items.map(({ title, links }) => (
+            <div key={title}>
+              <p className="label">{title}</p>
+              <ul>
+                {links.map((item) => (
+                  <li key={item.href}>
+                    <Link href={item.href}>{item.label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
+        <div className="footer-tools">
           <p>© {new Date().getFullYear()} COHDEI</p>
           <a href="#content">
-            Back to top <ArrowUp size={16} aria-hidden />
+            Back to top <ArrowUp size={17} aria-hidden />
           </a>
+        </div>
+        <div className="footer-signature">
+          <Link href="/" aria-label="Return to the COHDEI homepage">
+            <Logo variant="dark" alt="" />
+          </Link>
+          <p>{siteConfig.name}</p>
         </div>
       </div>
     </footer>

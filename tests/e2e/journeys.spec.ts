@@ -120,6 +120,36 @@ test("all six chapters are operable with a keyboard and without motion", async (
   await expect(tabs.first()).toHaveAttribute("aria-selected", "true");
 });
 
+test("the photo story and footer work on a small phone", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto("/");
+  const story = page.locator('[data-section="one-health"]');
+  const tabs = story.getByRole("tab");
+  const photo = story.locator("[data-photo] img");
+  const sources = new Set<string>();
+  for (let i = 0; i < 6; i++) {
+    await tabs.nth(i).click();
+    await photo.scrollIntoViewIfNeeded();
+    await expect(photo).toHaveAttribute("src", /^\/images\/.+\.jpg$/);
+    await expect(photo).toHaveAttribute("alt", /\S+/);
+    await expect
+      .poll(() => photo.evaluate((image: HTMLImageElement) => image.naturalWidth))
+      .toBeGreaterThan(0);
+    sources.add((await photo.getAttribute("src")) ?? "");
+    await expectPageFits(page);
+  }
+  expect(sources.size).toBe(6);
+  await story.getByRole("button", { name: "Previous chapter" }).click();
+  await expect(tabs.nth(4)).toHaveAttribute("aria-selected", "true");
+  const footer = page.locator("footer");
+  await expect(footer.locator(".footer-signature > p:last-child")).toHaveText(
+    "Community One Health Development Empowerment Initiative",
+  );
+  await expect(footer.locator('nav a[href^="/our-work/"]')).toHaveCount(5);
+  await footer.locator('nav a[href="/get-involved/volunteer/"]').click();
+  await expect(page).toHaveURL(/\/get-involved\/volunteer\/?$/);
+});
+
 test("all five emblem choices reveal related reading", async ({ page }) => {
   await page.goto("/one-health/");
   const explorer = page.locator("fieldset[data-emblem]");

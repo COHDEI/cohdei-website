@@ -52,21 +52,20 @@ export function ApproachJourney({ approach }: { approach: typeof homepageContent
   }, []);
 
   return (
-    <section className="approach section-space" ref={section} data-section="approach">
-      <div className="site-wrap">
+    <section className="approach" ref={section} data-section="approach">
+      <div>
         <Reveal>
           <p className="label text-[var(--color-primary)]">Our approach</p>
           <h2 className="display-section mt-4">{approach.title}</h2>
-          <p className="body-lg mt-4">{approach.intro}</p>
         </Reveal>
         <ol>
           {approach.steps.map((step, index) => (
             <li key={step.title}>
-              <span aria-hidden>{index + 1}</span>
+              <span aria-hidden>0{index + 1}</span>
               {index < approach.steps.length - 1 && (
-                <svg viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden>
+                <svg viewBox="0 0 2 100" preserveAspectRatio="none" aria-hidden>
                   <path
-                    d="M0 12 C40 -14 60 38 100 12"
+                    d="M1 0 V100"
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="2"

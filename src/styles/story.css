@@ -1,369 +1,287 @@
 .health-story {
-  padding-block: clamp(2.5rem, 5vw, 5rem);
-  color: var(--color-white);
-  background: var(--color-deep);
-}
-
-.health-tabs {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  width: min(100%, 58rem);
-  margin-inline: auto;
+  padding-block: clamp(2.75rem, 5.25vw, 5.75rem);
+  color: white;
   background: var(--color-midnight);
-  border-radius: var(--radius-md);
-  padding: 0.25rem;
-}
-
-.health-tabs button {
-  min-height: 44px;
-  padding: 0.25rem;
-  border-radius: var(--radius-sm);
-  font-size: clamp(0.8125rem, 1.3vw, 1rem);
-  font-weight: 600;
-  line-height: 1.25;
-  color: var(--color-glacier);
-  cursor: pointer;
-  transition:
-    background-color var(--duration-fast),
-    color var(--duration-fast);
-}
-
-.health-tabs button:hover {
-  background: var(--color-institutional);
-}
-
-.health-tabs [aria-selected="true"],
-.health-tabs [aria-selected="true"]:hover {
-  color: var(--color-deep);
-  background: white;
-  font-weight: 750;
 }
 
 .health-page {
   display: grid;
-  grid-template-areas: "visual" "caption";
+  grid-template-areas: "caption visual";
+  grid-template-columns: minmax(0, 0.77fr) minmax(0, 1.23fr);
   align-items: center;
-  margin-top: clamp(1.5rem, 4vw, 4rem);
-  gap: clamp(1.25rem, 4vw, 4rem);
+  gap: clamp(3rem, 7vw, 8rem);
 }
 
 .health-art {
-  position: relative;
   grid-area: visual;
-  aspect-ratio: 4 / 3;
-  width: min(100%, 50svh, 42rem);
-  margin-inline: auto;
-  overflow: hidden;
+  position: relative;
+  aspect-ratio: 1.55;
+  min-height: 23rem;
+  width: 100%;
+  background-color: var(--color-deep);
   border-radius: var(--radius-lg);
 }
 
-.health-world {
+.chapter-photo,
+.chapter-preview {
+  overflow: hidden;
+  position: relative;
+  border-radius: inherit;
+}
+.chapter-photo {
   position: absolute;
-  inset: 0 12.5%;
-  transition:
-    opacity var(--duration-med),
-    transform var(--duration-reveal) var(--ease-out);
+  inset: 0;
+}
+.chapter-photo[data-photo="plant"] img {
+  object-position: 50% 44%;
+}
+.chapter-photo[data-photo="animal"] img {
+  object-position: 50% 56%;
+}
+.chapter-photo[data-photo="people"] img {
+  object-position: 50% 41%;
 }
 
+.health-world,
+.health-emblem {
+  position: absolute;
+  width: 36%;
+  aspect-ratio: 1;
+  left: -8%;
+  bottom: 4%;
+  border-radius: 50%;
+  background: var(--color-midnight);
+  box-shadow: 0 10px 32px #041b3866;
+}
 .health-world[data-active="false"] {
-  opacity: 0;
+  visibility: hidden;
   pointer-events: none;
-  transform: scale(1.3);
 }
-
+.health-emblem {
+  width: 21%;
+  left: -5%;
+  background: white;
+  padding: 0.25rem;
+}
 .health-world .earth-fallback {
-  height: 100%;
-  width: 100%;
+  position: absolute;
+  inset: 0;
   clip-path: circle(48%);
 }
-
-.health-world .earth-fallback img {
-  width: 100%;
-  height: 100%;
-}
-
 .health-world:has([data-earth="webgl"]) .earth-fallback {
   visibility: hidden;
 }
 
 .health-copy {
   grid-area: caption;
-  max-width: 36rem;
-  margin-inline: auto;
+}
+.chapter-count {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  color: var(--color-sky);
+  font-variant-numeric: tabular-nums;
+}
+.chapter-count::after {
+  content: "";
+  width: 2.75rem;
+  height: 1px;
+  background: currentColor;
+}
+.chapter-count span:last-child {
+  order: 1;
+  color: var(--color-glacier);
+  letter-spacing: 0.05em;
 }
 
 .health-caption h2 {
-  margin-block: 0.8rem;
-  color: white;
-  font-size: clamp(1.85rem, 3.6vw, 3.6rem);
+  font-size: clamp(2.25rem, 4.15vw, 4.45rem);
+  line-height: 1.06;
+  margin-block: 1.35rem;
 }
-
 .health-actions {
   display: flex;
+  gap: 0.5rem;
   flex-wrap: wrap;
-  gap: 0.5rem clamp(1rem, 2vw, 2rem);
   align-items: center;
-  margin-top: clamp(1.25rem, 2.5vw, 2.25rem);
+  margin-top: clamp(1.5rem, 2.7vw, 2.8rem);
 }
-
 .health-actions button {
+  min-height: 48px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.875rem;
-  color: var(--color-deep);
-  font-size: 0.9375rem;
+  gap: 0.75rem;
+  padding: 0.75rem 1.125rem;
   font-weight: 650;
+  font-size: 0.9375rem;
   background: white;
+  color: var(--color-midnight);
   border-radius: var(--radius-md);
-  min-height: 48px;
-  min-width: 11.5rem;
-  padding: 0.75rem 1rem;
-  cursor: pointer;
   transition: background-color var(--duration-fast);
 }
-
+.health-actions .chapter-back {
+  width: 48px;
+  padding: 0;
+  color: white;
+  background-color: #ffffff24;
+}
 .health-actions button:hover {
-  background: var(--color-glacier);
+  background: var(--color-sky);
+  color: var(--color-midnight);
 }
-
-.health-landscape {
-  display: block;
-  width: 100%;
-  height: auto;
+.health-actions a {
+  margin-left: auto;
 }
-
-.health-art .health-landscape {
-  position: relative;
-}
-
-.health-finale {
-  position: absolute;
-  inset: 0;
+.health-tabs {
   display: grid;
-  place-items: center;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(0.5rem, 2vw, 2rem);
+  margin-top: clamp(2.75rem, 4vw, 4.5rem);
 }
-
-.health-finale .health-landscape {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-}
-
-.health-emblem {
-  width: min(58%, 22rem);
+.health-tabs button {
   position: relative;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: clamp(0.5rem, 1vw, 1rem);
+  padding-bottom: 1rem;
+  color: var(--color-glacier);
+  font-weight: 600;
+  font-size: clamp(0.875rem, 1.15vw, 1.125rem);
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  text-align: left;
 }
-
-.health-landscape .tap:not(.tap-left) {
-  transform: translateX(107px);
+.health-tabs button::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background-color: #ffffff30;
+  transition: background-color var(--duration-fast);
 }
-
-@media (min-width: 42rem) {
-  .health-tabs {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+.health-tabs button[aria-selected="true"]::after {
+  height: 4px;
+  background-color: var(--color-sky);
+}
+.chapter-preview {
+  width: 42%;
+  max-width: 5.75rem;
+  aspect-ratio: 1.24;
+  border-radius: var(--radius-sm);
+  opacity: 0.7;
+  transition: opacity var(--duration-fast);
+}
+.health-tabs button:is([aria-selected="true"], :hover, :focus-visible) .chapter-preview {
+  opacity: 1;
+}
+.health-tabs button[aria-selected="true"] {
+  color: white;
+}
+@media (max-width: 67rem) {
+  .health-actions a {
+    width: 100%;
+    margin: 0;
+  }
+  .health-tabs button {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+  .chapter-preview {
+    width: 100%;
+    max-width: none;
+    aspect-ratio: 1.7;
   }
 }
-
-@media (min-width: 54rem), (min-width: 40rem) and (orientation: landscape) {
+@media (max-width: 47.99rem) {
+  .health-story {
+    padding-block: 2rem 2.5rem;
+  }
   .health-page {
-    grid-template-areas: "caption visual";
-    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "visual" "caption";
+    gap: 2rem;
   }
-
   .health-art {
-    width: min(100%, 44rem);
+    aspect-ratio: 1.48;
+    min-height: 0;
   }
-
-  .health-copy {
-    margin-inline: 0;
+  .health-world,
+  .health-emblem {
+    left: -2.5%;
+    bottom: -5%;
+  }
+  .chapter-count {
+    font-size: 0.6875rem;
+  }
+  .health-caption h2 {
+    margin-block: 0.8rem;
+    font-size: clamp(1.85rem, 8.25vw, 2.8rem);
+  }
+  .health-actions {
+    margin-top: 1.25rem;
+  }
+  .health-actions a {
+    margin-left: auto;
+    width: auto;
+    font-size: 0.875rem;
+  }
+  .health-actions button {
+    font-size: 0.875rem;
+    padding-inline: 0.8rem;
+    gap: 0.4rem;
+  }
+  .health-tabs {
+    margin-top: 1.5rem;
+    gap: clamp(0.2rem, 1.25vw, 0.5rem);
+  }
+  .health-tabs button {
+    padding: 0.35rem 0 0.65rem;
+    justify-content: center;
+  }
+  .chapter-preview {
+    aspect-ratio: 1.1;
+  }
+  .chapter-label {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
   }
 }
-
+@media (max-width: 24.99rem) {
+  .health-actions a {
+    width: 100%;
+    margin: 0;
+  }
+}
 @media (scripting: none) {
   .health-tabs,
-  .health-actions button {
+  .health-actions button,
+  .chapter-count {
     display: none;
   }
-
   .health-page {
-    margin: 0 0 2rem;
+    grid-template-columns: 1fr;
+    grid-template-areas: "visual" "caption";
+    gap: 0;
   }
 }
-
 @media (prefers-reduced-motion: no-preference) {
-  .health-caption {
-    animation: chapter-rise 460ms var(--ease-out);
+  .chapter-photo img {
+    animation: settle 950ms var(--ease-out);
   }
-
-  .health-art > .health-landscape {
-    animation: valley-in 600ms var(--ease-out);
-  }
-
-  .health-landscape .tap {
-    transition: transform var(--duration-reveal) var(--ease-out);
-  }
-
-  .health-landscape .drop {
-    transform-origin: 261px 252px;
-    animation: water-fall 1.15s ease-in 3;
-  }
-
-  .health-landscape .drop-ring {
-    transform-origin: 261px 372px;
-    animation: water-ring 1.15s ease-out 0.77s 3;
-  }
-
-  .health-landscape .soil-stream,
-  .health-landscape .root-draw {
-    stroke-dasharray: 1;
-    animation: water-draw 0.56s ease-out 0.65s backwards;
-  }
-
-  .health-landscape .root-draw {
-    animation-delay: 1s;
-  }
-
-  .health-landscape .shoot,
-  .health-landscape .leaf {
-    transform-origin: 447px 377px;
-    animation: sprout-grow 0.75s var(--ease-out) 1.08s backwards;
-  }
-
-  .health-landscape .leaf-west {
-    transform-origin: 438px 284px;
-    animation-delay: 1.28s;
-  }
-
-  .health-landscape .leaf-east {
-    transform-origin: 437px 258px;
-    animation-delay: 1.4s;
-  }
-
-  .health-landscape .cattle-tail {
-    transform-origin: 168px 168px;
-    animation: cattle-swish 1.8s ease-in-out 2;
-  }
-
-  .health-landscape .cattle-head {
-    transform-origin: 436px 221px;
-    animation: cattle-nod 3.5s ease-in-out;
-  }
-
-  .health-finale .health-landscape {
-    animation: valley-out 1.25s var(--ease-out);
-  }
-
-  .health-finale .health-landscape * {
-    animation: none;
-  }
-
+  .health-caption,
   .health-emblem {
-    animation: emblem-reveal 0.9s var(--ease-out) 0.5s backwards;
-  }
-
-  @supports (animation-timeline: view()) {
-    .health-landscape:not(.health-art *) {
-      animation: valley-in linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 70%;
-    }
+    animation: enter 500ms var(--ease-out);
   }
 }
-
-@keyframes chapter-rise {
+@keyframes settle {
   from {
-    opacity: 0;
-    transform: translateY(0.65rem);
-  }
-}
-
-@keyframes valley-in {
-  from {
-    opacity: 0;
-    clip-path: inset(6% round var(--radius-lg));
-  }
-  to {
-    opacity: 1;
-    clip-path: inset(0 round var(--radius-lg));
-  }
-}
-
-@keyframes water-fall {
-  0% {
-    transform: translateY(-43px) scale(0.06);
-  }
-  32% {
-    transform: translateY(-43px) scale(0.55, 0.72);
-  }
-  68% {
-    transform: translateY(73px) scale(0.76, 0.87);
-    opacity: 1;
-  }
-  73%,
-  100% {
-    transform: translateY(119px) scale(1.2, 0.06);
-    opacity: 0;
-  }
-}
-
-@keyframes water-ring {
-  from {
-    opacity: 0.95;
-    transform: scale(0.1);
-  }
-  to {
-    opacity: 0;
-    transform: scale(1.34);
-  }
-}
-
-@keyframes water-draw {
-  from {
-    stroke-dashoffset: 1;
-  }
-}
-
-@keyframes sprout-grow {
-  from {
-    transform: scale(0.16, 0.02) rotate(12deg);
-  }
-}
-
-@keyframes cattle-swish {
-  55% {
-    transform: rotate(14deg);
-  }
-}
-
-@keyframes cattle-nod {
-  48% {
-    transform: rotate(14deg);
-  }
-}
-
-@keyframes valley-out {
-  0%,
-  35% {
-    opacity: 1;
-    clip-path: circle(72%);
-  }
-  100% {
-    opacity: 0;
-    clip-path: circle(20%);
-  }
-}
-
-@keyframes emblem-reveal {
-  from {
-    opacity: 0;
-    clip-path: circle(0);
-  }
-  30% {
-    opacity: 1;
-    clip-path: circle(22%);
-  }
-  to {
-    clip-path: circle(50%);
+    transform: scale(1.06);
+    opacity: 0.5;
   }
 }

@@ -217,9 +217,24 @@
   text-wrap: balance;
 }
 
-.programme-context .media-frame svg {
-  width: 100%;
-  height: 100%;
+.programme-context-photo {
+  aspect-ratio: 4 / 3;
+}
+
+[data-programme="human-health"] .programme-context-photo img {
+  object-position: 73% center;
+}
+
+[data-programme="animal-health"] .programme-context-photo img {
+  object-position: 80% center;
+}
+
+[data-programme="community-empowerment"] .programme-context-photo {
+  aspect-ratio: 1;
+}
+
+[data-programme="community-empowerment"] .programme-context-photo img {
+  object-position: center 63%;
 }
 
 .work-index {
@@ -259,6 +274,12 @@
 }
 
 @media (min-width: 48rem) {
+  [data-programme="human-health"] .programme-context-photo,
+  [data-programme="animal-health"] .programme-context-photo {
+    order: -1;
+    aspect-ratio: 3 / 2;
+  }
+
   .editorial-pair,
   .editorial-heading .editorial-intro,
   .programme-intro,

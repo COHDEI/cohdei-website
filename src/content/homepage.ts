@@ -45,30 +45,29 @@ export const homepageContent = {
     },
   },
   approach: {
-    title: "Start with a conversation.",
-    intro: "How we plan to work alongside communities",
+    title: "How we plan to work with communities.",
     steps: [
       {
-        title: "Listen",
-        body: "Ask residents what gets in the way of good health and what already works.",
+        title: "Listen first",
+        body: "Ask residents what makes it hard to stay healthy and what already works.",
       },
       {
-        title: "Plan together",
-        body: "Bring local leaders, farmers and health professionals together to choose a priority.",
+        title: "Choose a priority",
+        body: "Bring local leaders, farmers and health workers together to decide where to start.",
       },
       {
-        title: "Share skills",
-        body: "Combine local knowledge with practical training that residents can pass on.",
+        title: "Share practical skills",
+        body: "Build on local knowledge with training that neighbours can pass on to one another.",
       },
       {
-        title: "Learn and adapt",
-        body: "Ask what changed, share the findings and let the community guide the next step.",
+        title: "Review the results",
+        body: "Ask what changed, share the findings and let residents guide the next step.",
       },
     ],
   },
   communities: {
-    title: "Who knows a community best?",
-    body: "The people who live there. A market trader, a livestock keeper and a parent may see different sides of the same problem. Each deserves a voice in the decisions that follow.",
+    title: "Local voices come first.",
+    body: "A market trader, a livestock keeper and a parent may see different sides of the same problem. Each deserves a say in the decisions that follow.",
     image: {
       src: "/images/community/market-katsina.jpg",
       alt: "A woman speaking and holding a shoe at an outdoor market",
@@ -77,11 +76,15 @@ export const homepageContent = {
     },
   },
   involved: {
-    title: "Where do you fit in?",
-    pathways: [
-      { title: "Volunteer your skills", href: "/get-involved/volunteer/" },
-      { title: "Partner with COHDEI", href: "/get-involved/partnerships/" },
-      { title: "Contact us", href: "/contact/" },
-    ],
+    title: "Bring your skills to One Health.",
+    intro: "You can give your time as a volunteer or explore how your organisation could work with COHDEI.",
+    image: {
+      src: "/images/community/village-gathering.jpg",
+      alt: "Children and a young man gathered on a village street",
+      width: 2400,
+      height: 3000,
+    },
+    volunteer: { title: "Volunteer with us", href: "/get-involved/volunteer/" },
+    partner: { title: "Partner with COHDEI", href: "/get-involved/partnerships/" },
   },
 } as const;

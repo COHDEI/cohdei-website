@@ -21,6 +21,7 @@ export const focusAreaSchema = z.object({
   approach: z.array(z.string().min(8)).min(3),
   benefits: z.array(z.string().min(8)).min(3),
   image: imageAssetSchema,
+  contextImage: imageAssetSchema,
   status: publicationStatusSchema,
 });
 

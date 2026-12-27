@@ -22,6 +22,12 @@ export const focusAreas: FocusArea[] = [
       width: 2400,
       height: 1720,
     },
+    contextImage: {
+      src: "/images/health/healthcare-rural-visit.jpg",
+      alt: "Health workers speaking with women outside a village home",
+      width: 2400,
+      height: 1600,
+    },
     status: "published",
   },
   {
@@ -49,6 +55,12 @@ export const focusAreas: FocusArea[] = [
       width: 2400,
       height: 3200,
     },
+    contextImage: {
+      src: "/images/animals/livestock-market-lagos.jpg",
+      alt: "A farmer standing among goats at a livestock market",
+      width: 2400,
+      height: 1600,
+    },
     status: "published",
   },
   {
@@ -72,6 +84,12 @@ export const focusAreas: FocusArea[] = [
       width: 2400,
       height: 1350,
     },
+    contextImage: {
+      src: "/images/environment/hand-pump-village.jpg",
+      alt: "A boy drinking water from his cupped hands at a village pump",
+      width: 2400,
+      height: 1600,
+    },
     status: "published",
   },
   {
@@ -94,6 +112,12 @@ export const focusAreas: FocusArea[] = [
       alt: "A woman seated with yams beside dense green foliage",
       width: 2400,
       height: 2015,
+    },
+    contextImage: {
+      src: "/images/hero/hero-community-portrait.jpg",
+      alt: "Children gathered around a young man on a village street",
+      width: 2400,
+      height: 3000,
     },
     status: "published",
   },

@@ -2,11 +2,11 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { ArrowRight, RotateCcw } from "lucide-react";
+import { ArrowLeft, ArrowRight, RotateCcw } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { TextLink } from "@/components/buttons/TextLink";
 import { ErrorBoundary } from "@/components/layout/ErrorBoundary";
-import { HealthLandscape } from "@/components/sections/HealthLandscape";
+import { SiteImage } from "@/components/media/SiteImage";
 import { EarthFallback } from "@/components/three/EarthFallback";
 import { healthChapters } from "@/content/one-health";
 import { useIsMobile } from "@/hooks/useIsMobile";
@@ -76,7 +76,7 @@ function StoryLink({ detail }: StoryProps) {
 
 function StoryTranscript() {
   return (
-    <ol className="grid gap-7 sm:grid-cols-2">
+    <ol className="mt-8 grid gap-7 sm:grid-cols-2">
       {healthChapters.map(({ id, title, body }) => (
         <li key={id}>
           <h3 className="display-sub">{title}</h3>
@@ -160,24 +160,27 @@ function Chapters({ detail }: StoryProps) {
           role="tabpanel"
           aria-labelledby={`one-health-tab-${chapter.id}`}
         >
-          <div ref={panel} className="health-art" aria-hidden="true">
-            <div className="health-world" data-active={world}>
+          <div ref={panel} className="health-art" data-topic={chapter.id}>
+            <div className="chapter-photo" key={chapter.id} data-photo={chapter.id}>
+              <SiteImage
+                image={chapter.image}
+                sizes="(max-width: 767px) 92vw, (max-width: 1540px) 52vw, 800px"
+              />
+            </div>
+            <div className="health-world" data-active={world} aria-hidden>
               <EarthFallback />
               {started && !reduced ? <World active={world && visible && pageVisible} /> : null}
             </div>
-            {chapter.id === "together" ? (
-              <div className="health-finale">
-                <HealthLandscape stage="community" />
-                <Logo variant="emblem" className="health-emblem" />
-              </div>
-            ) : chapter.id !== "world" ? (
-              <HealthLandscape stage={chapter.id} />
-            ) : null}
+            {chapter.id === "together" && (
+              <Logo variant="emblem" className="health-emblem" alt="" />
+            )}
           </div>
           <div className="health-copy">
-            <p className="label text-[var(--color-sky)]">
-              One Health <span aria-hidden="true"> / </span> 0{stage + 1} of 0
-              {healthChapters.length}
+            <p className="label chapter-count">
+              <span>{chapter.id === "together" ? "One Health" : "One Health · " + chapter.label}</span>
+              <span>
+                0{stage + 1} / 0{healthChapters.length}
+              </span>
             </p>
             <div aria-live="polite" aria-atomic="true">
               <div key={chapter.id} className="health-caption">
@@ -188,6 +191,14 @@ function Chapters({ detail }: StoryProps) {
               </div>
             </div>
             <div className="health-actions">
+              <button
+                type="button"
+                aria-label="Previous chapter"
+                className="chapter-back"
+                onClick={() => setStage(stage === 0 ? healthChapters.length - 1 : stage - 1)}
+              >
+                <ArrowLeft size={19} aria-hidden />
+              </button>
               <button type="button" onClick={() => setStage(next ? stage + 1 : 0)}>
                 {next ? `Next · ${next.label}` : "Start again"}
                 {next ? <ArrowRight size={18} aria-hidden /> : <RotateCcw size={18} aria-hidden />}
@@ -195,6 +206,30 @@ function Chapters({ detail }: StoryProps) {
               <StoryLink detail={detail} />
             </div>
           </div>
+        </div>
+        <div
+          className="health-tabs"
+          role="tablist"
+          aria-label="One Health chapters"
+          onKeyDown={move}
+        >
+          {healthChapters.map(({ id, label, image }, index) => (
+            <button
+              type="button"
+              role="tab"
+              key={id}
+              id={`one-health-tab-${id}`}
+              aria-controls="one-health-panel"
+              aria-selected={stage === index}
+              tabIndex={stage === index ? 0 : -1}
+              onClick={() => setStage(index)}
+            >
+              <span className="chapter-preview" aria-hidden>
+                <SiteImage image={image} sizes="(max-width: 768px) 15vw, 92px" defer />
+              </span>
+              <span className="chapter-label">{label}</span>
+            </button>
+          ))}
         </div>
         <noscript>
           <StoryTranscript />

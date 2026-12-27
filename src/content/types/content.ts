@@ -28,6 +28,7 @@ export type FocusArea = {
   approach: string[];
   benefits: string[];
   image: ImageAsset;
+  contextImage: ImageAsset;
   status: PublicationStatus;
 };
 

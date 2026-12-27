@@ -78,7 +78,8 @@ for (const { width, height, name } of matrix.slice(0, 2)) {
     for (let stage = 0; stage < 6; stage++) {
       await story.getByRole("tab").nth(stage).click();
       await expect(story).toHaveAttribute("data-earth-stage", String(stage));
-      await page.waitForTimeout(stage === 2 ? 2400 : 1700);
+      await story.locator("[data-photo] img").evaluate((image: HTMLImageElement) => image.decode());
+      await page.waitForTimeout(1100);
       await story.screenshot({ path: `screenshots/${folder}/chapter-${stage}.jpg`, quality: 93 });
       await expectPageFits(page);
     }

@@ -6,16 +6,8 @@ import { PageIntro } from "@/components/editorial/PageIntro";
 import { SiteImage } from "@/components/media/SiteImage";
 import { ImageReveal } from "@/components/motion/ImageReveal";
 import { Reveal } from "@/components/motion/Reveal";
-import { HealthLandscape } from "@/components/sections/HealthLandscape";
 import { contentRepository } from "@/content/repositories/content-repository";
 import { createMetadata } from "@/lib/seo/metadata";
-
-const illustrations = {
-  "human-health": "people",
-  "animal-health": "animal",
-  "environmental-health": "plant",
-  "community-empowerment": "community",
-} as const;
 
 export async function generateStaticParams() {
   const areas = await contentRepository.getFocusAreas();
@@ -67,9 +59,12 @@ export default async function FocusAreaPage({ params }: { params: Promise<{ slug
             <h2 className="display-section">{area.challenge}</h2>
             <p className="body-lg mt-5 max-w-xl">{area.whyItMatters}</p>
           </Reveal>
-          <Reveal className="media-frame aspect-[4/3]">
-            <HealthLandscape stage={illustrations[area.slug]} />
-          </Reveal>
+          <ImageReveal className="programme-context-photo relative">
+            <SiteImage
+              image={area.contextImage}
+              sizes="(max-width: 767px) 90vw, (max-width: 1540px) 42vw, 640px"
+            />
+          </ImageReveal>
         </div>
       </section>
       <section className="site-wrap section-space">

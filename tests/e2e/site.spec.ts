@@ -134,7 +134,7 @@ test.describe("public routes", () => {
     await expect(page.locator("#one-health-heading")).toBeVisible();
     await expect(page.locator(".earth-fallback")).toBeVisible({ timeout: 8000 });
     await page.locator("#one-health-tab-water").click();
-    await expect(page.locator('[data-health-landscape="water"]')).toBeVisible();
+    await expect(page.locator('[data-photo="water"] img')).toBeVisible();
     await expect(page.locator("#one-health-panel canvas")).toHaveCount(0);
   });
 

@@ -1,4 +1,4 @@
-import { TextLink } from "@/components/buttons/TextLink";
+import { PrimaryAction, TextLink } from "@/components/buttons/TextLink";
 import { SiteImage } from "@/components/media/SiteImage";
 import { ImageReveal } from "@/components/motion/ImageReveal";
 import { Reveal } from "@/components/motion/Reveal";
@@ -47,39 +47,49 @@ export default async function HomePage() {
 
       <OneHealthExperience />
       <FocusAreasInteractive areas={areas} />
-      <ApproachJourney approach={approach} />
-
-      <section className="community-voice" data-section="communities">
-        <div className="site-wrap">
-          <ImageReveal className="relative">
-            <SiteImage
-              image={communities.image}
-              sizes="(max-width: 760px) 90vw, 38vw"
-              className="object-[50%_36%]"
-            />
-          </ImageReveal>
-          <Reveal>
-            <p className="label text-[var(--color-sky)]">Community empowerment</p>
-            <h2 className="display-section mt-5">{communities.title}</h2>
-            <p className="body-lg mt-6 max-w-xl">{communities.body}</p>
-            <TextLink className="mt-5" href="/our-work/community-empowerment/" tone="light">
-              Explore community empowerment
-            </TextLink>
-          </Reveal>
+      <div className="community-voice">
+        <div className="site-wrap section-space">
+          <section data-section="communities">
+            <ImageReveal className="relative">
+              <SiteImage
+                image={communities.image}
+                sizes="(max-width: 850px) 90vw, 40vw"
+                className="object-[50%_35%]"
+                defer
+              />
+            </ImageReveal>
+            <Reveal>
+              <h2 className="display-sub">{communities.title}</h2>
+              <p className="mt-3 max-w-xl leading-relaxed text-[var(--color-slate)]">
+                {communities.body}
+              </p>
+              <TextLink className="mt-2" href="/our-work/community-empowerment/">
+                Community empowerment
+              </TextLink>
+            </Reveal>
+          </section>
+          <ApproachJourney approach={approach} />
         </div>
-      </section>
+      </div>
 
-      <section className="site-wrap section-space home-involved" data-section="involved">
-        <Reveal>
-          <p className="label text-[var(--color-primary)]">Get involved</p>
-          <h2 className="display-section mt-4">{involved.title}</h2>
-        </Reveal>
-        <div className="grid gap-2">
-          {involved.pathways.map(({ title, href }) => (
-            <TextLink key={title} href={href}>
-              {title}
-            </TextLink>
-          ))}
+      <section className="home-involved" data-section="involved">
+        <div className="involved-photo">
+          <SiteImage image={involved.image} sizes="(max-width: 767px) 100vw, 48vw" defer />
+        </div>
+        <div className="site-wrap">
+          <Reveal>
+            <p className="label">Get involved</p>
+            <h2 className="display-section">{involved.title}</h2>
+            <p className="body-lg">{involved.intro}</p>
+            <div className="involved-options">
+              <PrimaryAction href={involved.volunteer.href} tone="light">
+                {involved.volunteer.title}
+              </PrimaryAction>
+              <TextLink href={involved.partner.href} tone="light">
+                {involved.partner.title}
+              </TextLink>
+            </div>
+          </Reveal>
         </div>
       </section>
     </>

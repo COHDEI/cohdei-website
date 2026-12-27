@@ -168,45 +168,82 @@ body:has(.mobile-menu[open]) {
 }
 
 .site-footer {
-  background: var(--color-deep);
+  background: var(--color-midnight);
   color: white;
-  padding: clamp(3.25rem, 6vw, 6.5rem) 0 calc(1.25rem + env(safe-area-inset-bottom));
-}
-.footer-top {
-  display: grid;
-  gap: 2.75rem;
+  padding: clamp(3.5rem, 5.5vw, 6rem) 0 calc(3rem + env(safe-area-inset-bottom));
 }
 .site-footer nav {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0 1rem;
+  grid-template-columns: 0.9fr 1.3fr 0.85fr auto;
+  gap: 2rem 1.5rem;
+}
+.site-footer .label {
+  color: var(--color-sky);
+  margin-bottom: 1rem;
 }
 .site-footer a {
   width: fit-content;
   gap: 0.5rem;
+  line-height: 1.35;
+}
+.site-footer nav a {
+  padding-block: 0.45rem;
+  font-size: clamp(1rem, 1.18vw, 1.125rem);
 }
 .site-footer a:hover,
 .sub-links a:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.footer-end {
+.footer-tools {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: clamp(2rem, 5vw, 5rem);
-  font-size: 0.875rem;
+  margin-top: clamp(1.25rem, 3vw, 3rem);
+  font-size: 0.9rem;
   color: var(--color-glacier);
 }
-
-@media (min-width: 48rem) {
-  .footer-top {
-    grid-template-columns: 0.9fr 1.5fr;
-  }
+.footer-signature {
+  text-align: center;
+  margin-block: clamp(2.5rem, 5vw, 5rem) clamp(0rem, 2vw, 2.5rem);
+}
+.site-footer .footer-signature a {
+  width: min(88%, 46rem);
+  margin-inline: auto;
+}
+.footer-signature img {
+  width: 100%;
+}
+.footer-signature p {
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: clamp(1rem, 1.95vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  margin-top: clamp(1.125rem, 2.5vw, 2.5rem);
+}
+@media (max-width: 52rem) {
   .site-footer nav {
-    grid-template-columns: repeat(3, 1fr);
-    grid-auto-flow: column;
-    grid-template-rows: repeat(3, auto);
+    grid-template-columns: 1fr 1.25fr;
+    gap: 1.75rem 1rem;
+  }
+  .site-footer .label {
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+  }
+  .site-footer nav a {
+    font-size: 0.9375rem;
+  }
+}
+@media (max-width: 24rem) {
+  .site-footer nav {
+    grid-template-columns: 1fr 1.15fr;
+    gap: 1.5rem 0.75rem;
+  }
+  .site-footer nav a {
+    font-size: 0.875rem;
   }
 }
 @media (min-width: 64rem) {

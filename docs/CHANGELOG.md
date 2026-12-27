@@ -2,6 +2,12 @@
 
 ## 2026-12-27
 
+- Applied the approved deep purple and kraft identity across all 14 routes, navigation, menu, story, interactive controls and error pages. Replaced the shaded opening with a white composition and kept the footer on deep purple.
+- Supplied original responsive logos, a new sharing image, icon metadata and build checks for the original artwork and the central cross.
+- Added a numbered mobile menu and staggered text and photography reveals with reduced-motion support.
+- Added the public Donate page, homepage invitation and links throughout navigation. Online giving requires a verified external URL.
+- Shortened the privacy notice and removed the separate Accessibility page from the site, navigation and sitemap.
+
 - Replaced the illustrated One Health sequence and focus page artwork with registered photography. Added chapter previews and a previous control.
 - Redesigned the focus links, community section and participation invitation. Grouped footer links by purpose and ended the page with the full name beneath the approved logo.
 

@@ -13,7 +13,10 @@ test("approved logo, metadata, icon files and social preview", async ({ page, re
   await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", "#492165");
   await expect(page.locator("footer")).toHaveCSS("background-color", "rgb(73, 33, 101)");
   await expect(page.locator("footer picture img")).toBeVisible();
-  await expect(page.locator("footer picture source")).toHaveAttribute("srcset", prefix + "Primary-Reverse.svg");
+  await expect(page.locator("footer picture source")).toHaveAttribute(
+    "srcset",
+    prefix + "Primary-Reverse.svg",
+  );
   expect((await request.get("/favicon.ico")).ok()).toBeTruthy();
   for (const url of [
     prefix + "Favicon.svg",
@@ -116,9 +119,7 @@ test("all six chapters are operable with a keyboard and without motion", async (
     );
     await expect(page.locator("#one-health-heading")).toBeVisible();
   }
-  await expect(
-    page.getByRole("tabpanel").locator(`img[src="${prefix}Emblem.svg"]`),
-  ).toBeVisible();
+  await expect(page.getByRole("tabpanel").locator(`img[src="${prefix}Emblem.svg"]`)).toBeVisible();
   await page.keyboard.press("Home");
   await expect(tabs.first()).toBeFocused();
   await page.keyboard.press("End");
@@ -272,9 +273,13 @@ for (const width of [320, 390, 768, 1024, 1280, 1440]) {
     await signature.scrollIntoViewIfNeeded();
     const footer = signature.locator("img");
     const full = width >= 608;
-    await expect.poll(() => footer.evaluate((img: HTMLImageElement) =>
-      img.naturalWidth ? new URL(img.currentSrc).pathname : "",
-    )).toEqual(prefix + (full ? "Primary-Reverse.svg" : "Compact-Reverse.svg"));
+    await expect
+      .poll(() =>
+        footer.evaluate((img: HTMLImageElement) =>
+          img.naturalWidth ? new URL(img.currentSrc).pathname : "",
+        ),
+      )
+      .toEqual(prefix + (full ? "Primary-Reverse.svg" : "Compact-Reverse.svg"));
     const size = await footer.boundingBox();
     expect(size?.width).toBeGreaterThanOrEqual(full ? 520 : 200);
     expect((size?.width ?? 0) / (size?.height ?? 1)).toBeCloseTo(full ? 1036 / 267 : 1016 / 204, 1);

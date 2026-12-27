@@ -332,14 +332,45 @@
   }
 }
 @media (max-width: 22rem) {
+  .home-hero {
+    gap: 1.25rem;
+    padding-top: 0.5rem;
+  }
+  .home-hero .body-lg {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .home-hero .hero-photo {
+    aspect-ratio: 1.48;
+  }
   .hero-actions {
     gap: 0.75rem;
+    margin-top: 1.125rem;
   }
   .hero-actions a {
     font-size: 0.875rem;
   }
   .hero-actions .btn-motion {
     padding-inline: 0.75rem;
+  }
+}
+@media (min-width: 48rem) and (max-width: 63.99rem) and (max-height: 29rem) {
+  .home-hero {
+    padding-top: 0.75rem;
+  }
+  .home-hero .hero-photo {
+    aspect-ratio: 1.32;
+  }
+  .home-hero h1 {
+    font-size: 2.125rem;
+    margin: 0.625rem 0 1.125rem;
+  }
+  .home-hero .body-lg {
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+  .hero-actions {
+    margin-top: 1rem;
   }
 }
 @media (prefers-reduced-motion: no-preference) {

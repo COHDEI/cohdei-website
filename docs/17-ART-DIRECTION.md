@@ -2,13 +2,13 @@
 
 The story starts with a farmer holding produce and cattle in the same field. The next question follows one water supply through a household, a farm and a clinic. From that example the visitor can step through six connected scenes and explore the four published areas of work.
 
-Use the [Care Final artwork](02-BRAND-IDENTITY.md) and [design system](03-DESIGN-SYSTEM.md). Keep the farmer’s face, hands and cattle visible. Give the logo an opaque surface. Keep editorial photography separate from evidence of organisational activity.
+Use the [approved artwork](02-BRAND-IDENTITY.md) and [design system](03-DESIGN-SYSTEM.md). Keep the farmer’s face, hands and cattle visible. Let the headline and photograph share a white opening. Header navigation stays above the photograph. Reserve the solid purple field for the footer. Keep editorial photography separate from evidence of organisational activity.
 
 ## Photography and navigation
 
 [WaterAid’s stories](https://www.wateraid.org/uk/stories) pair specific everyday activities with short introductions. [Charity: water](https://www.charitywater.org/stories) opens with a feature before offering a choice of shorter stories. [The Nature Conservancy](https://www.nature.org/en-us/) separates subjects and participation links in its footer.
 
-On COHDEI, visitors see a large photograph and a choice of six scenes. A separate row gives every focus area its own photograph. A market portrait sits beside the proposed working process. The last invitation leads directly to volunteering and partnership options. The footer groups links by purpose, then ends with the logo and full name. All photographs are from the [registered collection](ASSET-REGISTER.md).
+On COHDEI, visitors see a large photograph and a choice of six scenes. A separate row gives every focus area its own photograph. A market portrait sits beside the proposed working process. The closing sections offer volunteering, partnerships and a link to the donation page. The footer groups links by purpose, then ends with the logo and full name. All photographs are from the [registered collection](ASSET-REGISTER.md).
 
 ## Reference study
 

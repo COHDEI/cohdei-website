@@ -314,7 +314,7 @@ body:has(.mobile-menu[open]) {
   --color-surface: var(--color-inverse);
   background: var(--color-inverse);
   color: var(--color-on-inverse);
-  padding: clamp(3.5rem, 5.5vw, 6rem) 0 calc(3rem + env(safe-area-inset-bottom));
+  padding: clamp(2.5rem, 4.5vw, 4.5rem) 0 calc(2.5rem + env(safe-area-inset-bottom));
 }
 .site-footer nav {
   display: grid;
@@ -327,6 +327,7 @@ body:has(.mobile-menu[open]) {
 }
 .site-footer a {
   width: fit-content;
+  min-width: 44px;
   gap: 0.5rem;
   line-height: 1.35;
 }
@@ -352,7 +353,7 @@ body:has(.mobile-menu[open]) {
 }
 .footer-signature {
   text-align: center;
-  margin-block: clamp(2.5rem, 5vw, 5rem) clamp(0rem, 2vw, 2.5rem);
+  margin-top: clamp(2rem, 4vw, 3.5rem);
 }
 .site-footer .footer-signature a {
   width: min(100%, 16rem);
@@ -375,7 +376,36 @@ body:has(.mobile-menu[open]) {
     display: none;
   }
 }
-@media (max-width: 52rem) {
+@media (min-width: 64rem) {
+  .site-footer .site-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) min(58%, 35rem);
+    gap: 2.5rem 2rem;
+    align-items: center;
+  }
+  .site-footer nav {
+    grid-column: 1 / -1;
+  }
+  .footer-tools,
+  .footer-signature {
+    margin: 0;
+  }
+}
+@media (min-width: 80rem) {
+  .site-footer .site-wrap {
+    grid-template-columns: minmax(0, 1fr) clamp(32.5rem, 40vw, 35rem);
+    column-gap: clamp(3rem, 5vw, 5rem);
+  }
+  .site-footer nav {
+    grid-column: 1;
+    grid-template-columns: auto auto auto;
+    justify-content: space-between;
+  }
+  .footer-signature {
+    grid-area: 1 / 2 / 3 / 3;
+  }
+}
+@media (max-width: 47.99rem) {
   .site-footer nav {
     grid-template-columns: 1fr 1.25fr;
     gap: 1.75rem 1rem;

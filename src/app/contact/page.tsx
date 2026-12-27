@@ -36,7 +36,10 @@ export default async function ContactPage() {
               ) : null,
             )
           ) : (
-            <p className="max-w-lg leading-relaxed text-[var(--color-muted)]" data-contact-unavailable>
+            <p
+              className="max-w-lg leading-relaxed text-[var(--color-muted)]"
+              data-contact-unavailable
+            >
               We don’t have a public email address yet. You can check the volunteering and
               partnership pages for ways to take part.
             </p>

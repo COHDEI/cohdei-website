@@ -9,4 +9,5 @@ Still needed from the organisation:
 - Confirmed social accounts
 - Physical address, if it should be public
 - Verified projects, stories, media and impact records
-- Privacy and accessibility policy review
+- Privacy wording review
+- Approved public donation URL and optional donation enquiry email

@@ -49,7 +49,11 @@ export default async function OurWorkPage() {
                 <h2 className="display-sub" id={`title-${area.slug}`}>
                   {area.title}
                 </h2>
-                <ArrowUpRight className="shrink-0 text-[var(--color-accent)]" aria-hidden size={28} />
+                <ArrowUpRight
+                  className="shrink-0 text-[var(--color-accent)]"
+                  aria-hidden
+                  size={28}
+                />
               </div>
             </Link>
             <p className="body-lg mt-3 max-w-xl text-[var(--color-muted)]">{area.summary}</p>

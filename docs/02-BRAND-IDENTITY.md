@@ -1,16 +1,14 @@
-# Care Final identity
+# COHDEI identity
 
-The organisation selected the artwork in [COHDEI-Care-Final](../public/brand/COHDEI-Care-Final/). The supplied [primary PDF](../public/brand/COHDEI-Care-Final/COHDEI-Care-Primary.pdf) and [preview](../public/brand/COHDEI-Care-Final/Preview.png) show the approved lockup. Older proposals have been retired and remain in Git history.
+Use the [approved web artwork](../public/brand/COHDEI-Brand/Web/) through the shared `Logo` component. The [configuration](../src/config/brand.ts) holds asset paths, intrinsic dimensions and the approved slogan “One Health. Stronger Communities.”
 
-The blue figures represent people, the brown cattle represent livestock, the green seedling represents plants and farming, and the teal tap and drop represent clean water and sanitation. The white cross connects them through care and prevention.
+| Artwork | Intrinsic size | Placement |
+| --- | --- | --- |
+| Primary | 1036 × 267 | The footer provides at least 520 px for the full name and slogan from 38 rem upwards. |
+| Header | 1016 × 246 | At 80 rem and above the header allows 300 px for the acronym and slogan. The sharing image uses 360 px. |
+| Compact | 1016 × 204 | Use in narrower navigation and the mobile menu. The compact footer adds the full organisation name once below the mark. |
+| Emblem | 300 × 300 | Use for the interactive One Health explanation, the final photographic chapter and small standalone placements. |
 
-## Usage
+Regular artwork belongs on white. The footer uses the supplied reverse files on solid deep purple. Every version retains the kraft brown central cross. Keep the proportions, clear space, left alignment and cutouts intact. Do not add rules, shadows, colour filters, duplicate wording or replacement type.
 
-- Use the shared `Logo` component. Paths are defined in `src/config/brand.ts`. The SVG lettering is outlined.
-- Use Header on white and Dark on navy. Keep the full organisation name in the footer. Place home links around the artwork in navigation.
-- Use Primary for the full name, Emblem for the story and interactive explanation, and Ink for single-colour reproduction. Use the supplied profile and email signature assets only for their intended channels.
-- Keep all proportions, lettering, internal spacing, colours and geometry intact. A reveal can temporarily mask a presentation copy. In the photo story, place the original emblem alongside the closing photograph. The final footer block includes the Dark lockup and the full organisation name below it.
-- Keep the supplied favicon SVG, PNG, ICO and 180 px Apple PNG. Generate the root ICO by copying the original byte for byte.
-- Give a logo link a single accessible name. When a surrounding label already names COHDEI, use an empty image alternative.
-
-See [design tokens](03-DESIGN-SYSTEM.md) and [asset provenance](ASSET-REGISTER.md).
+The navigation and footer use native picture sources with dimensions so the browser selects the appropriate original SVG before hydration. Each link has a single accessible label. See the [design system](03-DESIGN-SYSTEM.md) for colour and typography and the [asset register](ASSET-REGISTER.md) for icons.

@@ -2,6 +2,12 @@
 
 The pull request workflow captures all 14 published routes and the 404 page at 390, 768, 1280 and 1440 px. Additional home captures cover 320, 360, 375, 414, 430, 844 landscape, 1024, 1366 and 1920 px. The review includes both entire pages and individual viewports.
 
+## PR #7
+
+Compare the [previous site](https://github.com/COHDEI/cohdei-website/actions/runs/52071158063) with the [first purple and kraft capture](https://github.com/COHDEI/cohdei-website/actions/runs/52100001917). The preview and detail sheets cover all 14 routes and the 404, six photographic chapters, both menu states, the submenu, emblem interaction, reduced motion, globe fallback, sharing image and eight artwork variants. The 320 px opening left too little of the farmer visible, and the 844 × 390 capture placed the actions below the fold. The desktop footer also dominated shorter reading pages.
+
+The next revision tightens short-screen spacing, brings both landscape actions up, moves the globe over the lower photo corner, and places the footer logo alongside the links at wide sizes. See the [current checks](https://github.com/COHDEI/cohdei-website/pull/7/checks) for the final capture.
+
 ## Review record for PR #6
 
 The [first rendered version](https://github.com/COHDEI/cohdei-website/actions/runs/52062888428) showed the approved lockups and icon artwork, the six illustrations and the interactive emblem. Compared with [PR #5](https://github.com/COHDEI/cohdei-website/actions/runs/51756320541), the desktop headline cleared the farmer’s face and the live globe showed Africa without the previous blocky cloud cover.
@@ -14,11 +20,11 @@ The [revised capture](https://github.com/COHDEI/cohdei-website/actions/runs/5206
 
 The [first photo review](https://github.com/COHDEI/cohdei-website/actions/runs/52068237178) shows the six new photographs on mobile and desktop. It also exposed an old row of chapter buttons above the new thumbnails. The correction removes the duplicate controls and positions the thumbnails above the photograph on phones so changing the length of a caption cannot move the targets. The full-page sheets show the four revised focus pages, the new invitation and the footer name below the logo.
 
-Review the [latest PR checks](https://github.com/COHDEI/cohdei-website/pull/6/checks) for the corrected build. The browser suite checks six distinct decoded photographs at 320 px and the full name at the end of the footer.
+The browser suite checks six distinct decoded photographs at 320 px and the full name at the end of the footer.
 
 ## Artifacts
 
-- `review-preview` contains phone and desktop viewport and full-page sheets plus the social preview.
+- `review-preview` contains phone and desktop viewport and full-page sheets plus the social preview and artwork on white and purple.
 - `review-details` contains other viewport sizes and interactive states.
 - `full-visual-review` contains the original captures and desktop and mobile recordings.
 

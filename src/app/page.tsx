@@ -84,9 +84,7 @@ export default async function HomePage() {
             <PrimaryAction href={involved.volunteer.href} tone="solid">
               {involved.volunteer.title}
             </PrimaryAction>
-            <TextLink href={involved.partner.href}>
-              {involved.partner.title}
-            </TextLink>
+            <TextLink href={involved.partner.href}>{involved.partner.title}</TextLink>
           </div>
         </Reveal>
       </section>

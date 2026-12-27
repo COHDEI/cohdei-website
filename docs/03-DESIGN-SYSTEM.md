@@ -2,7 +2,21 @@
 
 ## Colour and typography
 
-`src/styles/tokens.css` defines Community Blue `#1058C8`, Animal and Earth Brown `#B65321`, Plant Green `#008352`, Water Teal `#037D9C`, Institutional Navy `#072954` and White `#FFFFFF`. Blue identifies actions. Use navy for structure and white for space. Use the other hues for meaningful distinctions in the story and focus areas.
+White space, photography and typography separate most sections. The target balance is about 80% white, 15% purple and 5% kraft outside photographs. Use the semantic variables in [tokens.css](../src/styles/tokens.css) across CSS and Tailwind.
+
+| Purpose | Colour |
+| --- | --- |
+| Page, navigation, menu, text on primary actions | White `#FFFFFF` |
+| Headings, links, actions, focus and footer | Deep purple `#492165` |
+| Hover and pressed actions | `#36184C`, `#2A113C` |
+| Emblem cross and small graphic accents | Kraft `#BB834C` |
+| Small brown text | `#805126` |
+| Body and secondary text | `#302636`, `#5F5468` |
+| Occasional lilac and sand surfaces | `#F8F5FA`, `#FCF8F3` |
+| Selection and divider | `#EDE5F2`, `#E8E0EB` |
+| Control boundaries | `#876F90` |
+
+Keep ordinary white text on deep purple. Use dark brown for text on white. Keep Earth textures and photography in natural colour.
 
 Montserrat sets headlines. Inter sets text and controls. Both use Next font self-hosting. The logo has its own outlined type. Headings use balanced wrapping and a fluid scale. Keep descriptions short and give the next action a specific label.
 

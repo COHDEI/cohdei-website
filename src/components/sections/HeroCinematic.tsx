@@ -31,13 +31,15 @@ export function HeroCinematic({ hero }: { hero: Hero }) {
           <PrimaryAction href={hero.primary.href} tone="solid">
             {hero.primary.label}
           </PrimaryAction>
-          <TextLink href={hero.secondary.href}>
-            {hero.secondary.label}
-          </TextLink>
+          <TextLink href={hero.secondary.href}>{hero.secondary.label}</TextLink>
         </div>
       </div>
       <div className="hero-photo media-frame">
-        <SiteImage image={hero.image} priority sizes="(max-width: 767px) 90vw, (min-width: 1550px) 725px, 47vw" />
+        <SiteImage
+          image={hero.image}
+          priority
+          sizes="(max-width: 767px) 90vw, (min-width: 1550px) 725px, 47vw"
+        />
       </div>
     </section>
   );

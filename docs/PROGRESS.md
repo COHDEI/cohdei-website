@@ -2,6 +2,16 @@
 
 ## 27 December 2026
 
+- Integrated the new COHDEI-Brand SVG pairs and supplied icons. The homepage opens on white with a large natural photograph and a purple headline. Header and footer artwork respond to available space.
+- Updated interiors, focus indicators, the six photographic chapters and the Earth fallback. The production build checks the artwork and creates a new social preview.
+- Added checks for logo selection, focus, text contrast, reflow, menu targets and 404 keyboard recovery. See [PR #7](https://github.com/COHDEI/cohdei-website/pull/7/checks) and the [visual review](20-VISUAL-REVIEW.md).
+
+### Navigation and giving
+- Added a numbered mobile menu and staggered reveals. The page observer runs once per route and readers who request reduced motion skip the effects.
+- Added the homepage giving section, links and `/donate/` page with optional public contact and giving settings. Removed the separate accessibility route, kept accessibility testing and condensed the privacy notice.
+
+### Photography revision
+
 - Replaced the chapter illustrations with six licensed photographs and added thumbnail navigation and a previous button. Added photographic context to all four focus pages and removed the old SVG scenes.
 - Rebuilt the homepage below the story, grouped the footer links and placed Community One Health Development Empowerment Initiative beneath the logo at the bottom. Added a small-phone browser case for image decoding, chapter navigation and the footer.
 

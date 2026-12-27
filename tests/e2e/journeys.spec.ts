@@ -264,8 +264,8 @@ for (const width of [320, 390, 768, 1024, 1280, 1440]) {
     const position = await logo.boundingBox();
     const expectedWidth =
       width >= 1024
-        ? Math.min(212, Math.max(184, width * 0.155))
-        : Math.min(168, Math.max(136, width * 0.39));
+        ? Math.min(224, Math.max(192, width * 0.165))
+        : Math.min(180, Math.max(144, width * 0.42));
     expect(position?.width).toBeCloseTo(expectedWidth, 1);
     expect((await header.boundingBox())?.height).toBe(width >= 1024 ? 80 : 72);
     const frame = await page.locator(".hero-photo").boundingBox();

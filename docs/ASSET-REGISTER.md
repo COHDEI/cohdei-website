@@ -6,6 +6,7 @@ Public pages do not display image sources. This register is internal.
 
 - COHDEI supplied the original purple, kraft and white artwork. The published [package](../public/brand/COHDEI-Brand/) contains the eight regular and reverse SVGs in `Web/`, the SVG and seven-size ICO favicons, the opaque 180 × 180 Apple icon and `PNG/COHDEI-Favicon.png` at 128 × 128. All are delivered byte-for-byte. The code and reference materials remain outside the GitHub build.
 - CI copies `Web/favicon.ico` to the root and renders the 1200 × 630 `/brand/social.png` from the regular Header logo, Montserrat and the registered farmer and cattle photograph.
+- The homepage slideshow reuses the registered farmer and cattle photograph, Kaduna outreach, community portrait and rural visit. The photographs illustrate context and do not establish COHDEI involvement.
 - The donation page uses the registered Kaduna checkup photograph. The homepage invitation uses Kaduna outreach and classroom photographs.
 - Montserrat and Inter are served through Next font. The build also uses the [Google Fonts Montserrat variable TTF](https://github.com/google/fonts/tree/main/ofl/montserrat) for the social headline. Its SIL Open Font License is in `scripts/fonts/OFL.txt`.
 - The One Health story uses the existing river and farmland, forest river, tea harvest, cattle, checkup and rural visit photographs below. The four focus pages also use photographs for context. The previous cartoon scenes have been removed. The people shown are illustrative and have no stated affiliation with COHDEI.

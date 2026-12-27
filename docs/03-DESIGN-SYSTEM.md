@@ -6,8 +6,8 @@ White space, photography and typography separate most sections. The target balan
 
 | Purpose                                         | Colour                |
 | ----------------------------------------------- | --------------------- |
-| Page, navigation, menu, text on primary actions | White `#FFFFFF`       |
-| Headings, links, actions, focus and footer      | Deep purple `#492165` |
+| Page, header, text on actions and mobile menu   | White `#FFFFFF`       |
+| Headings, links, actions, focus, menu, footer   | Deep purple `#492165` |
 | Hover and pressed actions                       | `#36184C`, `#2A113C`  |
 | Emblem cross and small graphic accents          | Kraft `#BB834C`       |
 | Small brown text                                | `#805126`             |

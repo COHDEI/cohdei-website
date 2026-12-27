@@ -2,9 +2,9 @@
 
 ## 2026-12-27
 
-- Applied the approved deep purple and kraft identity across all 14 routes, navigation, menu, story, interactive controls and error pages. Set the homepage copy over a full-width photograph with a warm sand and kraft tint. Redesigned the purple footer and removed text underlines across pages and navigation.
+- Applied the approved deep purple and kraft identity across all 14 routes, navigation, menu, story, interactive controls and error pages. Set the homepage copy over four rotating community photographs with a warm sand and kraft tint. Removed the slideshow controls and kept automatic rotation with a static reduced-motion fallback. Redesigned the purple footer and removed text underlines across pages and navigation.
 - Supplied original responsive logos, a new sharing image, icon metadata and build checks for the original artwork and the central cross.
-- Reduced the navigation logo and added icon-only controls, a numbered mobile menu and staggered text and photography reveals with reduced-motion support.
+- Reduced the navigation logo and added transparent icon-only controls, a purple mobile menu with unnumbered white links and staggered text and photography reveals with reduced-motion support.
 - Added the public Donate page, homepage invitation and links throughout navigation. Online giving requires a verified external URL.
 - Shortened the privacy notice and removed the separate Accessibility page from the site, navigation and sitemap.
 

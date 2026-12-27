@@ -24,58 +24,36 @@ async function expectPhoto(section: Locator, index: number, timeout = 5000) {
   }
 }
 
-test("the hero advances and pauses on manual navigation", async ({ page }) => {
+async function expectUnobstructedHero(section: Locator) {
+  await expect(section.getByRole("button")).toHaveCount(0);
+  const trackers = section.locator('progress, [role="progressbar"], [role="tablist"]');
+  await expect(trackers).toHaveCount(0);
+  await expect(section.getByRole("link")).toHaveCount(2);
+}
+
+test("the hero rotates automatically without controls or trackers", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
   const section = page.locator(".home-hero");
-  const pause = section.getByRole("button", { name: "Pause slideshow" });
-  const play = section.getByRole("button", { name: "Play slideshow" });
-  await expect(pause).toBeVisible();
+  await expectUnobstructedHero(section);
+  expect(new Set(hero.slides.map((slide) => slide.src)).size).toBe(4);
   await expectPhoto(section, 0);
   await expectPhoto(section, 1, 13000);
-  await pause.click();
-  await expect(play).toBeVisible();
-  await play.click();
-  await expect(pause).toBeVisible();
-  await section.getByRole("button", { name: "Next photo" }).click();
-  await expectPhoto(section, 2);
-  await expect(play).toBeVisible();
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(8500);
+  await expectPhoto(section, 1);
+  await expectUnobstructedHero(section);
 });
 
-test.describe("touch slideshow with reduced motion", () => {
-  test.use({
-    viewport: { width: 390, height: 844 },
-    hasTouch: true,
-    isMobile: true,
-    reducedMotion: "reduce",
-  });
-
-  test("starts paused and wraps both ways without changing the hero copy", async ({ page }) => {
-    await page.goto("/");
-    const section = page.locator(".home-hero");
-    const play = section.getByRole("button", { name: "Play slideshow" });
-    const previous = section.getByRole("button", { name: "Previous photo" });
-    const next = section.getByRole("button", { name: "Next photo" });
-    await expect(play).toBeVisible();
-    await expect(section.getByRole("button")).toHaveCount(3);
-    const trackers = section.locator('progress, [role="progressbar"], [role="tablist"]');
-    await expect(trackers).toHaveCount(0);
-    for (const control of [play, previous, next]) {
-      const size = await control.boundingBox();
-      expect(size?.height).toBeGreaterThanOrEqual(44);
-      expect(size?.width).toBeGreaterThanOrEqual(44);
-    }
-
-    const sources = new Set(hero.slides.map((slide) => slide.src));
-    expect(sources.size).toBeGreaterThanOrEqual(3);
-    await expectPhoto(section, 0);
-    await previous.tap();
-    await expectPhoto(section, -1);
-    for (let index = 0; index < hero.slides.length; index++) {
-      await next.tap();
-      await expectPhoto(section, index);
-      await expect(play).toBeVisible();
-      await expectPageFits(page);
-    }
-  });
+test("reduced motion keeps one static photograph on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const section = page.locator(".home-hero");
+  await expectPhoto(section, 0);
+  await expectUnobstructedHero(section);
+  await page.waitForTimeout(8500);
+  await expectPhoto(section, 0);
+  await expect(section.locator(".hero-photo img")).toHaveCount(1);
+  await expectPageFits(page);
 });

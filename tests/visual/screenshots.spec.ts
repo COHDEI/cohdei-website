@@ -73,11 +73,10 @@ for (const { width, height, name } of matrix.slice(0, 2)) {
     await page.setViewportSize({ width, height });
     await page.goto("/");
     const hero = page.locator(".home-hero");
-    await hero.getByRole("button", { name: "Pause slideshow" }).click();
+    await expect(hero.getByRole("button")).toHaveCount(0);
     for (const id of ["outreach", "community", "visit"]) {
-      await hero.getByRole("button", { name: "Next photo" }).click();
       const slide = hero.locator(`[data-scene="${id}"][data-active="true"]`);
-      await expect(slide).toHaveCSS("opacity", "1");
+      await expect(slide).toHaveCSS("opacity", "1", { timeout: 14000 });
       await capture(page, `details/${name}-slides/${id}`);
     }
   });
@@ -123,6 +122,8 @@ for (const { width, height, name } of matrix.slice(0, 2)) {
       await capture(page, `${folder}/menu-opening`);
       await page.waitForTimeout(760);
       await capture(page, `${folder}/menu`);
+      await page.locator(".mobile-nav summary").hover();
+      await capture(page, `${folder}/work-hover`);
     }
     await page.locator('summary[aria-label="Show Our work links"]:visible').click();
     await page.waitForTimeout(500);

@@ -75,6 +75,8 @@
   width: 44px;
   height: 44px;
   list-style: none;
+}
+.wide-nav summary {
   border-radius: var(--radius-md);
 }
 .nav-group summary::-webkit-details-marker {
@@ -241,11 +243,19 @@ body:has(.mobile-menu[open]) {
   position: absolute;
   right: 0;
   top: max(0px, 0.725em - 22px);
+  background: transparent;
   color: var(--color-on-inverse);
+  -webkit-tap-highlight-color: transparent;
+}
+.mobile-nav summary:focus-visible {
+  outline-offset: -4px;
+  border-radius: var(--radius-sm);
+  box-shadow: none;
 }
 .mobile-nav summary svg {
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
+  stroke-width: 2.25;
 }
 .mobile-nav .sub-links,
 .menu-extras {

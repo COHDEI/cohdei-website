@@ -342,3 +342,30 @@ test("mobile navigation respects reduced motion and reaches Donate", async ({ pa
   await expect(trigger).toHaveAttribute("aria-expanded", "false");
   await expect(page.locator(".site-header")).toHaveCSS("background-color", "rgb(255, 255, 255)");
 });
+
+test("Our work keeps a white arrow on the purple mobile menu", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Open menu" }).click();
+  const toggle = page.locator(".mobile-nav summary");
+  const arrow = toggle.locator("svg");
+  async function expectClearArrow() {
+    await expect(toggle).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    await expect(arrow).toHaveCSS("stroke", "rgb(255, 255, 255)");
+    await expect(arrow).toBeVisible();
+  }
+  await toggle.hover();
+  await expectClearArrow();
+  await page.mouse.down();
+  await expectClearArrow();
+  await page.mouse.up();
+  await expect(page.locator(".mobile-nav details")).toHaveAttribute("open", "");
+  await expectClearArrow();
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Shift+Tab");
+  await expect(toggle).toBeFocused();
+  await expect(toggle).toHaveCSS("outline-style", "solid");
+  await expectClearArrow();
+  await page.keyboard.press("Escape");
+  await expect(toggle).toBeFocused();
+});

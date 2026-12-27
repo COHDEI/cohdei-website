@@ -40,7 +40,9 @@ export function EmblemExplorer({ topics }: { topics: Topics }) {
               <section data-topic={id} id={`explain-${id}`}>
                 <h2 className="display-sub">{title}</h2>
                 <p className="body-lg mt-4 max-w-prose text-[var(--color-slate)]">{body}</p>
-                <TextLink href={href} className="mt-3">{link}</TextLink>
+                <TextLink href={href} className="mt-3">
+                  {link}
+                </TextLink>
               </section>
             </Fragment>
           ))}

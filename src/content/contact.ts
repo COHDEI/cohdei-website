@@ -8,14 +8,15 @@ export function getContactContent() {
     intro: "Ask about community health, volunteering or working together as an organisation.",
     contact,
     image: {
-      src: "/images/hero/hero-community-portrait.jpg",
-      alt: "A young man surrounded by children in a village street",
+      src: "/images/health/kaduna-checkup.jpg",
+      alt: "A woman in a red headscarf having her blood pressure checked",
       width: 2400,
-      height: 3000,
+      height: 1875,
     },
     participation: {
       title: "Where could you help?",
-      intro: "You may know a community well, have time to volunteer or represent an organisation. Explore the ways you could contribute to One Health.",
+      intro:
+        "You may know a community well, have time to volunteer or represent an organisation. Explore the ways you could contribute to One Health.",
       image: {
         src: "/images/editorial/woman-harvesting-tea-taraba.jpg",
         alt: "A woman gathering tea leaves in a green field",
@@ -25,7 +26,8 @@ export function getContactContent() {
     },
     volunteer: {
       title: "Volunteer with COHDEI",
-      intro: "Local knowledge, professional skills and time all matter. We’re building a network of people who want to help rural communities shape their own health priorities.",
+      intro:
+        "Local knowledge, professional skills and time all matter. We want to bring together people who can help rural communities shape their own health priorities.",
       image: {
         src: "/images/health/kaduna-outreach.jpg",
         alt: "A health worker checking an older man’s blood pressure",
@@ -53,7 +55,8 @@ export function getContactContent() {
     },
     partnership: {
       title: "Partner with COHDEI",
-      intro: "Our starting point for a partnership is a local priority. What could we do together that a community could continue on its own?",
+      intro:
+        "Our starting point for a partnership is a local priority. What could we do together that a community could continue on its own?",
       image: {
         src: "/images/health/healthcare-rural-visit.jpg",
         alt: "Health workers meeting women and children outside a mud-brick home",

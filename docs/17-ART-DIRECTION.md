@@ -1,45 +1,13 @@
 # Art direction
 
-## Creative concept
+The story starts with a farmer holding produce and cattle in the same field. The next question follows one water supply through a household, a farm and a clinic. From that example the visitor can step through six connected scenes and explore the four published areas of work.
 
-One Connected World. People, animals and the environment share one living system. The site should feel like a carefully directed documentary: photography first, then understanding, then an invitation to take part.
+Use the [Care Final artwork](02-BRAND-IDENTITY.md) and [design system](03-DESIGN-SYSTEM.md). Keep the farmer’s face, hands and cattle visible. Give the logo an opaque surface. Keep editorial photography separate from evidence of organisational activity.
 
-## Emotional direction
+## Reference study
 
-Calm, serious, humane and geographically grounded. Confidence without claimed achievements.
+The December 2026 review covered [UNICEF](https://www.unicef.org/), [WHO](https://www.who.int/), [WWF](https://www.worldwildlife.org/), [WaterAid](https://www.wateraid.org/), [Save the Children](https://www.savethechildren.net/), [IRC](https://www.rescue.org/), [Gates Foundation](https://www.gatesfoundation.org/), [charity: water](https://www.charitywater.org/), [One Health Commission](https://www.onehealthcommission.org/), [PATH](https://www.path.org/), [Global Health Corps](https://ghcorps.org/), [The Nature Conservancy](https://www.nature.org/) and [Partners In Health](https://www.pih.org/).
 
-## Composition
+WaterAid’s photography ties the issue to a daily task. Partners In Health places a diagram near its explanation of purpose. UNICEF pairs concise headlines with a specific next action. For COHDEI those principles led to the shared water example, the illustrated chapters and the direct participation links.
 
-Full-bleed photography, large type, and dark midnight passages for the Earth. Avoid repeated split rows and dashboard cards. Each homepage section has its own structure.
-
-## Typography
-
-Manrope for interface and headlines. Instrument Serif for one emphasised phrase. Tight tracking, balanced wrapping, British English.
-
-## Photography
-
-Respectful documentary images of community life, care, livestock, water and land. Crops protect faces. Illustrative images are never labelled as COHDEI field records.
-
-## Colour
-
-Midnight `#04152D`, deep navy `#062754`, institutional blue `#0649C9`, primary `#125CDE`, atmospheric `#70C6FF`, ice `#F0F7FF`, paper `#FAFBFD`, ink `#101B2D`, warm accent `#EFAE52`.
-
-## Logo
-
-Selected concept: Three Pillars. A type-led COHDEI wordmark sits beside three blue pillars on one shared baseline, with "People / Animals / Environment" beneath it. The signature states the organization's One Health scope directly. The earlier crescent, Community Emblem and Confluence concepts are retired. The identity remains subject to organisational approval.
-
-## Motion
-
-Cinematic but short. Hero zoom-out, masked headline lines, image clip reveals, and scroll-linked Earth camera movement. Reduced motion shows the same content immediately.
-
-## Earth
-
-A geographically accurate globe with atmosphere, clouds and directional light. Africa is the opening focal point. No fictional markers.
-
-## Mobile
-
-Dedicated hero crop, stacked Earth narrative, native scrolling, and a full-screen menu with staggered type.
-
-## References and lessons
-
-Humanitarian and editorial sites such as WHO, UNICEF, charity: water and WRI show that credibility comes from photography, restraint and clear language. Award sites show the value of one signature interaction. COHDEI takes the documentary seriousness and one signature Earth, without copying layouts or brand assets.
+[The Pudding](https://pudding.cool/), [Awwwards storytelling examples](https://www.awwwards.com/websites/storytelling/) and [Global Nature Watch](https://www.globalforestwatch.org/) informed the decision to give the reader direct control over visual explanations. No reference artwork was incorporated.

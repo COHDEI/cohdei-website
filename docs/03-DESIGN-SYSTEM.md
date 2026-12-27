@@ -1,21 +1,13 @@
 # Design system
 
-## Colour
+## Colour and typography
 
-Midnight `#04152D`, Deep Navy `#062754`, Institutional Blue `#0649C9`, Primary Blue `#125CDE`, Interactive `#277BFF`, Atmospheric `#70C6FF`, Glacier `#DCEEFF`, Ice `#F0F7FF`, Paper `#FAFBFD`, Ink `#101B2D`, Secondary `#4C5D72`, Warm Accent `#EFAE52`.
+`src/styles/tokens.css` defines Community Blue `#1058C8`, Animal and Earth Brown `#B65321`, Plant Green `#008352`, Water Teal `#037D9C`, Institutional Navy `#072954` and White `#FFFFFF`. Blue identifies actions. Use navy for structure and white for space. Use the other hues for meaningful distinctions in the story and focus areas.
 
-## Type
-
-Manrope for interface and headlines. Instrument Serif for selective emphasis.
+Montserrat sets headlines. Inter sets text and controls. Both use Next font self-hosting. The logo has its own outlined type. Headings use balanced wrapping and a fluid scale. Keep descriptions short and give the next action a specific label.
 
 ## Layout
 
-Photography-led editorial compositions, generous spacing, no decorative borders, no dashboard cards.
+Use the shared page width and responsive gutters. Follow a photographic opening with editorial text, a change of scale and a clear action. Rounded control and photograph corners come from the shared radius tokens. Links and primary controls have at least 44 px of vertical space. Focus states must remain distinct on white, colour and photography.
 
-## Radius
-
-Buttons and controls use a restrained radius. Photography stays architectural.
-
-## Photography
-
-Documentary images illustrate context. They are not presented as COHDEI field records. Public pages do not display image source credits.
+Photographs illustrate context. Never attribute a pictured event or outcome to COHDEI without evidence. See [the asset register](ASSET-REGISTER.md).

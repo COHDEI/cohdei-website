@@ -2,7 +2,10 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { SiteImage } from "@/components/media/SiteImage";
 import { Reveal } from "@/components/motion/Reveal";
-import type { FocusArea } from "@/content/types/content";
+import { homepageContent } from "@/content/homepage";
+import type { FocusArea, ImageAsset } from "@/content/types/content";
+
+const photos: Partial<Record<FocusArea["slug"], ImageAsset>> = homepageContent.focusPhotos;
 
 export function FocusAreasInteractive({ areas }: { areas: FocusArea[] }) {
   if (!areas.length) return null;
@@ -27,7 +30,11 @@ export function FocusAreasInteractive({ areas }: { areas: FocusArea[] }) {
             className="focus-entry"
           >
             <div className="focus-photo media-frame">
-              <SiteImage image={area.image} sizes="(max-width: 760px) 90vw, 46vw" />
+              <SiteImage
+                image={photos[area.slug] ?? area.image}
+                sizes="(max-width: 912px) 90vw, 46vw"
+                defer
+              />
             </div>
             <div className="focus-note">
               <span className="label" aria-hidden>

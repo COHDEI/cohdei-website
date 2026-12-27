@@ -18,7 +18,6 @@ import {
   type Group,
   type Texture,
 } from "three";
-import { EarthFallback } from "@/components/three/EarthFallback";
 import { useControlledDpr } from "@/hooks/useControlledDpr";
 
 // SphereGeometry places the prime meridian on +X. Centre 16° E toward +Z.
@@ -577,7 +576,7 @@ export default function EarthScene({
     };
   }, [active, anisotropy, colorLevel, ready, useTwoK]);
 
-  if (failed || !maps) return <EarthFallback />;
+  if (failed || !maps) return null;
 
   const showScene = ready && !lost;
   const loadState = colorLevel === "4k" || useTwoK ? "complete" : "preview";
@@ -586,13 +585,12 @@ export default function EarthScene({
   return (
     <div
       className="relative h-full w-full"
-      data-earth={showScene ? "webgl" : "fallback"}
+      data-earth={showScene ? "webgl" : "pending"}
       data-earth-load={showScene ? loadState : "pending"}
       data-earth-render={rendering ? "active" : "paused"}
       data-earth-dpr={dpr}
       data-earth-segments={quality.earthSegments}
     >
-      {!showScene ? <EarthFallback /> : null}
       <div
         className={showScene ? "h-full w-full" : "pointer-events-none absolute inset-0 opacity-0"}
       >

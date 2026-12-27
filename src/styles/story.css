@@ -82,6 +82,10 @@
   height: 100%;
 }
 
+.health-world:has([data-earth="webgl"]) .earth-fallback {
+  visibility: hidden;
+}
+
 .health-copy {
   grid-area: caption;
   max-width: 36rem;

@@ -154,5 +154,9 @@ if (existsSync(`${outDir}/source-night.jpg`)) {
 }
 
 await renderFallback(`${outDir}/earth-color-2k.jpg`, `${outDir}/earth-fallback.jpg`);
+await sharp(`${outDir}/earth-fallback.jpg`)
+  .resize(520)
+  .jpeg({ quality: 80 })
+  .toFile(`${outDir}/earth-small.jpg`);
 
 console.log("Earth textures prepared.");

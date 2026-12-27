@@ -7,7 +7,6 @@ import { Logo } from "@/components/brand/Logo";
 import { TextLink } from "@/components/buttons/TextLink";
 import { ErrorBoundary } from "@/components/layout/ErrorBoundary";
 import { HealthLandscape } from "@/components/sections/HealthLandscape";
-import { EarthErrorBoundary } from "@/components/three/EarthErrorBoundary";
 import { EarthFallback } from "@/components/three/EarthFallback";
 import { healthChapters } from "@/content/one-health";
 import { useIsMobile } from "@/hooks/useIsMobile";
@@ -20,7 +19,7 @@ import "@/styles/story.css";
 
 const EarthScene = dynamic(() => import("@/components/three/EarthScene"), {
   ssr: false,
-  loading: () => <EarthFallback />,
+  loading: () => null,
 });
 
 type StoryProps = { detail?: boolean };
@@ -51,9 +50,9 @@ function World({ active }: { active: boolean }) {
   }, [active, capabilities.supported]);
 
   return (
-    <div ref={frame} className="h-full w-full">
+    <div ref={frame} className="absolute inset-0">
       {capabilities.supported ? (
-        <EarthErrorBoundary resetKey={capabilities.maxTextureSize}>
+        <ErrorBoundary fallback={null} resetKey={capabilities.maxTextureSize}>
           <EarthScene
             progressRef={progressRef}
             mobile={mobile}
@@ -61,10 +60,8 @@ function World({ active }: { active: boolean }) {
             maxTextureSize={capabilities.maxTextureSize}
             maxAnisotropy={capabilities.maxAnisotropy}
           />
-        </EarthErrorBoundary>
-      ) : (
-        <EarthFallback />
-      )}
+        </ErrorBoundary>
+      ) : null}
     </div>
   );
 }
@@ -100,6 +97,16 @@ function Chapters({ detail }: StoryProps) {
   const chapter = healthChapters[stage] ?? healthChapters[0];
   const next = healthChapters[stage + 1];
   const world = chapter.id === "world";
+  const [started, setStarted] = useState(false);
+
+  useEffect(() => {
+    if (started || reduced || !near || !world || !pageVisible) return;
+    const touch = window.matchMedia("(pointer: coarse)").matches;
+    if (touch && !visible) return;
+    // Skip GPU initialisation when a reader swipes past or selects another chapter.
+    const timer = window.setTimeout(() => setStarted(true), touch ? 500 : 80);
+    return () => window.clearTimeout(timer);
+  }, [near, pageVisible, reduced, started, visible, world]);
 
   const move = (event: KeyboardEvent<HTMLDivElement>) => {
     const last = healthChapters.length - 1;
@@ -155,11 +162,10 @@ function Chapters({ detail }: StoryProps) {
         >
           <div ref={panel} className="health-art" aria-hidden="true">
             <div className="health-world" data-active={world}>
-              {near && !reduced ? (
+              <EarthFallback />
+              {started && !reduced ? (
                 <World active={world && visible && pageVisible} />
-              ) : (
-                <EarthFallback />
-              )}
+              ) : null}
             </div>
             {chapter.id === "together" ? (
               <div className="health-finale">

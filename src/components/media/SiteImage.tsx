@@ -1,14 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { photoPath, photoWidths } from "@/config/photos";
 import type { ImageAsset } from "@/content/types/content";
+import { useNearViewport } from "@/hooks/useNearViewport";
 import { cn } from "@/lib/utilities/cn";
 
 type SiteImageProps = {
   image: ImageAsset;
   className?: string;
   priority?: boolean;
+  defer?: boolean;
   sizes?: string;
 };
 
@@ -33,11 +35,11 @@ function Picture({
 
   return (
     <picture className="absolute inset-0 block">
-      {state === "responsive" && image.mobileSrc && (
+      {state === "responsive" && (image.mobileSrc || priority) && (
         <source
-          media="(max-width: 767px)"
+          media={image.mobileSrc ? "(max-width: 767px)" : "(max-width: 480px)"}
           type="image/webp"
-          srcSet={srcSet(image.mobileSrc, image.width)}
+          srcSet={srcSet(image.mobileSrc ?? image.src, Math.min(768, image.width))}
           sizes="100vw"
         />
       )}
@@ -60,6 +62,23 @@ function Picture({
   );
 }
 
+function DeferredPicture(props: SiteImageProps) {
+  const frame = useRef<HTMLSpanElement>(null);
+  const near = useNearViewport(frame);
+  return (
+    <span ref={frame} className="absolute inset-0">
+      {near ? (
+        <Picture {...props} />
+      ) : (
+        <noscript>
+          <Picture {...props} />
+        </noscript>
+      )}
+    </span>
+  );
+}
+
 export function SiteImage(props: SiteImageProps) {
-  return <Picture key={props.image.src} {...props} />;
+  const Frame = props.defer ? DeferredPicture : Picture;
+  return <Frame key={props.image.src} {...props} />;
 }

@@ -3,7 +3,7 @@ export const homepageContent = {
     eyebrow: "One Health in rural communities",
     title: "Health begins with connection.",
     support:
-      "COHDEI is an emerging NGO bringing human and animal health, clean water and sustainable farming together for underserved communities.",
+      "COHDEI is an emerging NGO focused on people, livestock, safe water and sustainable farming in underserved communities.",
     primary: { label: "Explore our work", href: "/our-work/" },
     secondary: { label: "Get involved", href: "/get-involved/" },
     image: {
@@ -15,7 +15,7 @@ export const homepageContent = {
   },
   challenge: {
     title: "What happens when a village loses its water supply?",
-    body: "A family has further to walk for drinking water. A farmer has less for crops and cattle. Handwashing becomes harder at home and at the clinic.",
+    body: "A family may walk further for drinking water. A farmer has less for crops and cattle. Handwashing becomes harder at home and at the clinic.",
     conclusion: "One Health brings these concerns into the same conversation.",
     image: {
       src: "/images/community/aerial-village-kaduna.jpg",
@@ -28,6 +28,20 @@ export const homepageContent = {
       alt: "A child drinking water from a village hand pump",
       width: 2400,
       height: 1600,
+    },
+  },
+  focusPhotos: {
+    "animal-health": {
+      src: "/images/animals/livestock-market-lagos.jpg",
+      alt: "A man standing among goats at a livestock market",
+      width: 2400,
+      height: 1600,
+    },
+    "environmental-health": {
+      src: "/images/editorial/woman-harvesting-grains.jpg",
+      alt: "A woman pouring grain from a basin onto a drying yard",
+      width: 2400,
+      height: 3600,
     },
   },
   approach: {

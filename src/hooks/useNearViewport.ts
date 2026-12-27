@@ -10,7 +10,10 @@ export function useNearViewport(ref: RefObject<Element | null>, rootMargin = "48
     if (!node) return;
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries[0]?.isIntersecting) setNear(true);
+        if (entries[0]?.isIntersecting) {
+          setNear(true);
+          observer.disconnect();
+        }
       },
       { rootMargin },
     );

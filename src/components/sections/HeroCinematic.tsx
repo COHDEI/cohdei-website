@@ -8,7 +8,7 @@ export function HeroCinematic({ hero }: { hero: Hero }) {
   return (
     <section className="home-hero" data-section="hero" aria-labelledby="home-title">
       <div className="hero-photo">
-        <SiteImage image={hero.image} priority sizes="(max-width: 760px) 115vw, 78vw" />
+        <SiteImage image={hero.image} priority sizes="(max-width: 767px) 100vw, 78vw" />
       </div>
       <div className="site-wrap hero-copy">
         <p className="label">{hero.eyebrow}</p>

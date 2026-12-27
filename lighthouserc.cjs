@@ -9,7 +9,7 @@ module.exports = {
         "http://127.0.0.1:4173/one-health/",
         "http://127.0.0.1:4173/contact/",
       ],
-      numberOfRuns: 1,
+      numberOfRuns: 3,
     },
     assert: {
       assertions: {

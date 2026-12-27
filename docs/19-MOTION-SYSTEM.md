@@ -1,9 +1,7 @@
 # Motion system
 
-The homepage hero uses a GSAP timeline: photographic zoom-out, masked headline lines, supporting copy, actions and a restrained scroll cue. Scroll then separates photography and type.
+The shared motion variables live in `src/styles/tokens.css`. Use 200 ms for controls, 320 ms for navigation, 650 ms for editorial copy and 900 ms for image reveals. CSS animates visible content on entry. A failed observer must leave the text readable.
 
-Section text and images reveal on entry. The approach path draws with scroll. The Earth camera is scroll-linked on desktop. Page changes use a short midnight curtain after the first load.
+The homepage uses a short photographic entrance and underline, an illustrated story and an approach path drawn as its section enters. The native mobile dialog animates into view and closes immediately on dismissal. No splash screen or mandatory wait precedes navigation.
 
-Lenis is used on desktop pointer devices and disabled for reduced motion and coarse pointers.
-
-Reduced-motion visitors see content immediately and receive the static Earth fallback.
+See [chapter controls](07-MOTION-AND-INTERACTIONS.md) and [Earth lifecycle](18-EARTH-VISUALISATION.md) for reduced motion, resource management and fallbacks.

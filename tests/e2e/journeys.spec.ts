@@ -49,7 +49,10 @@ test("desktop keyboard navigation and primary action", async ({ page }) => {
   await menu.press("Enter");
   await submenu.press("Enter");
   await expect(page).toHaveURL(/\/our-work\/environmental-health\/?$/);
-  await page.locator("header").getByRole("link", { name: /cohdei home/i }).click();
+  await page
+    .locator("header")
+    .getByRole("link", { name: /cohdei home/i })
+    .click();
   await page.locator('[data-section="hero"] a[href="/our-work/"]').click();
   await expect(page).toHaveURL(/\/our-work\/?$/);
 });
@@ -57,9 +60,11 @@ test("desktop keyboard navigation and primary action", async ({ page }) => {
 test("scroll draws the path through the approach", async ({ page }) => {
   await page.goto("/");
   const approach = page.locator('[data-section="approach"]');
-  const offset = () => approach.locator("ol path").first().evaluate(
-    (path) => Number.parseFloat(getComputedStyle(path).strokeDashoffset),
-  );
+  const offset = () =>
+    approach
+      .locator("ol path")
+      .first()
+      .evaluate((path) => Number.parseFloat(getComputedStyle(path).strokeDashoffset));
   await approach.evaluate((section) => {
     const y = window.scrollY + section.getBoundingClientRect().top;
     window.scrollTo(0, y - window.innerHeight * 0.9);
@@ -100,7 +105,10 @@ test("all six chapters are operable with a keyboard and without motion", async (
     await page.keyboard.press("ArrowRight");
     await expect(tabs.nth(i)).toBeFocused();
     await expect(tabs.nth(i)).toHaveAttribute("aria-selected", "true");
-    await expect(page.locator('[data-section="one-health"]')).toHaveAttribute("data-earth-stage", String(i));
+    await expect(page.locator('[data-section="one-health"]')).toHaveAttribute(
+      "data-earth-stage",
+      String(i),
+    );
     await expect(page.locator("#one-health-heading")).toBeVisible();
   }
   await expect(page.getByRole("tabpanel").locator(`img[src="${prefix}Emblem.svg"]`)).toBeVisible();
@@ -142,10 +150,16 @@ test("responsive photograph retries its original source", async ({ page }) => {
   });
   await page.goto("/");
   const photo = page.locator('[data-section="hero"] img[src$="hero-farmer-cattle.jpg"]');
-  await expect.poll(() => photo.evaluate((img) =>
-    img instanceof HTMLImageElement &&
-    img.currentSrc.endsWith("/images/hero/hero-farmer-cattle.jpg") && img.naturalWidth > 0,
-  )).toBe(true);
+  await expect
+    .poll(() =>
+      photo.evaluate(
+        (img) =>
+          img instanceof HTMLImageElement &&
+          img.currentSrc.endsWith("/images/hero/hero-farmer-cattle.jpg") &&
+          img.naturalWidth > 0,
+      ),
+    )
+    .toBe(true);
 });
 
 test("missing photography leaves a readable hero and usable links", async ({ page }) => {

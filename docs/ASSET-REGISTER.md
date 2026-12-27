@@ -2,6 +2,16 @@
 
 Public pages do not display image sources. This register is internal.
 
+## Care Final and original artwork
+
+- COHDEI supplied the approved assets in `public/brand/COHDEI-Care-Final/`. Keep the package intact. The original lettering is outlined and the browser artwork includes a simplified seedling.
+- The 1200 × 630 preview at `/brand/social-care.png` uses the Dark SVG and the farmer and cattle photograph credited below. The root ICO is a direct copy of the supplied ICO.
+- Montserrat and Inter are served through Next font. The build also uses the [Google Fonts Montserrat variable TTF](https://github.com/google/fonts/tree/main/ofl/montserrat) for the social headline. Its SIL Open Font License is in `scripts/fonts/OFL.txt`.
+- The village, tap, water, seedling, cattle and consultation scenes in `HealthLandscape.tsx` are original SVG illustrations created for this site. They depict examples, with no claim of field activity.
+- The CI image pipeline generates WebP variants at widths up to 480, 768, 1200, 1680 and 2160 px in `public/responsive/` from the originals below. Their sources and licences remain the same.
+
+## Photography
+
 | File                                                | Source                                                                                          | Creator               | Licence | Illustrative |
 | --------------------------------------------------- | ----------------------------------------------------------------------------------------------- | --------------------- | ------- | ------------ |
 | `/images/hero/hero-farmer-cattle.jpg`               | https://www.pexels.com/photo/smiling-female-farmer-in-nigerian-field-with-cattle-34705723/      | Achor David           | Pexels  | Yes          |

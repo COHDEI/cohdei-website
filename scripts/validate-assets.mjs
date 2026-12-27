@@ -20,6 +20,7 @@ const required = [
   "/earth/earth-bump.jpg",
   "/earth/earth-clouds.png",
   "/earth/earth-fallback.jpg",
+  "/earth/earth-small.jpg",
 ];
 
 for (const file of required) {

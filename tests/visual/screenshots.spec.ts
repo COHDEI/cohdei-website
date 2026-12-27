@@ -88,7 +88,15 @@ for (const { width, height, name } of matrix.slice(0, 2)) {
     await page.setViewportSize({ width, height });
     await disableWebGL(page);
     await page.goto("/");
-    for (const key of ["challenge", "one-health", "focus", "approach", "communities", "involved", "footer"]) {
+    for (const key of [
+      "challenge",
+      "one-health",
+      "focus",
+      "approach",
+      "communities",
+      "involved",
+      "footer",
+    ]) {
       const section = page.locator(key === "footer" ? "footer" : `[data-section="${key}"]`).first();
       await section.evaluate((el) => el.scrollIntoView());
       await page.waitForTimeout(1100);
@@ -132,7 +140,9 @@ test("Earth loading state", async ({ page }) => {
   await page.locator('[data-section="one-health"]').evaluate((section) => section.scrollIntoView());
   await request;
   try {
-    await expect(page.locator(".earth-fallback")).toBeVisible();
+    const globe = page.locator(".earth-fallback img");
+    await expect(globe).toBeVisible();
+    await globe.evaluate((image: HTMLImageElement) => image.decode());
     await capture(page, "details/desktop-states/loading");
   } finally {
     release();

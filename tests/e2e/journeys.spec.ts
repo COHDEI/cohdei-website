@@ -267,8 +267,13 @@ for (const width of [320, 390, 768, 1024, 1280, 1440]) {
     const frame = await page.locator(".hero-photo").boundingBox();
     expect(frame?.x).toBe(0);
     expect(frame?.width).toBe(width);
-    const top = (await page.locator(".home-hero").boundingBox())?.y;
-    expect(top).toBeGreaterThanOrEqual((await header.boundingBox())?.height ?? 0);
+    // The header is now inside the first viewport. Only its white strip can sit behind it.
+    const bar = await header.boundingBox();
+    expect(frame?.y).toBe((bar?.y ?? 0) + (bar?.height ?? 0));
+    expect((await page.locator(".home-hero").boundingBox())?.y).toBe(0);
+    if (width <= 768) {
+      await expect(page.locator(".hero-photo")).toHaveCSS("mask-image", /linear-gradient/);
+    }
     await page.locator('[data-section="challenge"]').evaluate((node) => node.scrollIntoView());
     await expect(header).toHaveCSS("background-color", "rgb(255, 255, 255)");
     expect(await logo.boundingBox()).toEqual(position);

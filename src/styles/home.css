@@ -348,7 +348,9 @@
     margin-top: 1.5rem;
   }
 }
-@media (orientation: portrait), (max-width: 34.99rem), (max-width: 47.99rem) and (min-height: 29.01rem) {
+@media (orientation: portrait),
+  (max-width: 34.99rem),
+  (max-width: 47.99rem) and (min-height: 29.01rem) {
   .home-hero {
     grid-template-rows: minmax(0, 1fr) auto;
     padding-bottom: max(clamp(1rem, 5dvh, 3.5rem), env(safe-area-inset-bottom));
@@ -356,7 +358,18 @@
   .hero-photo {
     position: relative;
     inset: auto;
-    height: 100%;
+    align-self: start;
+    height: calc(100% + clamp(1rem, 4dvh, 2.75rem));
+    /* Fade the entire stack into the sand, including during a crossfade. */
+    mask-image: linear-gradient(
+      to bottom,
+      black 58%,
+      rgb(0 0 0 / 96%) 64%,
+      rgb(0 0 0 / 80%) 72%,
+      rgb(0 0 0 / 50%) 81%,
+      rgb(0 0 0 / 16%) 90%,
+      transparent 99%
+    );
   }
   .hero-photo img {
     left: 0;
@@ -370,7 +383,7 @@
     object-position: 50% 45%;
   }
   .hero-photo::after {
-    background: linear-gradient(0deg, var(--hero-tint), transparent 21%);
+    content: none;
   }
   .home-hero .hero-copy {
     max-width: 36rem;

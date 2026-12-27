@@ -1,19 +1,38 @@
 .home-hero {
-  display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  align-items: center;
-  gap: clamp(2rem, 4vw, 4rem);
-  padding-top: clamp(1.5rem, 3vw, 3.25rem);
-}
-.hero-photo.media-frame {
   position: relative;
-  width: 100%;
-  aspect-ratio: 1.12;
-  border-top-left-radius: clamp(4rem, 8vw, 8rem);
-  background: var(--color-lilac);
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: clamp(34rem, 50vw, 62rem);
+  padding-block: clamp(3rem, 7vw, 8rem);
+  background: var(--color-page);
+}
+.hero-photo,
+.hero-photo::after {
+  position: absolute;
+  inset: 0;
+}
+.hero-photo {
+  z-index: -1;
+  overflow: hidden;
 }
 .hero-photo img {
-  object-position: 54% 45%;
+  width: 120%;
+  max-width: none;
+  object-position: 12% 33%;
+}
+.hero-photo::after {
+  content: "";
+  background: linear-gradient(
+    90deg,
+    var(--color-page),
+    var(--hero-veil) 24%,
+    var(--hero-soft) 42%,
+    transparent 54%
+  );
+}
+.home-hero .hero-copy > * {
+  max-width: min(39vw, 39rem);
 }
 .home-hero .label,
 .home-involved .label {
@@ -37,8 +56,8 @@
   height: 0.24em;
   color: var(--color-accent);
 }
-.home-hero .body-lg {
-  max-width: 29rem;
+.home-hero .hero-copy .body-lg {
+  max-width: min(35vw, 29rem);
   line-height: 1.6;
 }
 .hero-actions {
@@ -270,11 +289,8 @@
   }
 }
 @media (min-width: 48rem) and (max-width: 63.99rem) {
-  .home-hero {
-    grid-template-columns: 1fr 1fr;
-  }
-  .home-hero .hero-photo {
-    aspect-ratio: 0.87;
+  .home-hero .hero-copy .body-lg {
+    max-width: 39vw;
   }
   .home-involved .involved-photo {
     aspect-ratio: 1;
@@ -287,24 +303,36 @@
   }
 }
 @media (max-width: 47.99rem) {
-  .home-hero,
   .home-involved,
   .water-question {
     grid-template-columns: 1fr;
   }
   .home-hero {
-    padding-top: clamp(1.25rem, 4.5vw, 2rem);
+    --scene: clamp(14rem, 78vw, 25rem);
+    min-height: 0;
+    padding-block: var(--scene) 1rem;
   }
-  .home-hero .hero-photo {
-    aspect-ratio: 1.21;
+  .hero-photo img {
+    width: 100%;
+    height: calc(var(--scene) * 1.28);
+    object-position: 46% 38%;
+  }
+  .hero-photo::after {
+    background: linear-gradient(
+      0deg,
+      var(--color-page) calc(100% - var(--scene) * 1.28),
+      var(--hero-veil) calc(100% - var(--scene)),
+      transparent calc(100% - var(--scene) * 0.77)
+    );
+  }
+  .home-hero .hero-copy > *,
+  .home-hero .hero-copy .body-lg {
+    max-width: 31rem;
   }
   .home-hero h1 {
     font-size: clamp(2rem, 10.35vw, 3.6rem);
     margin: 0.9rem 0 1.65rem;
     max-width: 9em;
-  }
-  .home-hero .body-lg {
-    max-width: 31rem;
   }
   .home-hero .label {
     font-size: 0.69rem;
@@ -333,15 +361,11 @@
 }
 @media (max-width: 22rem) {
   .home-hero {
-    gap: 1.25rem;
-    padding-top: 0.5rem;
+    --scene: 67vw;
   }
   .home-hero .body-lg {
     font-size: 1rem;
     line-height: 1.5;
-  }
-  .home-hero .hero-photo {
-    aspect-ratio: 1.48;
   }
   .hero-actions {
     gap: 0.75rem;
@@ -356,10 +380,11 @@
 }
 @media (min-width: 48rem) and (max-width: 63.99rem) and (max-height: 29rem) {
   .home-hero {
-    padding-top: 0.75rem;
+    min-height: calc(100svh - var(--bar-height));
+    padding-block: 1.5rem;
   }
-  .home-hero .hero-photo {
-    aspect-ratio: 1.32;
+  .hero-photo img {
+    object-position: 12% 38%;
   }
   .home-hero h1 {
     font-size: 2.125rem;

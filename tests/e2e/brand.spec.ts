@@ -51,7 +51,7 @@ test("keyboard focus on both surfaces and Donate contrast", async ({ page }) => 
   const primary = page.getByRole("navigation", { name: "Primary" });
   const donate = primary.getByRole("link", { name: "Donate" });
   await primary.getByRole("link", { name: "Get involved" }).press("Tab");
-  await expectFocusRing(donate, page.locator("header"));
+  await expectFocusRing(donate, page.getByRole("banner"));
 
   const textContrast = async () => {
     const colors = await donate.evaluate((link) => {

@@ -4,17 +4,17 @@
 
 White space, photography and typography separate most sections. The target balance is about 80% white, 15% purple and 5% kraft outside photographs. Use the semantic variables in [tokens.css](../src/styles/tokens.css) across CSS and Tailwind.
 
-| Purpose | Colour |
-| --- | --- |
-| Page, navigation, menu, text on primary actions | White `#FFFFFF` |
-| Headings, links, actions, focus and footer | Deep purple `#492165` |
-| Hover and pressed actions | `#36184C`, `#2A113C` |
-| Emblem cross and small graphic accents | Kraft `#BB834C` |
-| Small brown text | `#805126` |
-| Body and secondary text | `#302636`, `#5F5468` |
-| Occasional lilac and sand surfaces | `#F8F5FA`, `#FCF8F3` |
-| Selection and divider | `#EDE5F2`, `#E8E0EB` |
-| Control boundaries | `#876F90` |
+| Purpose                                         | Colour                |
+| ----------------------------------------------- | --------------------- |
+| Page, navigation, menu, text on primary actions | White `#FFFFFF`       |
+| Headings, links, actions, focus and footer      | Deep purple `#492165` |
+| Hover and pressed actions                       | `#36184C`, `#2A113C`  |
+| Emblem cross and small graphic accents          | Kraft `#BB834C`       |
+| Small brown text                                | `#805126`             |
+| Body and secondary text                         | `#302636`, `#5F5468`  |
+| Occasional lilac and sand surfaces              | `#F8F5FA`, `#FCF8F3`  |
+| Selection and divider                           | `#EDE5F2`, `#E8E0EB`  |
+| Control boundaries                              | `#876F90`             |
 
 Keep ordinary white text on deep purple. Use dark brown for text on white. Keep Earth textures and photography in natural colour.
 

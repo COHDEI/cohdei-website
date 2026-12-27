@@ -7,8 +7,11 @@ type Hero = (typeof homepageContent)["hero"];
 export function HeroCinematic({ hero }: { hero: Hero }) {
   const lastWord = hero.title.lastIndexOf(" ") + 1;
   return (
-    <section className="home-hero site-wrap" data-section="hero" aria-labelledby="home-title">
-      <div className="hero-copy">
+    <section className="home-hero" data-section="hero" aria-labelledby="home-title">
+      <div className="hero-photo">
+        <SiteImage image={hero.image} priority sizes="(max-width: 767px) 100vw, 120vw" />
+      </div>
+      <div className="hero-copy site-wrap">
         <p className="label">{hero.eyebrow}</p>
         <h1 id="home-title">
           {hero.title.slice(0, lastWord)}
@@ -33,13 +36,6 @@ export function HeroCinematic({ hero }: { hero: Hero }) {
           </PrimaryAction>
           <TextLink href={hero.secondary.href}>{hero.secondary.label}</TextLink>
         </div>
-      </div>
-      <div className="hero-photo media-frame">
-        <SiteImage
-          image={hero.image}
-          priority
-          sizes="(max-width: 767px) 90vw, (min-width: 1550px) 725px, 47vw"
-        />
       </div>
     </section>
   );

@@ -33,9 +33,12 @@
   --color-scrim: rgb(42 17 60 / 78%);
   --color-shadow: rgb(48 38 54 / 8%);
 
+  --hero-veil: color-mix(in srgb, var(--color-page) 95%, transparent);
+  --hero-soft: color-mix(in srgb, var(--color-page) 83%, transparent);
+
   --space-gutter: clamp(1.125rem, 5.55vw, 6rem);
   --content-max: 86rem;
-  --header-h: 5rem;
+  --header-h: 4.5rem;
   --bar-height: calc(var(--header-h) + env(safe-area-inset-top));
   --section-gap: clamp(3.75rem, 7.5vw, 7.75rem);
 
@@ -52,6 +55,6 @@
 
 @media (min-width: 64rem) {
   :root {
-    --header-h: 5.875rem;
+    --header-h: 5rem;
   }
 }

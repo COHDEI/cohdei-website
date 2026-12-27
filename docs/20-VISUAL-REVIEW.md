@@ -6,7 +6,7 @@ The pull request workflow captures all 14 published routes and the 404 page at 3
 
 Compare the [previous site](https://github.com/COHDEI/cohdei-website/actions/runs/52071158063) with the [first purple and kraft capture](https://github.com/COHDEI/cohdei-website/actions/runs/52100001917). The preview and detail sheets cover all 14 routes and the 404, six photographic chapters, both menu states, the submenu, emblem interaction, reduced motion, globe fallback, sharing image and eight artwork variants. The 320 px opening left too little of the farmer visible, and the 844 × 390 capture placed the actions below the fold. The desktop footer also dominated shorter reading pages.
 
-The next revision tightens short-screen spacing, brings both landscape actions up, moves the globe over the lower photo corner, and places the footer logo alongside the links at wide sizes. See the [current checks](https://github.com/COHDEI/cohdei-website/pull/7/checks) for the final capture.
+The [second capture](https://github.com/COHDEI/cohdei-website/actions/runs/52100530684) places the desktop footer logo alongside the links and adjusts short-screen spacing. The subsequent revision uses a full-width background photograph, smaller navigation mark and icon-only buttons. The touch test opens the work submenu before selecting the last link to guard against targets moving during a tap. See the [current checks](https://github.com/COHDEI/cohdei-website/pull/7/checks) for the final capture.
 
 ## Review record for PR #6
 

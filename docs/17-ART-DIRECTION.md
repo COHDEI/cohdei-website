@@ -2,7 +2,7 @@
 
 The story starts with a farmer holding produce and cattle in the same field. The next question follows one water supply through a household, a farm and a clinic. From that example the visitor can step through six connected scenes and explore the four published areas of work.
 
-Use the [approved artwork](02-BRAND-IDENTITY.md) and [design system](03-DESIGN-SYSTEM.md). Keep the farmer’s face, hands and cattle visible. Let the headline and photograph share a white opening. Header navigation stays above the photograph. Reserve the solid purple field for the footer. Keep editorial photography separate from evidence of organisational activity.
+Use the [approved artwork](02-BRAND-IDENTITY.md) and [design system](03-DESIGN-SYSTEM.md). Keep the farmer’s face, hands and cattle visible. Use a full-width photograph behind the opening. Keep the foreground purple on the white side of the fade. Header navigation stays above the photograph. Reserve the solid purple field for the footer. Keep editorial photography separate from evidence of organisational activity.
 
 ## Photography and navigation
 

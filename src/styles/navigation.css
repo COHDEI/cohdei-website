@@ -34,10 +34,9 @@
   justify-content: space-between;
 }
 .brand-link {
-  width: clamp(9.5rem, 47vw, 13.75rem);
+  width: clamp(7.75rem, 35vw, 9.5rem);
   flex-shrink: 0;
 }
-.brand-link picture,
 .brand-link img,
 .footer-signature picture,
 .footer-signature img {
@@ -124,13 +123,11 @@
 .menu-toggle {
   display: inline-flex;
   align-items: center;
-  gap: 0.7rem;
-  font-size: 0.875rem;
-  font-weight: 650;
-  letter-spacing: -0.02em;
+  border-radius: 50%;
   min-height: 46px;
 }
 .menu-symbol {
+  display: block;
   position: relative;
   width: 46px;
   height: 46px;
@@ -441,6 +438,9 @@ body:has(.mobile-menu[open]) {
   }
 }
 @media (min-width: 64rem) {
+  .brand-link {
+    width: clamp(10.5rem, 14vw, 12rem);
+  }
   .wide-nav {
     display: flex;
     align-items: center;
@@ -481,9 +481,6 @@ body:has(.mobile-menu[open]) {
 }
 
 @media (min-width: 80rem) {
-  .brand-link {
-    width: 18.75rem;
-  }
   .header-bar {
     gap: 1.25rem;
   }

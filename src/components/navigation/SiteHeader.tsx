@@ -7,24 +7,25 @@ import { ChevronDown, Heart } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import type { NavItem } from "@/content/types/content";
 
-function Submenu({ item, current }: { item: NavItem; current: string }) {
+function Submenu({ item, current, mobile }: { item: NavItem; current: string; mobile: boolean }) {
   const details = useRef<HTMLDetailsElement>(null);
 
   useEffect(() => {
     const node = details.current;
-    if (!node) return;
+    // Collapsing an in-flow mobile submenu on pointerdown moves the tapped link.
+    if (!node || mobile) return;
     const dismiss = (event: Event) => {
       if (!node.contains(event.target as Node)) node.open = false;
     };
     document.addEventListener("pointerdown", dismiss);
     return () => document.removeEventListener("pointerdown", dismiss);
-  }, []);
+  }, [mobile]);
 
   return (
     <details
       ref={details}
       onBlur={(event) => {
-        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+        if (!mobile && event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
           event.currentTarget.open = false;
         }
       }}
@@ -79,7 +80,7 @@ function Links({ items, mobile = false }: { items: NavItem[]; mobile?: boolean }
             )}
             <span className="nav-title">{item.label}</span>
           </Link>
-          {item.children && <Submenu item={item} current={current} />}
+          {item.children && <Submenu item={item} current={current} mobile={mobile} />}
         </div>
       ))}
       <Link
@@ -96,20 +97,17 @@ function Links({ items, mobile = false }: { items: NavItem[]; mobile?: boolean }
 function BrandLink() {
   return (
     <Link href="/" aria-label="COHDEI home" className="brand-link">
-      <Logo variant="compact" wide={{ media: "(min-width: 80rem)", variant: "header" }} alt="" />
+      <Logo variant="compact" alt="" />
     </Link>
   );
 }
 
-function MenuIcon({ closing = false }: { closing?: boolean }) {
+function MenuIcon() {
   return (
-    <>
-      <span aria-hidden>{closing ? "Close" : "Menu"}</span>
-      <span className="menu-symbol" aria-hidden>
-        <span />
-        <span />
-      </span>
-    </>
+    <span className="menu-symbol" aria-hidden>
+      <span />
+      <span />
+    </span>
   );
 }
 
@@ -174,8 +172,8 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
         </button>
         <noscript>
           <style>{".menu-toggle{display:none}"}</style>
-          <a href="#footer-navigation" className="lg:hidden min-h-11 inline-flex items-center">
-            Menu
+          <a href="#footer-navigation" className="lg:hidden" aria-label="Go to navigation">
+            <MenuIcon />
           </a>
         </noscript>
       </div>
@@ -200,7 +198,7 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
               className="menu-toggle"
               onClick={() => dialog.current?.close()}
             >
-              <MenuIcon closing />
+              <MenuIcon />
             </button>
           </div>
           <div className="site-wrap menu-body">

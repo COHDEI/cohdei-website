@@ -51,7 +51,11 @@ async function cloudsToAlpha(src, dest) {
   // The fallback PNG already encodes the cloud density in alpha. The NASA JPEG
   // stores it as luminance. Read exactly one channel in either case.
   const mask = hasAlpha ? source.extractChannel("alpha") : source.greyscale();
-  const { data, info } = await mask.resize(2048, 1024).blur(0.8).raw().toBuffer({ resolveWithObject: true });
+  const { data, info } = await mask
+    .resize(2048, 1024)
+    .blur(0.8)
+    .raw()
+    .toBuffer({ resolveWithObject: true });
   const rgba = Buffer.alloc(info.width * info.height * 4);
   for (let i = 0; i < info.width * info.height; i += 1) {
     const value = data[i];

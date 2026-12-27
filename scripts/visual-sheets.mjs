@@ -44,7 +44,12 @@ async function compose(name, files) {
     rows[column] += info.height + 33;
   }
   await sharp({
-    create: { width: tile * columns, height: Math.max(...rows), channels: 3, background: "#072954" },
+    create: {
+      width: tile * columns,
+      height: Math.max(...rows),
+      channels: 3,
+      background: "#072954",
+    },
   })
     .composite(layers)
     .jpeg({ quality: 92 })

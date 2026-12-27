@@ -30,7 +30,7 @@ export function getContactContent() {
         src: "/images/health/kaduna-outreach.jpg",
         alt: "A health worker checking an older man’s blood pressure",
         width: 2400,
-        height: 1600,
+        height: 1848,
       },
       interests: [
         {

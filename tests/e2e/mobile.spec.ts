@@ -10,7 +10,7 @@ test("touch navigation and One Health chapters", async ({ page }) => {
     const durations = new Map<number, number>();
     const observer = new PerformanceObserver((list) => {
       for (const entry of list.getEntries()) {
-        const { interactionId, duration } = entry as PerformanceEventTiming;
+        const { interactionId, duration } = entry as PerformanceEntry & { interactionId?: number };
         if (interactionId) {
           durations.set(interactionId, Math.max(duration, durations.get(interactionId) ?? 0));
         }

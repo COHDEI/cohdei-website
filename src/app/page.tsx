@@ -18,7 +18,8 @@ export const metadata = createMetadata({
 
 export default async function HomePage() {
   const [{ hero, challenge, approach, communities, involved }, areas] = await Promise.all([
-    contentRepository.getHomepage(), contentRepository.getFocusAreas(),
+    contentRepository.getHomepage(),
+    contentRepository.getFocusAreas(),
   ]);
 
   return (
@@ -30,11 +31,17 @@ export default async function HomePage() {
           <h2 className="display-section mt-4">{challenge.title}</h2>
           <p className="body-lg mt-6 text-[var(--color-slate)]">{challenge.body}</p>
           <p className="body-lg mt-4 font-medium">{challenge.conclusion}</p>
-          <TextLink href="/one-health/" className="mt-5">What is One Health?</TextLink>
+          <TextLink href="/one-health/" className="mt-5">
+            What is One Health?
+          </TextLink>
         </Reveal>
         <div className="water-photos">
-          <ImageReveal><SiteImage image={challenge.image} sizes="(max-width: 760px) 64vw, 36vw" /></ImageReveal>
-          <ImageReveal><SiteImage image={challenge.secondaryImage} sizes="(max-width: 760px) 50vw, 26vw" /></ImageReveal>
+          <ImageReveal>
+            <SiteImage image={challenge.image} sizes="(max-width: 760px) 64vw, 36vw" />
+          </ImageReveal>
+          <ImageReveal>
+            <SiteImage image={challenge.secondaryImage} sizes="(max-width: 760px) 50vw, 26vw" />
+          </ImageReveal>
         </div>
       </section>
 
@@ -45,7 +52,11 @@ export default async function HomePage() {
       <section className="community-voice" data-section="communities">
         <div className="site-wrap">
           <ImageReveal className="relative">
-            <SiteImage image={communities.image} sizes="(max-width: 760px) 90vw, 38vw" className="object-[50%_36%]" />
+            <SiteImage
+              image={communities.image}
+              sizes="(max-width: 760px) 90vw, 38vw"
+              className="object-[50%_36%]"
+            />
           </ImageReveal>
           <Reveal>
             <p className="label text-[var(--color-sky)]">Community empowerment</p>
@@ -65,7 +76,9 @@ export default async function HomePage() {
         </Reveal>
         <div className="grid gap-2">
           {involved.pathways.map(({ title, href }) => (
-            <TextLink key={title} href={href}>{title}</TextLink>
+            <TextLink key={title} href={href}>
+              {title}
+            </TextLink>
           ))}
         </div>
       </section>

@@ -15,13 +15,24 @@ export function HeroCinematic({ hero }: { hero: Hero }) {
         <h1 id="home-title">
           {hero.title}
           <svg aria-hidden="true" viewBox="0 0 420 20" preserveAspectRatio="none">
-            <path pathLength="1" d="M4 16 Q141 -5 413 12" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+            <path
+              pathLength="1"
+              d="M4 16 Q141 -5 413 12"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="5"
+              strokeLinecap="round"
+            />
           </svg>
         </h1>
         <p className="body-lg">{hero.support}</p>
         <div className="hero-actions">
-          <PrimaryAction href={hero.primary.href} tone="light">{hero.primary.label}</PrimaryAction>
-          <TextLink href={hero.secondary.href} tone="light">{hero.secondary.label}</TextLink>
+          <PrimaryAction href={hero.primary.href} tone="light">
+            {hero.primary.label}
+          </PrimaryAction>
+          <TextLink href={hero.secondary.href} tone="light">
+            {hero.secondary.label}
+          </TextLink>
         </div>
       </div>
     </section>

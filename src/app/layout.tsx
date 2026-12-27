@@ -54,7 +54,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organisation).replace(/</g, "\\u003c") }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organisation).replace(/</g, "\\u003c"),
+          }}
         />
         <SiteShell>{children}</SiteShell>
       </body>

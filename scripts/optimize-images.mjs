@@ -9,7 +9,9 @@ for (const name of sources.filter((entry) => /\.(jpe?g|png)$/i.test(entry))) {
   const input = sharp("public" + source).rotate();
   await mkdir(dirname("public" + photoPath(source, 480)), { recursive: true });
   for (const width of photoWidths) {
-    await input.clone().resize({ width, withoutEnlargement: true })
+    await input
+      .clone()
+      .resize({ width, withoutEnlargement: true })
       .webp({ quality: 81, effort: 4 })
       .toFile("public" + photoPath(source, width));
   }

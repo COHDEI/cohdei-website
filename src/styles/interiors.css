@@ -7,7 +7,9 @@
 }
 
 .editorial-title {
-  font: 700 clamp(2rem, 8.7vw, 3.5rem) / 1.06 var(--font-montserrat), sans-serif;
+  font:
+    700 clamp(2rem, 8.7vw, 3.5rem) / 1.06 var(--font-montserrat),
+    sans-serif;
   letter-spacing: -0.045em;
   overflow-wrap: anywhere;
   text-wrap: balance;
@@ -103,7 +105,20 @@
   inset: 27.5%;
   width: 45%;
   height: 45%;
-  clip-path: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%);
+  clip-path: polygon(
+    34% 0,
+    66% 0,
+    66% 34%,
+    100% 34%,
+    100% 66%,
+    66% 66%,
+    66% 100%,
+    34% 100%,
+    34% 66%,
+    0 66%,
+    0 34%,
+    34% 34%
+  );
 }
 
 .emblem-choices {
@@ -137,7 +152,9 @@
   color: var(--color-deep);
   font-weight: 600;
   font-size: 0.94rem;
-  transition: background-color var(--duration-fast), color var(--duration-fast);
+  transition:
+    background-color var(--duration-fast),
+    color var(--duration-fast);
 }
 
 .emblem-choice input:focus-visible + span {

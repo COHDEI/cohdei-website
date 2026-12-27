@@ -25,7 +25,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...(featureFlags.projectsEnabled && projects.length
       ? ["/projects/", ...projects.map((project) => `/projects/${project.slug}/`)]
       : []),
-    ...(featureFlags.storiesEnabled && stories.length ? ["/stories/", ...stories.map((story) => `/stories/${story.slug}/`)] : []),
+    ...(featureFlags.storiesEnabled && stories.length
+      ? ["/stories/", ...stories.map((story) => `/stories/${story.slug}/`)]
+      : []),
   ];
 
   return routes.map((path) => ({

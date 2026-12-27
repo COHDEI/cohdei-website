@@ -19,7 +19,12 @@ function srcSet(source: string, max: number) {
     .join(", ");
 }
 
-function Picture({ image, className, priority, sizes = "(max-width: 768px) 100vw, 50vw" }: SiteImageProps) {
+function Picture({
+  image,
+  className,
+  priority,
+  sizes = "(max-width: 768px) 100vw, 50vw",
+}: SiteImageProps) {
   const [state, setState] = useState<"responsive" | "original" | "missing">("responsive");
 
   if (state === "missing") {
@@ -29,8 +34,12 @@ function Picture({ image, className, priority, sizes = "(max-width: 768px) 100vw
   return (
     <picture className="absolute inset-0 block">
       {state === "responsive" && image.mobileSrc && (
-        <source media="(max-width: 767px)" type="image/webp"
-          srcSet={srcSet(image.mobileSrc, image.width)} sizes="100vw" />
+        <source
+          media="(max-width: 767px)"
+          type="image/webp"
+          srcSet={srcSet(image.mobileSrc, image.width)}
+          sizes="100vw"
+        />
       )}
       {state === "responsive" && (
         <source type="image/webp" srcSet={srcSet(image.src, image.width)} sizes={sizes} />

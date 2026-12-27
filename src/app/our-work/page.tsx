@@ -25,7 +25,9 @@ export default async function OurWorkPage() {
           title="Four ways to protect community health."
           body="Our priorities connect care for families and livestock with the land and water they share. Local people have a part in every decision."
         >
-          <TextLink href="/one-health/" className="mt-3">How One Health works</TextLink>
+          <TextLink href="/one-health/" className="mt-3">
+            How One Health works
+          </TextLink>
         </PageIntro>
       </div>
       <div className="work-index">
@@ -44,7 +46,10 @@ export default async function OurWorkPage() {
                 />
               </ImageReveal>
               <div className="mt-6 flex items-start justify-between gap-2">
-                <h2 className="display-sub group-hover:underline underline-offset-4" id={`title-${area.slug}`}>
+                <h2
+                  className="display-sub group-hover:underline underline-offset-4"
+                  id={`title-${area.slug}`}
+                >
                   {area.title}
                 </h2>
                 <ArrowUpRight className="shrink-0 text-[var(--accent)]" aria-hidden size={28} />

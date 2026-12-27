@@ -11,11 +11,13 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
       cleanup?.();
       cleanup = undefined;
       if (!query.matches) return;
-      void import("lenis").then(({ default: Lenis }) => {
-        if (disposed || !query.matches || cleanup) return;
-        const lenis = new Lenis({ autoRaf: true, lerp: 0.14, anchors: true });
-        cleanup = () => lenis.destroy();
-      }).catch(() => undefined);
+      void import("lenis")
+        .then(({ default: Lenis }) => {
+          if (disposed || !query.matches || cleanup) return;
+          const lenis = new Lenis({ autoRaf: true, lerp: 0.14 });
+          cleanup = () => lenis.destroy();
+        })
+        .catch(() => undefined);
     };
     sync();
     query.addEventListener("change", sync);

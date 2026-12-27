@@ -119,9 +119,12 @@ for (const { width, height, name } of matrix.slice(0, 2)) {
 }
 
 test("Earth loading state", async ({ page }) => {
-  const pending = Promise.withResolvers<void>();
+  let release!: () => void;
+  const pending = new Promise<void>((resolve) => {
+    release = resolve;
+  });
   await page.route("**/earth/earth-color-2k.jpg", async (route) => {
-    await pending.promise;
+    await pending;
     await route.continue();
   });
   await page.goto("/");
@@ -132,7 +135,7 @@ test("Earth loading state", async ({ page }) => {
     await expect(page.locator(".earth-fallback")).toBeVisible();
     await capture(page, "details/desktop-states/loading");
   } finally {
-    pending.resolve();
+    release();
   }
   await expect(page.locator('[data-earth="webgl"] canvas')).toBeVisible({ timeout: 15000 });
 });

@@ -4,7 +4,8 @@ import { createMetadata } from "@/lib/seo/metadata";
 
 export const metadata = createMetadata({
   title: "Privacy",
-  description: "How the COHDEI website handles your information and what happens when you follow links to other services.",
+  description:
+    "How the COHDEI website handles your information and what happens when you follow links to other services.",
   path: "/privacy/",
 });
 

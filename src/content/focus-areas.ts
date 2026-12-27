@@ -10,11 +10,7 @@ export const focusAreas: FocusArea[] = [
     challenge: "How far is the nearest clinic?",
     whyItMatters:
       "A clinic visit may mean a day away from work and money for transport. Local health education can help families understand how to prevent illness and where to turn for support.",
-    approach: [
-      "Listen to families",
-      "Work with health professionals",
-      "Build local connections",
-    ],
+    approach: ["Listen to families", "Work with health professionals", "Build local connections"],
     benefits: [
       "Learn what makes it hard to get advice or visit a health centre.",
       "Shape prevention messages around the questions families actually ask.",
@@ -64,11 +60,7 @@ export const focusAreas: FocusArea[] = [
     challenge: "What flows from a field to a home?",
     whyItMatters:
       "A stream that waters crops may also supply a village. The way people care for the land and manage waste upstream matters to families and animals downstream.",
-    approach: [
-      "Clean water and hygiene",
-      "Sanitation and waste",
-      "Crops and ecosystems",
-    ],
+    approach: ["Clean water and hygiene", "Sanitation and waste", "Crops and ecosystems"],
     benefits: [
       "Find out where households get water and what makes handwashing difficult.",
       "Support local plans to keep waste away from homes and water sources.",
@@ -91,11 +83,7 @@ export const focusAreas: FocusArea[] = [
     challenge: "Who gets a say?",
     whyItMatters:
       "A plan to improve a village water supply needs the voices of people who collect the water. Their daily experience can reveal which changes will last.",
-    approach: [
-      "Invite more voices",
-      "Share skills",
-      "Review progress together",
-    ],
+    approach: ["Invite more voices", "Share skills", "Review progress together"],
     benefits: [
       "Include residents who might otherwise miss out on local decisions.",
       "Connect volunteers and community leaders with people who can share practical knowledge.",

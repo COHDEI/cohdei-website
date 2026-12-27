@@ -1,4 +1,10 @@
-h1, h2, h3, h4, .display-hero, .display-section, .display-sub {
+h1,
+h2,
+h3,
+h4,
+.display-hero,
+.display-section,
+.display-sub {
   font-family: var(--font-montserrat), sans-serif;
   font-weight: 700;
   text-wrap: balance;
@@ -36,4 +42,6 @@ h1, h2, h3, h4, .display-hero, .display-section, .display-sub {
   font-weight: 700;
 }
 
-p { text-wrap: pretty; }
+p {
+  text-wrap: pretty;
+}

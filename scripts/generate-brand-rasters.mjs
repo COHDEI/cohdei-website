@@ -8,8 +8,12 @@ await copyFile("public" + brand.ico, "public/favicon.ico");
 const { width, height, url } = brand.social;
 const photo = await sharp("public/images/hero/hero-farmer-cattle.jpg")
   .resize(685, height, { position: "centre" })
-  .png().toBuffer();
-const logo = await sharp("public" + brand.dark).resize(284).png().toBuffer();
+  .png()
+  .toBuffer();
+const logo = await sharp("public" + brand.dark)
+  .resize(284)
+  .png()
+  .toBuffer();
 const headline = await sharp({
   text: {
     text: '<span foreground="#ffffff">Health begins\nwith connection.</span>',
@@ -18,7 +22,9 @@ const headline = await sharp({
     rgba: true,
     spacing: 6,
   },
-}).png().toBuffer();
+})
+  .png()
+  .toBuffer();
 const navy = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
   <path d="M0 0 H660 Q484 314 615 630 H0 Z" fill="#072954"/>
   <path d="M64 546 Q240 509 440 541" fill="none" stroke="#9adfff" stroke-width="5" stroke-linecap="round"/>

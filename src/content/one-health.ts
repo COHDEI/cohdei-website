@@ -62,7 +62,7 @@ export const oneHealthContent = {
     src: "/images/environment/lush-river-abuja.jpg",
     alt: "A river winding through dense green vegetation",
     width: 2400,
-    height: 1600,
+    height: 3200,
   },
 } as const;
 

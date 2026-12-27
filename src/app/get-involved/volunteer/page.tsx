@@ -11,7 +11,8 @@ import { createMetadata } from "@/lib/seo/metadata";
 
 export const metadata = createMetadata({
   title: "Volunteer",
-  description: "Explore ways to volunteer with COHDEI, from occasional outreach to regular support and professional advice.",
+  description:
+    "Explore ways to volunteer with COHDEI, from occasional outreach to regular support and professional advice.",
   path: "/get-involved/volunteer/",
 });
 
@@ -43,15 +44,22 @@ export default async function VolunteerPage() {
           <div>
             <h2 className="display-sub">Volunteer enquiries</h2>
             <p className="body-lg mt-4 max-w-xl">
-              Think about how much time you can give, what you can offer and which communities
-              you know well.
+              Think about how much time you can give, what you can offer and which communities you
+              know well.
             </p>
           </div>
           <div>
             {kobo ? (
               <>
-                <p className="mb-5">Registration takes place on an external form. Review your details before submitting.</p>
-                <a href={kobo} className="btn-motion inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-md)] bg-[var(--color-primary)] px-5 py-3 font-semibold text-white" rel="noreferrer">
+                <p className="mb-5">
+                  Registration takes place on an external form. Review your details before
+                  submitting.
+                </p>
+                <a
+                  href={kobo}
+                  className="btn-motion inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-md)] bg-[var(--color-primary)] px-5 py-3 font-semibold text-white"
+                  rel="noreferrer"
+                >
                   Open volunteer registration <ArrowUpRight size={18} aria-hidden />
                 </a>
               </>

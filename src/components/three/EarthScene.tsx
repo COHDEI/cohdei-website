@@ -223,10 +223,13 @@ function ReadySignal({ onReady }: { onReady: () => void }) {
       else frame.current = null;
     });
   });
-  useEffect(() => () => {
-    if (frame.current !== null) cancelAnimationFrame(frame.current);
-    frame.current = null;
-  }, []);
+  useEffect(
+    () => () => {
+      if (frame.current !== null) cancelAnimationFrame(frame.current);
+      frame.current = null;
+    },
+    [],
+  );
 
   return null;
 }
@@ -340,8 +343,11 @@ function Globe({
     const targetZ = 3.86 - progress * 0.35;
     state.camera.position.z = MathUtils.damp(state.camera.position.z, targetZ, 2.8, step);
     // Demand mode stops the render loop once the camera comes to rest.
-    if (Math.abs(group.current.rotation.y - stageYaw) > 0.0005 ||
-      Math.abs(state.camera.position.z - targetZ) > 0.0005) invalidate();
+    if (
+      Math.abs(group.current.rotation.y - stageYaw) > 0.0005 ||
+      Math.abs(state.camera.position.z - targetZ) > 0.0005
+    )
+      invalidate();
   });
 
   return (
@@ -446,7 +452,9 @@ export default function EarthScene({
 
     void (async () => {
       try {
-        const loaded = await loadInitialColorTexture(maxTextureSize < 4096 || window.matchMedia("(max-width: 768px)").matches);
+        const loaded = await loadInitialColorTexture(
+          maxTextureSize < 4096 || window.matchMedia("(max-width: 768px)").matches,
+        );
         if (cancelled) {
           loaded.texture.dispose();
           return;

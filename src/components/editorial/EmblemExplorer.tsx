@@ -5,7 +5,7 @@ import type { oneHealthContent } from "@/content/one-health";
 
 type Topics = typeof oneHealthContent.domains;
 
-// The two sets of labels activate the same native radios, including without JavaScript.
+// The emblem labels activate the same native radios, including without JavaScript.
 export function EmblemExplorer({ topics }: { topics: Topics }) {
   return (
     <fieldset className="emblem-explorer" data-emblem>
@@ -25,7 +25,7 @@ export function EmblemExplorer({ topics }: { topics: Topics }) {
         <div className="emblem-choices">
           {topics.map(({ id, label, title, body, href, link }) => (
             <Fragment key={id}>
-              <label className="emblem-choice" data-part={id}>
+              <div className="emblem-choice" data-part={id}>
                 <input
                   type="radio"
                   id={`emblem-${id}`}
@@ -35,8 +35,8 @@ export function EmblemExplorer({ topics }: { topics: Topics }) {
                   aria-label={label}
                   aria-describedby={`explain-${id}`}
                 />
-                <span>{label}</span>
-              </label>
+                <span aria-hidden="true">{label}</span>
+              </div>
               <section data-topic={id} id={`explain-${id}`}>
                 <h2 className="display-sub">{title}</h2>
                 <p className="body-lg mt-4 max-w-prose text-[var(--color-slate)]">{body}</p>

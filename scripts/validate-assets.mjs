@@ -4,10 +4,22 @@ import { brand } from "../src/config/brand.ts";
 import { photoPath, photoWidths } from "../src/config/photos.ts";
 
 const required = [
-  brand.header, brand.dark, brand.emblem, brand.primary, brand.ink,
-  brand.favicon, brand.png, brand.ico, brand.apple, brand.social.url,
-  "/favicon.ico", "/earth/earth-color-2k.jpg", "/earth/earth-color-4k.jpg",
-  "/earth/earth-bump.jpg", "/earth/earth-clouds.png", "/earth/earth-fallback.jpg",
+  brand.header,
+  brand.dark,
+  brand.emblem,
+  brand.primary,
+  brand.ink,
+  brand.favicon,
+  brand.png,
+  brand.ico,
+  brand.apple,
+  brand.social.url,
+  "/favicon.ico",
+  "/earth/earth-color-2k.jpg",
+  "/earth/earth-color-4k.jpg",
+  "/earth/earth-bump.jpg",
+  "/earth/earth-clouds.png",
+  "/earth/earth-fallback.jpg",
 ];
 
 for (const file of required) {
@@ -23,7 +35,10 @@ for (const file of [brand.header, brand.dark, brand.primary, brand.emblem]) {
 if (!readFileSync("public/favicon.ico").equals(readFileSync("public" + brand.ico))) {
   throw new Error("Root favicon must match Care Final");
 }
-for (const [file, width, height] of [[brand.social.url, 1200, 630], [brand.apple, 180, 180]]) {
+for (const [file, width, height] of [
+  [brand.social.url, 1200, 630],
+  [brand.apple, 180, 180],
+]) {
   const info = await sharp("public" + file).metadata();
   if (info.width !== width || info.height !== height) throw new Error("Incorrect size: " + file);
 }

@@ -12,22 +12,37 @@ export function ApproachJourney({ approach }: { approach: typeof homepageContent
     if (!node) return;
     let cleanup: (() => void) | undefined;
     let cancelled = false;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry?.isIntersecting) return;
-      observer.disconnect();
-      void Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(([{ gsap }, { ScrollTrigger }]) => {
-        if (cancelled) return;
-        gsap.registerPlugin(ScrollTrigger);
-        const media = gsap.matchMedia();
-        media.add("(prefers-reduced-motion: no-preference)", () => {
-          gsap.fromTo(node.querySelectorAll("path"), { strokeDashoffset: 1 }, {
-            strokeDashoffset: 0, ease: "none",
-            scrollTrigger: { trigger: node, start: "top 80%", end: "bottom 80%", scrub: true },
-          });
-        });
-        cleanup = () => media.revert();
-      }).catch(() => undefined);
-    }, { rootMargin: "240px" });
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        observer.disconnect();
+        void Promise.all([import("gsap"), import("gsap/ScrollTrigger")])
+          .then(([{ gsap }, { ScrollTrigger }]) => {
+            if (cancelled) return;
+            gsap.registerPlugin(ScrollTrigger);
+            const media = gsap.matchMedia();
+            media.add("(prefers-reduced-motion: no-preference)", () => {
+              gsap.fromTo(
+                node.querySelectorAll("path"),
+                { strokeDashoffset: 1 },
+                {
+                  strokeDashoffset: 0,
+                  ease: "none",
+                  scrollTrigger: {
+                    trigger: node,
+                    start: "top 80%",
+                    end: "bottom 80%",
+                    scrub: true,
+                  },
+                },
+              );
+            });
+            cleanup = () => media.revert();
+          })
+          .catch(() => undefined);
+      },
+      { rootMargin: "240px" },
+    );
     observer.observe(node);
     return () => {
       cancelled = true;
@@ -50,7 +65,15 @@ export function ApproachJourney({ approach }: { approach: typeof homepageContent
               <span aria-hidden>{index + 1}</span>
               {index < approach.steps.length - 1 && (
                 <svg viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden>
-                  <path d="M0 12 C40 -14 60 38 100 12" fill="none" stroke="currentColor" strokeWidth="2" pathLength="1" strokeDasharray="1" vectorEffect="non-scaling-stroke" />
+                  <path
+                    d="M0 12 C40 -14 60 38 100 12"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    pathLength="1"
+                    strokeDasharray="1"
+                    vectorEffect="non-scaling-stroke"
+                  />
                 </svg>
               )}
               <h3>{step.title}</h3>

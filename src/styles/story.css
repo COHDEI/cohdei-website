@@ -23,7 +23,9 @@
   line-height: 1.25;
   color: var(--color-glacier);
   cursor: pointer;
-  transition: background-color var(--duration-fast), color var(--duration-fast);
+  transition:
+    background-color var(--duration-fast),
+    color var(--duration-fast);
 }
 
 .health-tabs button:hover {
@@ -58,7 +60,9 @@
 .health-world {
   position: absolute;
   inset: 0 12.5%;
-  transition: opacity var(--duration-med), transform var(--duration-reveal) var(--ease-out);
+  transition:
+    opacity var(--duration-med),
+    transform var(--duration-reveal) var(--ease-out);
 }
 
 .health-world[data-active="false"] {
@@ -292,7 +296,8 @@
     transform: translateY(73px) scale(0.76, 0.87);
     opacity: 1;
   }
-  73%, 100% {
+  73%,
+  100% {
     transform: translateY(119px) scale(1.2, 0.06);
     opacity: 0;
   }
@@ -334,7 +339,8 @@
 }
 
 @keyframes valley-out {
-  0%, 35% {
+  0%,
+  35% {
     opacity: 1;
     clip-path: circle(72%);
   }

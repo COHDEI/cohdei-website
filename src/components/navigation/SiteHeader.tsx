@@ -41,7 +41,11 @@ function Submenu({ item, current }: { item: NavItem; current: string }) {
       </summary>
       <div className="sub-links">
         {item.children?.map((child) => (
-          <Link href={child.href} key={child.href} aria-current={current === child.href ? "page" : undefined}>
+          <Link
+            href={child.href}
+            key={child.href}
+            aria-current={current === child.href ? "page" : undefined}
+          >
             {child.label}
           </Link>
         ))}
@@ -59,15 +63,30 @@ function Links({ items, mobile = false }: { items: NavItem[]; mobile?: boolean }
           <Link
             href={item.href}
             className="nav-link"
-            aria-current={current === item.href ? "page" : current.startsWith(item.href) ? "location" : undefined}
+            aria-current={
+              current === item.href
+                ? "page"
+                : current.startsWith(item.href)
+                  ? "location"
+                  : undefined
+            }
           >
             {item.label}
           </Link>
           {item.children && <Submenu item={item} current={current} />}
         </div>
       ))}
-      <Link className="nav-action btn-motion" href="/get-involved/"
-        aria-current={current === "/get-involved/" ? "page" : current.startsWith("/get-involved/") ? "location" : undefined}>
+      <Link
+        className="nav-action btn-motion"
+        href="/get-involved/"
+        aria-current={
+          current === "/get-involved/"
+            ? "page"
+            : current.startsWith("/get-involved/")
+              ? "location"
+              : undefined
+        }
+      >
         Get involved <ArrowUpRight size={19} aria-hidden />
       </Link>
     </nav>
@@ -122,23 +141,42 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
       <div className="site-wrap header-bar">
         <BrandLink />
         <Links items={items} />
-        <button type="button" aria-label="Open menu" aria-haspopup="dialog" aria-controls={menuId}
-          className="menu-toggle" onClick={() => {
+        <button
+          type="button"
+          aria-label="Open menu"
+          aria-haspopup="dialog"
+          aria-controls={menuId}
+          className="menu-toggle"
+          onClick={() => {
             dialog.current?.showModal();
             close.current?.focus();
-          }}>
+          }}
+        >
           <Menu aria-hidden />
         </button>
         <noscript>
           <style>{".menu-toggle{display:none}"}</style>
-          <a href="#footer-navigation" className="lg:hidden min-h-11 inline-flex items-center">Menu</a>
+          <a href="#footer-navigation" className="lg:hidden min-h-11 inline-flex items-center">
+            Menu
+          </a>
         </noscript>
       </div>
-      <dialog ref={dialog} id={menuId} aria-label="Menu" className="mobile-menu" data-lenis-prevent="">
+      <dialog
+        ref={dialog}
+        id={menuId}
+        aria-label="Menu"
+        className="mobile-menu"
+        data-lenis-prevent=""
+      >
         <div className="site-wrap header-bar">
           <BrandLink dark />
-          <button type="button" aria-label="Close menu" ref={close} className="menu-toggle"
-            onClick={() => dialog.current?.close()}>
+          <button
+            type="button"
+            aria-label="Close menu"
+            ref={close}
+            className="menu-toggle"
+            onClick={() => dialog.current?.close()}
+          >
             <X aria-hidden />
           </button>
         </div>

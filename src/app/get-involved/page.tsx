@@ -8,7 +8,8 @@ import { createMetadata } from "@/lib/seo/metadata";
 
 export const metadata = createMetadata({
   title: "Get involved",
-  description: "Volunteer your time, contribute professional skills or explore an institutional partnership with COHDEI.",
+  description:
+    "Volunteer your time, contribute professional skills or explore an institutional partnership with COHDEI.",
   path: "/get-involved/",
 });
 
@@ -19,9 +20,15 @@ export default async function GetInvolvedPage() {
     <>
       <div className="site-wrap editorial-opening editorial-pair">
         <div>
-          <PageIntro eyebrow="Get involved" title={participation.title} body={participation.intro} />
+          <PageIntro
+            eyebrow="Get involved"
+            title={participation.title}
+            body={participation.intro}
+          />
           <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
-            <PrimaryAction href="/get-involved/volunteer/" tone="solid">Volunteer</PrimaryAction>
+            <PrimaryAction href="/get-involved/volunteer/" tone="solid">
+              Volunteer
+            </PrimaryAction>
             <TextLink href="/get-involved/partnerships/">Partner with us</TextLink>
           </div>
         </div>
@@ -39,7 +46,9 @@ export default async function GetInvolvedPage() {
               Start with the issue that affects daily life. It might be a long journey to a clinic
               or a water source shared by households and farms.
             </p>
-            <TextLink href="/contact/" className="mt-4">Contact options</TextLink>
+            <TextLink href="/contact/" className="mt-4">
+              Contact options
+            </TextLink>
           </Reveal>
         </div>
       </section>

@@ -11,7 +11,9 @@ export default function NotFound() {
         Check the address or choose a place to continue.
       </p>
       <div className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
-        <PrimaryAction href="/" tone="solid">Return home</PrimaryAction>
+        <PrimaryAction href="/" tone="solid">
+          Return home
+        </PrimaryAction>
         <TextLink href="/our-work/">Explore our work</TextLink>
       </div>
     </section>

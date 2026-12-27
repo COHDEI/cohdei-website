@@ -15,13 +15,17 @@ export function SiteFooter({ items }: { items: NavItem[] }) {
           </div>
           <nav id="footer-navigation" aria-label="Footer">
             {items.map((item) => (
-              <Link key={item.href} href={item.href}>{item.label}</Link>
+              <Link key={item.href} href={item.href}>
+                {item.label}
+              </Link>
             ))}
           </nav>
         </div>
         <div className="footer-end">
           <p>© {new Date().getFullYear()} COHDEI</p>
-          <a href="#content">Back to top <ArrowUp size={16} aria-hidden /></a>
+          <a href="#content">
+            Back to top <ArrowUp size={16} aria-hidden />
+          </a>
         </div>
       </div>
     </footer>

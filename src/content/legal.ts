@@ -2,7 +2,8 @@ export const legalContent = {
   privacy: {
     title: "Privacy",
     draft: true,
-    intro: "You can explore COHDEI’s work without creating an account or sharing your contact details.",
+    intro:
+      "You can explore COHDEI’s work without creating an account or sharing your contact details.",
     sections: [
       {
         heading: "Browsing this site",

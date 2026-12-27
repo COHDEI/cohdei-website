@@ -4,7 +4,8 @@ import { createMetadata } from "@/lib/seo/metadata";
 
 export const metadata = createMetadata({
   title: "Accessibility",
-  description: "Using keyboard navigation, reduced motion and the interactive One Health emblem on the COHDEI website.",
+  description:
+    "Using keyboard navigation, reduced motion and the interactive One Health emblem on the COHDEI website.",
   path: "/accessibility/",
 });
 

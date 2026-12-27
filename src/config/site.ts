@@ -10,10 +10,14 @@ export const siteConfig = {
 } as const;
 
 const email = z.string().trim().email();
-const application = z.string().trim().url().refine((value) => {
-  const url = URL.parse(value);
-  return url?.protocol === "https:" && !url.username && !url.password;
-});
+const application = z
+  .string()
+  .trim()
+  .url()
+  .refine((value) => {
+    const url = URL.parse(value);
+    return url?.protocol === "https:" && !url.username && !url.password;
+  });
 
 export function getPublicContact() {
   return {

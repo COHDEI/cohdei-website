@@ -35,10 +35,10 @@ test("approved logo, metadata, icon files and social preview", async ({ page, re
 test("desktop keyboard navigation and primary action", async ({ page }) => {
   await page.goto("/");
   await page.keyboard.press("Tab");
-  const skip = page.locator('a[href="#content"]');
+  const skip = page.locator(".skip-link");
   await expect(skip).toBeFocused();
   await skip.press("Enter");
-  await expect(page).toHaveURL(/#content$/);
+  await expect(page.locator("#content")).toBeFocused();
   const menu = page.locator('summary[aria-label="Show Our work links"]:visible');
   await menu.press("Enter");
   const submenu = page.locator('header a[href="/our-work/environmental-health/"]:visible');
@@ -52,6 +52,24 @@ test("desktop keyboard navigation and primary action", async ({ page }) => {
   await page.locator("header").getByRole("link", { name: /cohdei home/i }).click();
   await page.locator('[data-section="hero"] a[href="/our-work/"]').click();
   await expect(page).toHaveURL(/\/our-work\/?$/);
+});
+
+test("scroll draws the path through the approach", async ({ page }) => {
+  await page.goto("/");
+  const approach = page.locator('[data-section="approach"]');
+  const offset = () => approach.locator("ol path").first().evaluate(
+    (path) => Number.parseFloat(getComputedStyle(path).strokeDashoffset),
+  );
+  await approach.evaluate((section) => {
+    const y = window.scrollY + section.getBoundingClientRect().top;
+    window.scrollTo(0, y - window.innerHeight * 0.9);
+  });
+  await expect.poll(offset, { timeout: 10000 }).toBeGreaterThan(0.9);
+  await approach.evaluate((section) => {
+    const y = window.scrollY + section.getBoundingClientRect().bottom;
+    window.scrollTo(0, y - window.innerHeight * 0.5);
+  });
+  await expect.poll(offset).toBeLessThan(0.1);
 });
 
 test("phone rotation keeps the navigation reachable", async ({ page }) => {

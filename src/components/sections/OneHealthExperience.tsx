@@ -172,7 +172,8 @@ function Chapters({ detail }: StoryProps) {
           </div>
           <div className="health-copy">
             <p className="label text-[var(--color-sky)]">
-              One Health <span aria-hidden="true"> / </span> 0{stage + 1} of 0{healthChapters.length}
+              One Health <span aria-hidden="true"> / </span> 0{stage + 1} of 0
+              {healthChapters.length}
             </p>
             <div aria-live="polite" aria-atomic="true">
               <div key={chapter.id} className="health-caption">

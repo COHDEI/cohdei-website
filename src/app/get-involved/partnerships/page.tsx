@@ -8,7 +8,8 @@ import { createMetadata } from "@/lib/seo/metadata";
 
 export const metadata = createMetadata({
   title: "Partnerships",
-  description: "Potential areas of collaboration with COHDEI in health education, community learning and support for local leadership.",
+  description:
+    "Potential areas of collaboration with COHDEI in health education, community learning and support for local leadership.",
   path: "/get-involved/partnerships/",
 });
 
@@ -28,7 +29,12 @@ export default async function PartnershipsPage() {
             <p className="body-lg max-w-xl">{partnership.intro}</p>
           </div>
           <ImageReveal immediate className="relative aspect-[4/3] md:aspect-[5/2]">
-            <SiteImage image={partnership.image} priority sizes="100vw" className="object-[center_36%]" />
+            <SiteImage
+              image={partnership.image}
+              priority
+              sizes="100vw"
+              className="object-[center_36%]"
+            />
           </ImageReveal>
         </div>
       </div>
@@ -48,8 +54,8 @@ export default async function PartnershipsPage() {
           <div>
             <h2 className="display-sub">Partnership enquiries</h2>
             <p className="body-lg mt-4 max-w-xl">
-              A useful introduction describes your organisation, the community priority and
-              the expertise or resources you could contribute.
+              A useful introduction describes your organisation, the community priority and the
+              expertise or resources you could contribute.
             </p>
           </div>
           <div>

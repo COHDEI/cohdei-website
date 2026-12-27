@@ -39,10 +39,7 @@ export default async function FocusAreaPage({ params }: { params: Promise<{ slug
       <div className="site-wrap programme-intro editorial-opening">
         <PageIntro
           eyebrow={
-            <Link
-              href="/our-work/"
-              className="inline-flex min-h-11 items-center gap-2 hover:underline"
-            >
+            <Link href="/our-work/" className="cohdei-link">
               <ArrowLeft size={16} aria-hidden /> Our work
             </Link>
           }
@@ -73,11 +70,11 @@ export default async function FocusAreaPage({ params }: { params: Promise<{ slug
           {area.approach.map((item, step) => (
             <li key={item}>
               <Reveal>
-                <span className="label text-[var(--accent)]" aria-hidden>
+                <span className="label editorial-label" aria-hidden>
                   0{step + 1}
                 </span>
                 <h3 className="mt-3 text-xl font-semibold">{item}</h3>
-                <p className="mt-3 leading-relaxed text-[var(--color-slate)]">
+                <p className="mt-3 leading-relaxed text-[var(--color-muted)]">
                   {area.benefits[step]}
                 </p>
               </Reveal>

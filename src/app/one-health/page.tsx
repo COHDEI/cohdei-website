@@ -33,17 +33,13 @@ export default async function OneHealthPage() {
         </ImageReveal>
         <Reveal>
           <h2 className="display-sub">One Health in practice</h2>
-          <p className="body-lg mt-4 text-[var(--color-slate)]">{content.application}</p>
-          <h3 className="label mt-10 text-[var(--color-primary)]">Further reading</h3>
-          <p className="mt-3 text-[var(--color-slate)]">{content.sourceNote}</p>
+          <p className="body-lg mt-4">{content.application}</p>
+          <h3 className="label editorial-label mt-10">Further reading</h3>
+          <p className="mt-3 text-[var(--color-muted)]">{content.sourceNote}</p>
           <ul className="mt-3">
             {content.sources.map((source) => (
               <li key={source.href}>
-                <a
-                  href={source.href}
-                  className="inline-flex min-h-11 items-center gap-2 font-semibold text-[var(--color-primary)] underline-offset-4 hover:underline"
-                  rel="noreferrer"
-                >
+                <a href={source.href} className="cohdei-link" rel="noreferrer">
                   {source.label}
                   <ArrowUpRight className="shrink-0" size={18} aria-hidden />
                 </a>

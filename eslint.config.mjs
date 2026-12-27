@@ -11,7 +11,6 @@ const eslintConfig = defineConfig([
     "node_modules/**",
     "playwright-report/**",
     "coverage/**",
-    "public/brand/COHDEI-Website-Blue/**",
   ]),
 ]);
 

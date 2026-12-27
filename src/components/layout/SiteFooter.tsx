@@ -30,8 +30,12 @@ export function SiteFooter({ items }: { items: FooterGroup[] }) {
           </a>
         </div>
         <div className="footer-signature">
-          <Link href="/" aria-label="Return to the COHDEI homepage">
-            <Logo variant="dark" alt="" />
+          <Link href="/" aria-label={`Return to the COHDEI homepage — ${siteConfig.name}`}>
+            <Logo
+              variant="compactReverse"
+              wide={{ media: "(min-width: 38rem)", variant: "primaryReverse" }}
+              alt=""
+            />
           </Link>
           <p>{siteConfig.name}</p>
         </div>

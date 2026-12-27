@@ -93,11 +93,10 @@ function Links({ items, mobile = false }: { items: NavItem[]; mobile?: boolean }
   );
 }
 
-function BrandLink({ reversed = false }: { reversed?: boolean }) {
+function BrandLink() {
   return (
     <Link href="/" aria-label="COHDEI home" className="brand-link">
-      {!reversed && <Logo variant="header" className="brand-blue" alt="" />}
-      <Logo variant="dark" className="brand-white" alt="" />
+      <Logo variant="compact" wide={{ media: "(min-width: 80rem)", variant: "header" }} alt="" />
     </Link>
   );
 }
@@ -133,22 +132,12 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
     };
     dismiss();
     desktop.addEventListener("change", dismiss);
-    const hero = path === "/" ? document.querySelector(".home-hero") : null;
-    // The header stays transparent until its lower edge leaves the hero.
-    const updateSurface = () => {
-      const bottom = hero?.getBoundingClientRect().bottom ?? 0;
-      node.toggleAttribute("data-away", bottom <= node.offsetHeight);
-      node.toggleAttribute("data-scrolled", window.scrollY > 8);
-    };
+    const updateSurface = () => node.toggleAttribute("data-scrolled", window.scrollY > 8);
     updateSurface();
-    const resize = new ResizeObserver(updateSurface);
-    if (hero) resize.observe(hero);
-    resize.observe(node);
     window.addEventListener("scroll", updateSurface, { passive: true });
     window.addEventListener("pageshow", updateSurface);
     return () => {
       desktop.removeEventListener("change", dismiss);
-      resize.disconnect();
       window.removeEventListener("scroll", updateSurface);
       window.removeEventListener("pageshow", updateSurface);
     };
@@ -203,7 +192,7 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
       >
         <div className="menu-sheet">
           <div className="site-wrap header-bar">
-            <BrandLink reversed />
+            <BrandLink />
             <button
               type="button"
               aria-label="Close menu"
@@ -221,7 +210,6 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
               <Link href="/get-involved/partnerships/">Partnerships</Link>
             </div>
           </div>
-          <Logo variant="whiteEmblem" className="menu-watermark" alt="" />
         </div>
       </dialog>
     </header>

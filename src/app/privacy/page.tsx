@@ -16,7 +16,7 @@ export default function PrivacyPage() {
         {privacy.map(({ title, body }) => (
           <Reveal key={title} className="mt-8">
             <h2 className="text-xl tracking-tight">{title}</h2>
-            <p className="mt-2 leading-relaxed text-[var(--color-slate)]">{body}</p>
+            <p className="mt-2 leading-relaxed">{body}</p>
           </Reveal>
         ))}
       </div>

@@ -77,8 +77,8 @@ async function renderFallback(colorPath, dest) {
     .removeAlpha()
     .raw()
     .toBuffer({ resolveWithObject: true });
-  const out = Buffer.alloc(size * size * 3);
-  const background = [7, 41, 84];
+  // White outside the limb matches the uncoloured surface behind the live globe.
+  const out = Buffer.alloc(size * size * 3, 255);
   const centre = size / 2;
   const radius = size * 0.435;
   const yaw = (16 * Math.PI) / 180;
@@ -91,13 +91,7 @@ async function renderFallback(colorPath, dest) {
       const radiusSquared = nx * nx + ny * ny;
       const index = (y * size + x) * 3;
 
-      if (radiusSquared > 1) {
-        const glow = Math.max(0, 1 - (Math.sqrt(radiusSquared) - 1) / 0.045) ** 2;
-        out[index] = Math.min(255, background[0] + glow * 36);
-        out[index + 1] = Math.min(255, background[1] + glow * 88);
-        out[index + 2] = Math.min(255, background[2] + glow * 132);
-        continue;
-      }
+      if (radiusSquared > 1) continue;
 
       const nz = Math.sqrt(1 - radiusSquared);
       const tiltedY = ny * Math.cos(tilt) + nz * Math.sin(tilt);

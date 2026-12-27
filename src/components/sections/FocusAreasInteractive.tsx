@@ -18,7 +18,7 @@ export function FocusAreasInteractive({ areas }: { areas: FocusArea[] }) {
     >
       <div className="focus-intro">
         <Reveal>
-          <p className="label text-[var(--color-primary)]">Our work</p>
+          <p className="label text-[var(--color-accent-text)]">Our work</p>
           <h2 id="focus-heading" className="display-section mt-4">
             Our focus areas
           </h2>

@@ -14,11 +14,11 @@ export function PageIntro({
   return (
     <header className="editorial-intro hero-copy">
       <div>
-        <p className="label text-[var(--accent,var(--color-primary))]">{eyebrow}</p>
+        <p className="label editorial-label">{eyebrow}</p>
         <h1 className="editorial-title mt-4">{title}</h1>
       </div>
       <div>
-        <p className="body-lg max-w-xl text-[var(--color-slate)]">{body}</p>
+        <p className="body-lg max-w-xl text-[var(--color-body)]">{body}</p>
         {children}
       </div>
     </header>

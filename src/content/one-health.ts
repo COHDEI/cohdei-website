@@ -51,7 +51,7 @@ export const oneHealthContent = {
       id: "shared",
       label: "Shared health",
       title: "What if a village well runs dry?",
-      body: "A single change affects drinking water, crops and cattle. The white cross connects these concerns. Each calls for knowledge from more than one person or profession.",
+      body: "A single change affects drinking water, crops and cattle. The brown cross connects these concerns. Each calls for knowledge from more than one person or profession.",
       href: "/our-work/community-empowerment/",
       link: "Community leadership",
     },

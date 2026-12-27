@@ -18,19 +18,18 @@ export const metadata = createMetadata({
 });
 
 export default async function HomePage() {
-  const [{ hero, challenge, approach, communities, involved, donation }, areas] = await Promise.all([
-    contentRepository.getHomepage(),
-    contentRepository.getFocusAreas(),
-  ]);
+  const [{ hero, challenge, approach, communities, involved, donation }, areas] = await Promise.all(
+    [contentRepository.getHomepage(), contentRepository.getFocusAreas()],
+  );
 
   return (
     <>
       <HeroCinematic hero={hero} />
       <section className="site-wrap section-space water-question" data-section="challenge">
         <Reveal>
-          <p className="label text-[var(--color-water)]">The challenge</p>
+          <p className="label text-[var(--color-accent-text)]">The challenge</p>
           <h2 className="display-section mt-4">{challenge.title}</h2>
-          <p className="body-lg mt-6 text-[var(--color-slate)]">{challenge.body}</p>
+          <p className="body-lg mt-6 text-[var(--color-muted)]">{challenge.body}</p>
           <p className="body-lg mt-4 font-medium">{challenge.conclusion}</p>
           <TextLink href="/one-health/" className="mt-5">
             What is One Health?
@@ -61,7 +60,7 @@ export default async function HomePage() {
             </ImageReveal>
             <Reveal>
               <h2 className="display-sub">{communities.title}</h2>
-              <p className="mt-3 max-w-xl leading-relaxed text-[var(--color-slate)]">
+              <p className="mt-3 max-w-xl leading-relaxed text-[var(--color-muted)]">
                 {communities.body}
               </p>
               <TextLink className="mt-2" href="/our-work/community-empowerment/">
@@ -73,25 +72,23 @@ export default async function HomePage() {
         </div>
       </div>
 
-      <section className="home-involved" data-section="involved">
-        <div className="involved-photo">
-          <SiteImage image={involved.image} sizes="(max-width: 767px) 100vw, 48vw" defer />
+      <section className="home-involved site-wrap" data-section="involved">
+        <div className="involved-photo media-frame">
+          <SiteImage image={involved.image} sizes="(max-width: 767px) 90vw, 44vw" defer />
         </div>
-        <div className="site-wrap">
-          <Reveal>
-            <p className="label">Get involved</p>
-            <h2 className="display-section">{involved.title}</h2>
-            <p className="body-lg">{involved.intro}</p>
-            <div className="involved-options">
-              <PrimaryAction href={involved.volunteer.href} tone="light">
-                {involved.volunteer.title}
-              </PrimaryAction>
-              <TextLink href={involved.partner.href} tone="light">
-                {involved.partner.title}
-              </TextLink>
-            </div>
-          </Reveal>
-        </div>
+        <Reveal>
+          <p className="label">Get involved</p>
+          <h2 className="display-section">{involved.title}</h2>
+          <p className="body-lg">{involved.intro}</p>
+          <div className="involved-options">
+            <PrimaryAction href={involved.volunteer.href} tone="solid">
+              {involved.volunteer.title}
+            </PrimaryAction>
+            <TextLink href={involved.partner.href}>
+              {involved.partner.title}
+            </TextLink>
+          </div>
+        </Reveal>
       </section>
 
       <section
@@ -103,13 +100,13 @@ export default async function HomePage() {
           <SiteImage image={donation.left} sizes="(max-width: 767px) 42vw, 21vw" defer />
         </ImageReveal>
         <Reveal className="giving-copy">
-          <p className="label flex items-center justify-center gap-2 text-[var(--color-primary)]">
+          <p className="label flex items-center justify-center gap-2 text-[var(--color-accent-text)]">
             <Heart size={18} aria-hidden /> Donations
           </p>
           <h2 id="home-donate-title" className="display-section">
             {donation.title}
           </h2>
-          <p className="body-lg text-[var(--color-slate)]">{donation.body}</p>
+          <p className="body-lg text-[var(--color-muted)]">{donation.body}</p>
           <PrimaryAction href="/donate/" tone="solid">
             Explore giving options
           </PrimaryAction>

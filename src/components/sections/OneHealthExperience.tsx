@@ -68,7 +68,7 @@ function World({ active }: { active: boolean }) {
 
 function StoryLink({ detail }: StoryProps) {
   return (
-    <TextLink href={detail ? "/our-work/" : "/one-health/"} tone="light">
+    <TextLink href={detail ? "/our-work/" : "/one-health/"}>
       {detail ? "Explore our work" : "About One Health"}
     </TextLink>
   );
@@ -156,20 +156,15 @@ function Chapters({ detail }: StoryProps) {
             )}
           </div>
           <div className="health-copy">
-            <p className="label chapter-count">
-              <span>
-                {chapter.id === "together" ? "One Health" : "One Health · " + chapter.label}
-              </span>
-              <span>
-                0{stage + 1} / 0{healthChapters.length}
-              </span>
+            <p className="label chapter-topic">
+              {chapter.id === "together" ? "One Health" : "One Health · " + chapter.label}
             </p>
             <div aria-live="polite" aria-atomic="true">
               <div key={chapter.id} className="health-caption">
                 <h2 className="display-section" id="one-health-heading">
                   {chapter.title}
                 </h2>
-                <p className="body-lg text-white/90">{chapter.body}</p>
+                <p className="body-lg">{chapter.body}</p>
               </div>
             </div>
             <div className="health-actions">

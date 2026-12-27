@@ -19,24 +19,22 @@ export default async function PartnershipsPage() {
 
   return (
     <>
-      <div className="bg-[var(--color-deep)] text-white">
-        <div className="site-wrap editorial-opening">
-          <div className="hero-copy editorial-pair mb-10">
-            <div>
-              <p className="label text-[var(--color-sky)]">Partnerships</p>
-              <h1 className="editorial-title mt-4">{partnership.title}</h1>
-            </div>
-            <p className="body-lg max-w-xl">{partnership.intro}</p>
+      <div className="site-wrap pt-[clamp(2.5rem,5.5vw,5.75rem)]">
+        <div className="hero-copy editorial-pair mb-10">
+          <div>
+            <p className="label editorial-label">Partnerships</p>
+            <h1 className="editorial-title mt-4">{partnership.title}</h1>
           </div>
-          <ImageReveal immediate className="relative aspect-[4/3] md:aspect-[5/2]">
-            <SiteImage
-              image={partnership.image}
-              priority
-              sizes="100vw"
-              className="object-[center_36%]"
-            />
-          </ImageReveal>
+          <p className="body-lg max-w-xl">{partnership.intro}</p>
         </div>
+        <ImageReveal immediate className="relative aspect-[4/3] md:aspect-[5/2]">
+          <SiteImage
+            image={partnership.image}
+            priority
+            sizes="(max-width: 1540px) 90vw, 1376px"
+            className="object-[center_36%]"
+          />
+        </ImageReveal>
       </div>
       <section className="site-wrap section-space editorial-pair items-start">
         <h2 className="display-section">Where we could work together</h2>
@@ -44,12 +42,12 @@ export default async function PartnershipsPage() {
           {partnership.themes.map(({ title, body }) => (
             <Reveal key={title}>
               <h3 className="text-xl font-semibold">{title}</h3>
-              <p className="mt-3 leading-relaxed text-[var(--color-slate)]">{body}</p>
+              <p className="mt-3 leading-relaxed text-[var(--color-muted)]">{body}</p>
             </Reveal>
           ))}
         </div>
       </section>
-      <section className="bg-[var(--color-ice)]">
+      <section className="bg-[var(--color-sand)]">
         <Reveal className="site-wrap section-space editorial-pair">
           <div>
             <h2 className="display-sub">Partnership enquiries</h2>

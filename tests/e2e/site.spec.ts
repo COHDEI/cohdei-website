@@ -11,7 +11,7 @@ test.describe("public routes", () => {
       await expect(page.locator("link[rel=canonical]")).toHaveAttribute("href", /https?:\/\//);
       await expect(page.locator('meta[property="og:image"]').first()).toHaveAttribute(
         "content",
-        /\/brand\/social-blue\.png$/,
+        /\/brand\/social\.png$/,
       );
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible({ timeout: 5000 });
     });
@@ -111,7 +111,14 @@ test.describe("public routes", () => {
     await expect(menu).toBeVisible();
     await expect(menu.getByRole("button", { name: "Close menu" })).toBeFocused();
     await expect(page.locator("body")).toHaveCSS("overflow", "hidden");
-    for (const url of ["/about/", "/one-health/", "/our-work/", "/contact/", "/get-involved/", "/donate/"]) {
+    for (const url of [
+      "/about/",
+      "/one-health/",
+      "/our-work/",
+      "/contact/",
+      "/get-involved/",
+      "/donate/",
+    ]) {
       await expect(menu.locator(`a[href="${url}"]`).first()).toBeVisible();
     }
     await expectPageFits(page);

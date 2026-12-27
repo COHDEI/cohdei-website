@@ -19,7 +19,7 @@ export function EmblemExplorer({ topics }: { topics: Topics }) {
         ))}
       </div>
       <div className="min-w-0">
-        <p className="mb-4 text-[var(--color-slate)]">
+        <p className="mb-4 text-[var(--color-muted)]">
           Choose a symbol or a topic to explore the connections.
         </p>
         <div className="emblem-choices">
@@ -39,7 +39,7 @@ export function EmblemExplorer({ topics }: { topics: Topics }) {
               </div>
               <section data-topic={id} id={`explain-${id}`}>
                 <h2 className="display-sub">{title}</h2>
-                <p className="body-lg mt-4 max-w-prose text-[var(--color-slate)]">{body}</p>
+                <p className="body-lg mt-4 max-w-prose text-[var(--color-body)]">{body}</p>
                 <TextLink href={href} className="mt-3">
                   {link}
                 </TextLink>

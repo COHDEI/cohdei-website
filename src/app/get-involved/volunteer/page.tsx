@@ -39,7 +39,7 @@ export default async function VolunteerPage() {
           </div>
         </div>
       </div>
-      <section className="bg-[var(--color-ice)]">
+      <section className="bg-[var(--color-lilac)]">
         <Reveal className="site-wrap section-space editorial-pair">
           <div>
             <h2 className="display-sub">Volunteer enquiries</h2>
@@ -55,11 +55,7 @@ export default async function VolunteerPage() {
                   Registration takes place on an external form. Review your details before
                   submitting.
                 </p>
-                <a
-                  href={kobo}
-                  className="btn-motion inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-md)] bg-[var(--color-primary)] px-5 py-3 font-semibold text-white"
-                  rel="noreferrer"
-                >
+                <a href={kobo} className="btn-motion cohdei-action" rel="noreferrer">
                   Open volunteer registration <ArrowUpRight size={18} aria-hidden />
                 </a>
               </>

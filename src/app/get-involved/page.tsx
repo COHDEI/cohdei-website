@@ -37,7 +37,7 @@ export default async function GetInvolvedPage() {
           <SiteImage image={participation.image} priority />
         </ImageReveal>
       </div>
-      <section className="bg-[var(--color-ice)]">
+      <section className="bg-[var(--color-sand)]">
         <div className="site-wrap section-space editorial-pair">
           <Reveal>
             <h2 className="display-sub">A question about your community?</h2>

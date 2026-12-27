@@ -1,3 +1,69 @@
+.cohdei-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  gap: 0.625rem;
+  padding: 0.8rem 1.3rem;
+  border-radius: var(--radius-md);
+  font-size: 0.975rem;
+  font-weight: 650;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--color-on-action);
+  background: var(--color-action);
+}
+
+.cohdei-action:hover {
+  background: var(--color-action-hover);
+}
+
+.cohdei-action:active {
+  background: var(--color-action-active);
+}
+
+.cohdei-action-light {
+  --color-action: var(--color-surface);
+  --color-action-hover: var(--color-lilac);
+  --color-action-active: var(--color-selection);
+  --color-on-action: var(--color-primary);
+}
+
+.cohdei-link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-link);
+  font-weight: 650;
+  text-underline-offset: 0.25em;
+  transition: color var(--duration-fast);
+}
+
+.cohdei-link:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  color: var(--color-link-hover);
+}
+
+.cohdei-link:active {
+  color: var(--color-action-active);
+}
+
+.cohdei-link-light {
+  --color-link: var(--color-on-inverse);
+  --color-link-hover: var(--color-sand);
+  --color-action-active: var(--color-selection);
+}
+
+.cohdei-action svg,
+.cohdei-link svg {
+  flex-shrink: 0;
+}
+
+.editorial-label {
+  color: var(--color-accent-text);
+}
+
 .editorial-opening {
   padding-block: clamp(2.5rem, 5.5vw, 5.75rem) clamp(4rem, 7vw, 7rem);
 }
@@ -38,7 +104,7 @@
   gap: 1rem;
   list-style: none;
   cursor: pointer;
-  color: var(--color-deep);
+  color: var(--color-link);
   font-weight: 650;
   padding-block: 0.75rem;
 }
@@ -48,6 +114,7 @@
 }
 
 .editorial-disclosure summary svg {
+  color: var(--color-accent);
   transition: transform var(--duration-fast) var(--ease-out);
 }
 
@@ -55,13 +122,15 @@
   transform: rotate(45deg);
 }
 
-.editorial-disclosure summary:hover,
+.editorial-disclosure summary:is(:hover, :focus-visible),
 .editorial-disclosure[open] summary {
-  color: var(--color-primary);
+  color: var(--color-link-hover);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
 }
 
 .editorial-disclosure p {
-  color: var(--color-slate);
+  color: var(--color-muted);
 }
 
 /* The supplied emblem stays intact. Labels on top provide secondary pointer targets. */
@@ -129,7 +198,6 @@
 }
 
 .emblem-choice {
-  --accent: var(--color-deep);
   position: relative;
 }
 
@@ -148,8 +216,8 @@
   align-items: center;
   padding: 0.5rem 0.8rem;
   border-radius: var(--radius-md);
-  background: var(--color-ice);
-  color: var(--color-deep);
+  background: var(--color-lilac);
+  color: var(--color-link);
   font-weight: 600;
   font-size: 0.94rem;
   transition:
@@ -158,19 +226,25 @@
 }
 
 .emblem-choice input:focus-visible + span {
-  outline: 3px solid var(--color-primary);
+  outline: 3px solid var(--color-focus);
   outline-offset: 2px;
 }
 
-.emblem-choice:hover span,
-.emblem-choice input:checked + span {
-  background: var(--accent);
-  color: white;
+.emblem-choice:hover span {
+  background: var(--color-selection);
+  color: var(--color-link-hover);
 }
 
 .emblem-choice input:checked + span {
+  background: var(--color-action);
+  color: var(--color-on-action);
   text-decoration: underline;
   text-underline-offset: 0.3em;
+}
+
+.emblem-choice input:active + span {
+  background: var(--color-action-active);
+  color: var(--color-on-action);
 }
 
 .emblem-choices [data-topic] {
@@ -184,33 +258,14 @@
   display: none;
 }
 
-[data-programme="human-health"],
-.emblem-choice[data-part="people"] {
-  --accent: var(--color-primary);
-}
-
-[data-programme="animal-health"],
-.emblem-choice[data-part="animals"] {
-  --accent: var(--color-earth);
-}
-
-[data-programme="environmental-health"],
-.emblem-choice[data-part="plants"] {
-  --accent: var(--color-plant);
-}
-
-[data-programme="community-empowerment"] {
-  --accent: var(--color-primary);
-}
-
-.emblem-choice[data-part="water"],
-[data-programme="environmental-health"] .programme-context {
-  --accent: var(--color-water);
-}
-
 .programme-context {
-  background: color-mix(in srgb, var(--accent) 7%, white);
-  color: var(--color-deep);
+  background: var(--color-sand);
+  color: var(--color-body);
+}
+
+[data-programme="human-health"] .programme-context,
+[data-programme="community-empowerment"] .programme-context {
+  background: var(--color-lilac);
 }
 
 .programme-context h2 {
@@ -249,6 +304,16 @@
 
 .work-index h2 {
   overflow-wrap: anywhere;
+}
+
+.work-index a:is(:hover, :focus-visible) h2 {
+  color: var(--color-link-hover);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.work-index a:active h2 {
+  color: var(--color-action-active);
 }
 
 [data-programme="animal-health"] :is(.programme-photo, .work-thumb) {
@@ -366,5 +431,9 @@
 @media (forced-colors: active) {
   .emblem-choice span {
     border: 1px solid ButtonText;
+  }
+
+  .emblem-choice input:checked + span {
+    border-color: Highlight;
   }
 }

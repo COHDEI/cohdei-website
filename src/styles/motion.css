@@ -98,7 +98,8 @@
   }
 
   /* Keyboard focus takes precedence even if it arrives mid-animation. */
-  .page-enter :focus-within:is(.reveal, .editorial-intro, .focus-entry, .work-index article)
+  .page-enter
+    :focus-within:is(.reveal, .editorial-intro, .focus-entry, .work-index article)
     :is(h1, h2, h3, p, picture, .focus-note):not(.editorial-disclosure *) {
     animation-delay: 0ms !important;
     animation-duration: 1ms !important;

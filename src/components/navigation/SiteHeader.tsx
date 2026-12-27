@@ -114,6 +114,23 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
   const menuId = useId();
   const [open, setOpen] = useState(false);
 
+  function closeMenu() {
+    const menu = dialog.current;
+    if (!menu?.open || menu.hasAttribute("data-closing")) return;
+
+    // Keep the native focus trap until the white reveal finishes. If animations
+    // are disabled or cancelled, release the dialog immediately.
+    menu.setAttribute("data-closing", "");
+    const exit = menu.getAnimations?.().find((animation) => {
+      return animation instanceof CSSAnimation && animation.animationName === "menu-depart";
+    });
+    const finish = () => {
+      if (menu.hasAttribute("data-closing")) menu.close();
+    };
+    if (exit) void exit.finished.then(finish, finish);
+    else finish();
+  }
+
   useEffect(() => {
     const node = header.current;
     const menu = dialog.current;
@@ -123,7 +140,8 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
       menu.close();
       node.querySelectorAll("details").forEach((detail) => (detail.open = false));
     };
-    dismiss();
+    // A link may change the route while its menu exit is still playing.
+    if (!menu.hasAttribute("data-closing")) dismiss();
     desktop.addEventListener("change", dismiss);
     const updateSurface = () => node.toggleAttribute("data-scrolled", window.scrollY > 8);
     updateSurface();
@@ -143,7 +161,10 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
       data-home={path === "/" ? "" : undefined}
       onClick={(event) => {
         if (!(event.target instanceof Element) || !event.target.closest("a")) return;
-        dialog.current?.close();
+        if (dialog.current?.open) {
+          closeMenu();
+          return;
+        }
         event.currentTarget.querySelectorAll("details").forEach((detail) => (detail.open = false));
       }}
     >
@@ -158,6 +179,7 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
           aria-controls={menuId}
           className="menu-toggle"
           onClick={() => {
+            dialog.current?.removeAttribute("data-closing");
             dialog.current?.showModal();
             setOpen(true);
             close.current?.focus({ preventScroll: true });
@@ -178,7 +200,13 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
         aria-label="Menu"
         className="mobile-menu"
         data-lenis-prevent=""
-        onClose={() => {
+        onCancel={(event) => {
+          event.preventDefault();
+          closeMenu();
+        }}
+        onClose={(event) => {
+          if (event.currentTarget.open) return;
+          event.currentTarget.removeAttribute("data-closing");
           setOpen(false);
           dialog.current?.querySelectorAll("details").forEach((detail) => (detail.open = false));
         }}
@@ -191,7 +219,7 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
               aria-label="Close menu"
               ref={close}
               className="menu-toggle"
-              onClick={() => dialog.current?.close()}
+              onClick={closeMenu}
             >
               <MenuIcon />
             </button>

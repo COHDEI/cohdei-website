@@ -2,6 +2,7 @@
 
 ## 27 December 2026
 
+- Set the hero height to one dynamic viewport, including the sticky header. Added gentle camera movement, scroll-linked photograph pairs, directional chapter transitions, staggered footer entrances and a white circular menu exit. Added browser coverage for the viewport height, direction and both menu exit actions.
 - Integrated the new COHDEI-Brand SVG pairs and supplied icons. Four registered photographs illustrate farming, health outreach and community life in a full-width slideshow. The headline and actions stay in place. Removed the slideshow controls and trackers. Reduced motion keeps the lead image still. Reduced the navigation logo, kept the open and close buttons icon-only and fixed touch selection below an expanded mobile submenu.
 - Rebuilt the footer with responsive navigation groups and a separate utility row. Added warm contrast to the opening and replaced underlines with other selection cues.
 - Updated interiors, focus indicators, the six photographic chapters and the Earth fallback. The production build checks the artwork and creates a new social preview.

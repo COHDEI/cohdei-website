@@ -46,7 +46,7 @@ export function HeroSlideshow({ slides }: { slides: Slides }) {
   }, [running, active, requested, ready, failed, slides.length]);
 
   return (
-    <div ref={frame} className="hero-photo">
+    <div ref={frame} className="hero-photo" data-playing={running}>
       {slides.map((slide, index) => {
         // Mount only requested photographs. Keep the last successful one visible until load.
         if (index !== requested && index !== active && !ready.includes(index)) return null;

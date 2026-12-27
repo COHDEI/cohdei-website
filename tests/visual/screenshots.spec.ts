@@ -128,6 +128,12 @@ for (const { width, height, name } of matrix.slice(0, 2)) {
     await page.locator('summary[aria-label="Show Our work links"]:visible').click();
     await page.waitForTimeout(500);
     await capture(page, `${folder}/submenu`);
+    if (width < 1024) {
+      await page.getByRole("button", { name: "Close menu" }).click();
+      await page.waitForTimeout(125);
+      await capture(page, `${folder}/menu-closing`);
+      await expect(page.getByRole("dialog")).toBeHidden();
+    }
   });
 
   test(`${name} reduced motion and emblem detail`, async ({ page }) => {

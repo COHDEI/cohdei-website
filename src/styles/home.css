@@ -1,11 +1,18 @@
+/* The sticky header occupies the first strip of the same viewport. */
+.page-enter:has(> .home-hero) {
+  display: flow-root;
+}
 .home-hero {
   position: relative;
   isolation: isolate;
   display: grid;
-  align-items: center;
-  min-height: clamp(34rem, 50vw, 62rem);
-  padding-block: clamp(3rem, 7vw, 8rem);
-  background: var(--hero-tint);
+  align-items: safe center;
+  margin-block-start: calc(-1 * var(--bar-height));
+  height: 100vh;
+  height: 100dvh;
+  padding-block-start: var(--bar-height);
+  overflow: auto;
+  background: linear-gradient(var(--color-white) var(--bar-height), var(--hero-tint) 0);
 }
 .hero-photo,
 .hero-photo::after {
@@ -13,6 +20,7 @@
   inset: 0;
 }
 .hero-photo {
+  top: var(--bar-height);
   z-index: -1;
   overflow: hidden;
 }
@@ -33,7 +41,7 @@
   opacity: 1;
   transition: opacity var(--duration-slow) ease;
 }
-@media (min-width: 48rem) {
+@media (min-width: 48rem) and (orientation: landscape), (min-width: 35rem) and (max-height: 29rem) {
   .hero-slide[data-scene="outreach"] img {
     left: 19%;
     width: 102%;
@@ -329,34 +337,48 @@
   .water-question {
     grid-template-columns: 1fr;
   }
+  .water-photos,
+  .home-involved .involved-photo {
+    grid-area: auto;
+  }
+  .home-involved .involved-photo {
+    aspect-ratio: 1.6;
+  }
+  .involved-options {
+    margin-top: 1.5rem;
+  }
+}
+@media (orientation: portrait), (max-width: 34.99rem), (max-width: 47.99rem) and (min-height: 29.01rem) {
   .home-hero {
-    --scene: clamp(14rem, 78vw, 25rem);
-    min-height: 0;
-    padding-block: var(--scene) 2.75rem;
+    grid-template-rows: minmax(0, 1fr) auto;
+    padding-bottom: max(clamp(1rem, 5dvh, 3.5rem), env(safe-area-inset-bottom));
+  }
+  .hero-photo {
+    position: relative;
+    inset: auto;
+    height: 100%;
   }
   .hero-photo img {
     left: 0;
     width: 100%;
-    height: calc(var(--scene) * 1.28);
     object-position: 46% 38%;
   }
   .hero-slide[data-scene="visit"] img {
-    object-position: 62% 40%;
+    object-position: 58% 40%;
   }
   .hero-slide[data-scene="community"] img {
     object-position: 50% 45%;
   }
   .hero-photo::after {
-    background: linear-gradient(
-      0deg,
-      var(--hero-tint) calc(100% - var(--scene) * 1.28),
-      var(--hero-veil) calc(100% - var(--scene)),
-      transparent calc(100% - var(--scene) * 0.77)
-    );
+    background: linear-gradient(0deg, var(--hero-tint), transparent 21%);
+  }
+  .home-hero .hero-copy {
+    max-width: 36rem;
+    padding-top: clamp(0.5rem, 1.5dvh, 1.25rem);
   }
   .home-hero .hero-copy > *,
   .home-hero .hero-copy .body-lg {
-    max-width: 31rem;
+    max-width: 100%;
   }
   .home-hero h1 {
     font-size: clamp(2rem, 10.35vw, 3.6rem);
@@ -377,21 +399,8 @@
   .hero-actions .btn-motion {
     padding-inline: 0.95rem;
   }
-  .water-photos,
-  .home-involved .involved-photo {
-    grid-area: auto;
-  }
-  .home-involved .involved-photo {
-    aspect-ratio: 1.6;
-  }
-  .involved-options {
-    margin-top: 1.5rem;
-  }
 }
 @media (max-width: 22rem) {
-  .home-hero {
-    --scene: 63vw;
-  }
   .home-hero .body-lg {
     font-size: 1rem;
     line-height: 1.5;
@@ -407,38 +416,87 @@
     padding-inline: 0.75rem;
   }
 }
-@media (min-width: 48rem) and (max-width: 63.99rem) and (max-height: 29rem) {
-  .home-hero {
-    min-height: calc(100svh - var(--bar-height));
-    padding-block: 1.5rem;
+@media (min-width: 35rem) and (max-height: 29rem) {
+  .home-hero .hero-copy > *,
+  .home-hero .hero-copy .body-lg {
+    max-width: 42vw;
+  }
+  .home-hero .label {
+    font-size: 0.625rem;
+    letter-spacing: 0.08em;
   }
   .hero-photo img {
     object-position: 12% 38%;
   }
   .home-hero h1 {
-    font-size: 2.125rem;
-    margin: 0.625rem 0 1.125rem;
+    font-size: clamp(1.55rem, 4vw, 2.125rem);
+    margin: 0.5rem 0 0.75rem;
   }
   .home-hero .body-lg {
-    font-size: 1rem;
-    line-height: 1.45;
+    font-size: clamp(0.875rem, 2vw, 1rem);
+    line-height: 1.4;
   }
   .hero-actions {
-    margin-top: 1rem;
+    margin-top: 0.75rem;
+    gap: 0.625rem;
+  }
+  .hero-actions a {
+    font-size: clamp(0.8125rem, 1.9vw, 0.925rem);
+  }
+  .hero-actions .btn-motion {
+    padding-inline: 0.65rem;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
+  /* Keep the reading surface still while each photograph eases into its crop. */
+  .hero-slide[data-active="true"] picture {
+    transform-origin: 68% 40%;
+    animation: hero-focus 8s cubic-bezier(0.18, 0.48, 0.45, 1) both paused;
+  }
+  .hero-photo[data-playing="true"] .hero-slide[data-active="true"] picture {
+    animation-play-state: running;
+  }
+  .hero-slide[data-scene="visit"] picture {
+    transform-origin: 82% 56%;
+  }
+  .hero-slide[data-scene="community"] picture {
+    transform-origin: 58% 42%;
+  }
   .home-hero .label {
     animation: enter 550ms var(--ease-out);
   }
   .home-hero h1 {
     animation: title-unfold 650ms var(--ease-out);
   }
+  .home-hero h1 span {
+    display: inline-block;
+    animation: word-arrive 720ms 135ms var(--ease-out) backwards;
+  }
   .home-hero .body-lg {
     animation: enter 610ms 110ms var(--ease-out) backwards;
   }
   .hero-actions {
     animation: enter 600ms 210ms var(--ease-out) both;
+  }
+}
+@keyframes hero-focus {
+  from {
+    transform: scale(1.055);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes word-arrive {
+  from {
+    opacity: 0;
+    translate: 0 0.45em;
+    clip-path: inset(0 0 100%);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    clip-path: inset(-0.15em);
   }
 }
 @keyframes title-unfold {

@@ -292,20 +292,70 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .health-story {
+    --chapter-direction: 1;
+  }
+  .health-story[data-direction="backward"] {
+    --chapter-direction: -1;
+  }
   .health-actions button:active {
     transform: translateY(1px);
   }
-  .chapter-photo img {
-    animation: settle 950ms var(--ease-out);
+  .health-actions button svg,
+  .chapter-preview img {
+    transition: transform var(--duration-med) var(--ease-out);
   }
-  .health-caption,
-  .health-emblem {
-    animation: enter 500ms var(--ease-out);
+  .health-actions .chapter-back:is(:hover, :focus-visible) svg {
+    transform: translateX(-0.15rem);
+  }
+  .health-actions button:not(.chapter-back):is(:hover, :focus-visible) svg {
+    transform: translateX(0.15rem);
+  }
+  .health-tabs button:is(:hover, :focus-visible) .chapter-preview img {
+    transform: scale(1.05);
+  }
+
+  /* Only incoming content moves. Tab targets and the image frame stay fixed. */
+  .health-story.is-revealed .chapter-photo img {
+    animation: chapter-photo-in var(--duration-slow) var(--ease-out);
+  }
+  .health-story.is-revealed .health-caption :is(h2, p) {
+    animation: chapter-copy-in var(--duration-reveal) var(--ease-out) backwards;
+  }
+  .health-story.is-revealed .health-caption p {
+    animation-delay: 65ms;
+  }
+  .health-story.is-revealed :is(.health-emblem, .health-world[data-active="true"]) {
+    animation: chapter-detail-in var(--duration-reveal) var(--ease-out) 110ms backwards;
   }
 }
-@keyframes settle {
+@keyframes chapter-photo-in {
   from {
-    transform: scale(1.06);
-    opacity: 0.5;
+    transform: translateX(calc(3% * var(--chapter-direction))) scale(1.07);
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes chapter-copy-in {
+  from {
+    transform: translateX(calc(0.875rem * var(--chapter-direction)));
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes chapter-detail-in {
+  from {
+    transform: translateY(0.875rem);
+    opacity: 0.35;
+  }
+  to {
+    transform: none;
+    opacity: 1;
   }
 }

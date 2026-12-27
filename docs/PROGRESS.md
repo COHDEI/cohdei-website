@@ -3,6 +3,7 @@
 ## 27 December 2026
 
 - Integrated the new COHDEI-Brand SVG pairs and supplied icons. A full-width background photograph frames the purple headline. Reduced the navigation logo, kept the open and close buttons icon-only and fixed touch selection below an expanded mobile submenu.
+- Rebuilt the footer with responsive navigation groups and a separate utility row. Added warm contrast to the opening and replaced underlines with other selection cues.
 - Updated interiors, focus indicators, the six photographic chapters and the Earth fallback. The production build checks the artwork and creates a new social preview.
 - Added checks for logo selection, focus, text contrast, reflow, menu targets and 404 keyboard recovery. See [PR #7](https://github.com/COHDEI/cohdei-website/pull/7/checks) and the [visual review](20-VISUAL-REVIEW.md).
 

@@ -4,7 +4,7 @@ Motion should make a relationship or a change of state easy to follow. Readers c
 
 ## One Health story
 
-The homepage and One Health page share six photographic chapters. Readers can select a thumbnail, go back, advance or start again. The tab list supports arrow keys, Home and End. The active photograph has descriptive alternative text. The chapter label and underline show the current selection.
+The homepage and One Health page share six photographic chapters. Readers can select a thumbnail, go back, advance or start again. The tab list supports arrow keys, Home and End. The active photograph has descriptive alternative text. The selected chapter has a heavier label and a ring around its thumbnail.
 
 The first image pairs an aerial view of farmland and a river with the Africa-facing globe. Later photographs show a watercourse, a tea harvest, a herd, a health check and a conversation outside a home. The approved emblem appears beside the final photograph. This sequence illustrates a question about where to put a community water point. The photographs come from different places and do not document a COHDEI project.
 

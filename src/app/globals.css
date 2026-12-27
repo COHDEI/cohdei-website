@@ -29,6 +29,10 @@ main {
   flex: 1;
 }
 
+a {
+  text-decoration: none;
+}
+
 ::selection {
   background: var(--color-selection);
   color: var(--color-heading);

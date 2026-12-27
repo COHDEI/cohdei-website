@@ -8,6 +8,13 @@ test.describe("public routes", () => {
       expect(response?.ok()).toBeTruthy();
       await expect(page.locator("main")).toBeVisible();
       await expectPageFits(page);
+      const text = page.locator("a, summary, button, h1, h2, h3");
+      const underlined = await text.evaluateAll((nodes) =>
+        nodes
+          .filter((node) => getComputedStyle(node).textDecorationLine.includes("underline"))
+          .map((node) => node.textContent),
+      );
+      expect(underlined).toEqual([]);
       await expect(page.locator("link[rel=canonical]")).toHaveAttribute("href", /https?:\/\//);
       await expect(page.locator('meta[property="og:image"]').first()).toHaveAttribute(
         "content",

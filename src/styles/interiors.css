@@ -36,12 +36,11 @@
   gap: 0.5rem;
   color: var(--color-link);
   font-weight: 650;
-  text-underline-offset: 0.25em;
+  text-decoration: none;
   transition: color var(--duration-fast);
 }
 
 .cohdei-link:is(:hover, :focus-visible) {
-  text-decoration: underline;
   color: var(--color-link-hover);
 }
 
@@ -125,8 +124,6 @@
 .editorial-disclosure summary:is(:hover, :focus-visible),
 .editorial-disclosure[open] summary {
   color: var(--color-link-hover);
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
 }
 
 .editorial-disclosure p {
@@ -238,8 +235,20 @@
 .emblem-choice input:checked + span {
   background: var(--color-action);
   color: var(--color-on-action);
-  text-decoration: underline;
-  text-underline-offset: 0.3em;
+}
+
+.emblem-choice span::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.45rem;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+}
+
+.emblem-choice input:checked + span::before {
+  background: currentColor;
+  border-width: 0.25rem;
 }
 
 .emblem-choice input:active + span {
@@ -308,8 +317,10 @@
 
 .work-index a:is(:hover, :focus-visible) h2 {
   color: var(--color-link-hover);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+}
+
+.work-index a:is(:hover, :focus-visible) svg {
+  color: var(--color-link-hover);
 }
 
 .work-index a:active h2 {

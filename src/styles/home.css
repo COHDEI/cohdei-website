@@ -5,7 +5,7 @@
   align-items: center;
   min-height: clamp(34rem, 50vw, 62rem);
   padding-block: clamp(3rem, 7vw, 8rem);
-  background: var(--color-page);
+  background: var(--hero-tint);
 }
 .hero-photo,
 .hero-photo::after {
@@ -17,18 +17,19 @@
   overflow: hidden;
 }
 .hero-photo img {
-  width: 120%;
+  left: 6%;
+  width: 115%;
   max-width: none;
-  object-position: 12% 33%;
+  object-position: 14% 31%;
 }
 .hero-photo::after {
   content: "";
   background: linear-gradient(
     90deg,
-    var(--color-page),
-    var(--hero-veil) 24%,
-    var(--hero-soft) 42%,
-    transparent 54%
+    var(--hero-tint) 6%,
+    var(--hero-veil) 20%,
+    var(--hero-soft) 45%,
+    transparent 56%
   );
 }
 .home-hero .hero-copy > * {
@@ -39,22 +40,13 @@
   color: var(--color-accent-text);
 }
 .home-hero h1 {
-  margin: 1.2rem 0 2rem;
+  margin: 1.2rem 0 1.45rem;
   font-size: clamp(2.25rem, 4.65vw, 4.5rem);
   line-height: 1.055;
   letter-spacing: -0.054em;
 }
 .home-hero h1 span {
-  position: relative;
-  display: inline-block;
-}
-.home-hero h1 svg {
-  position: absolute;
-  right: 0;
-  bottom: -0.23em;
-  width: 100%;
-  height: 0.24em;
-  color: var(--color-accent);
+  color: var(--color-accent-text);
 }
 .home-hero .hero-copy .body-lg {
   max-width: min(35vw, 29rem);
@@ -154,8 +146,6 @@
 }
 .focus-entry:is(:focus-visible, :hover) h3 {
   color: var(--color-link-hover);
-  text-decoration: underline;
-  text-underline-offset: 0.15em;
 }
 .focus-entry:is(:focus-visible, :hover) img {
   transform: scale(1.055);
@@ -310,9 +300,10 @@
   .home-hero {
     --scene: clamp(14rem, 78vw, 25rem);
     min-height: 0;
-    padding-block: var(--scene) 1rem;
+    padding-block: var(--scene) 2.75rem;
   }
   .hero-photo img {
+    left: 0;
     width: 100%;
     height: calc(var(--scene) * 1.28);
     object-position: 46% 38%;
@@ -320,7 +311,7 @@
   .hero-photo::after {
     background: linear-gradient(
       0deg,
-      var(--color-page) calc(100% - var(--scene) * 1.28),
+      var(--hero-tint) calc(100% - var(--scene) * 1.28),
       var(--hero-veil) calc(100% - var(--scene)),
       transparent calc(100% - var(--scene) * 0.77)
     );
@@ -331,7 +322,7 @@
   }
   .home-hero h1 {
     font-size: clamp(2rem, 10.35vw, 3.6rem);
-    margin: 0.9rem 0 1.65rem;
+    margin: 0.9rem 0 1.15rem;
     max-width: 9em;
   }
   .home-hero .label {
@@ -361,7 +352,7 @@
 }
 @media (max-width: 22rem) {
   .home-hero {
-    --scene: 67vw;
+    --scene: 63vw;
   }
   .home-hero .body-lg {
     font-size: 1rem;
@@ -408,17 +399,8 @@
   .home-hero .body-lg {
     animation: enter 610ms 110ms var(--ease-out) backwards;
   }
-  .home-hero h1 svg path {
-    stroke-dasharray: 1;
-    animation: trace 800ms 330ms var(--ease-out) both;
-  }
   .hero-actions {
     animation: enter 600ms 210ms var(--ease-out) both;
-  }
-}
-@keyframes trace {
-  from {
-    stroke-dashoffset: 1;
   }
 }
 @keyframes title-unfold {

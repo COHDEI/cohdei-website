@@ -16,7 +16,7 @@ White space, photography and typography separate most sections. The target balan
 | Selection and divider                           | `#EDE5F2`, `#E8E0EB`  |
 | Control boundaries                              | `#876F90`             |
 
-Keep ordinary white text on deep purple. Use dark brown for text on white. Keep Earth textures and photography in natural colour.
+Keep ordinary white text on deep purple. Use dark brown for text on white. Keep Earth textures and photography in natural colour. The hero mixes 16% kraft into sand under the text and lets the photograph show through away from the reading area. Use arrows, dots, weight and keyboard focus outlines to mark interactive states. Keep all text free of underlines.
 
 Montserrat sets headlines. Inter sets text and controls. Both use Next font self-hosting. The logo has its own outlined type. Headings use balanced wrapping and a fluid scale. Keep descriptions short and give the next action a specific label.
 

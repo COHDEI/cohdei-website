@@ -49,12 +49,12 @@ export default function GlobalError({ reset }: { reset: () => void }) {
                 border: 0,
                 background: "transparent",
                 color: "inherit",
-                textDecoration: "underline",
                 font: "inherit",
+                fontWeight: 700,
                 cursor: "pointer",
               }}
             >
-              Return home
+              Return home <span aria-hidden="true">→</span>
             </button>
           </div>
         </main>

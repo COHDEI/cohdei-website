@@ -9,25 +9,13 @@ export function HeroCinematic({ hero }: { hero: Hero }) {
   return (
     <section className="home-hero" data-section="hero" aria-labelledby="home-title">
       <div className="hero-photo">
-        <SiteImage image={hero.image} priority sizes="(max-width: 767px) 100vw, 120vw" />
+        <SiteImage image={hero.image} priority sizes="(max-width: 767px) 100vw, 115vw" />
       </div>
       <div className="hero-copy site-wrap">
         <p className="label">{hero.eyebrow}</p>
         <h1 id="home-title">
           {hero.title.slice(0, lastWord)}
-          <span>
-            {hero.title.slice(lastWord)}
-            <svg aria-hidden="true" viewBox="0 0 420 20" preserveAspectRatio="none">
-              <path
-                pathLength="1"
-                d="M4 16 Q141 -5 413 12"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="5"
-                strokeLinecap="round"
-              />
-            </svg>
-          </span>
+          <span>{hero.title.slice(lastWord)}</span>
         </h1>
         <p className="body-lg">{hero.support}</p>
         <div className="hero-actions">

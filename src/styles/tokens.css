@@ -33,8 +33,10 @@
   --color-scrim: rgb(42 17 60 / 78%);
   --color-shadow: rgb(48 38 54 / 8%);
 
-  --hero-veil: color-mix(in srgb, var(--color-page) 95%, transparent);
-  --hero-soft: color-mix(in srgb, var(--color-page) 83%, transparent);
+  --hero-tint: color-mix(in srgb, var(--color-kraft) 16%, var(--color-sand));
+  --hero-veil: color-mix(in srgb, var(--hero-tint) 92%, transparent);
+  --hero-soft: color-mix(in srgb, var(--color-sand) 81%, transparent);
+  --footer-divider: color-mix(in srgb, var(--color-on-inverse) 20%, transparent);
 
   --space-gutter: clamp(1.125rem, 5.55vw, 6rem);
   --content-max: 86rem;

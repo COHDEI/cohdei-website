@@ -90,8 +90,14 @@
 }
 .nav-action {
   justify-content: center;
-  gap: 0.625rem;
-  padding: 0.85rem 1.35rem;
+  width: fit-content;
+  min-height: var(--button-height);
+  gap: 0.5rem;
+  padding: var(--button-padding);
+  font-family: var(--font-inter), sans-serif;
+  font-size: var(--button-text);
+  font-weight: 650;
+  line-height: 1.4;
   border-radius: var(--radius-md);
   background-color: var(--color-action);
   color: var(--color-on-action);
@@ -124,8 +130,8 @@
   display: inline-flex;
   align-items: center;
   flex: none;
-  width: 46px;
-  height: 46px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   background: transparent;
   color: inherit;
@@ -134,8 +140,8 @@
 .menu-symbol {
   display: block;
   position: relative;
-  width: 46px;
-  height: 46px;
+  width: 44px;
+  height: 44px;
   transition: scale var(--duration-fast) var(--ease-out);
 }
 .menu-toggle:active .menu-symbol {
@@ -143,16 +149,16 @@
 }
 .menu-symbol span {
   position: absolute;
-  left: 9px;
-  right: 9px;
+  left: 8px;
+  right: 8px;
   height: 2px;
   border-radius: 2px;
   background: currentColor;
-  top: 17px;
+  top: 16px;
 }
 .menu-symbol span + span {
-  top: 27px;
-  left: 17px;
+  top: 26px;
+  left: 16px;
 }
 .menu-symbol span + span::before {
   content: "";
@@ -165,8 +171,8 @@
   background: currentColor;
 }
 .mobile-menu .menu-symbol span {
-  left: 9px;
-  top: 22px;
+  left: 8px;
+  top: 21px;
   transform: rotate(45deg);
 }
 .mobile-menu .menu-symbol span + span {
@@ -271,10 +277,7 @@ body:has(.mobile-menu[open]) {
   background-color: var(--color-action-hover);
   color: var(--color-on-inverse);
   margin-top: clamp(1.5rem, 4svh, 3rem);
-  min-height: 3.5rem;
-  font:
-    650 1.0625rem var(--font-inter),
-    sans-serif;
+  justify-self: start;
 }
 .mobile-nav .nav-action:is(:hover, :focus-visible, :active) {
   background-color: var(--color-action-active);
@@ -282,7 +285,7 @@ body:has(.mobile-menu[open]) {
 .menu-extras {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 0.25rem 2rem;
 }
 @media (max-height: 42rem) {
@@ -308,9 +311,7 @@ body:has(.mobile-menu[open]) {
     align-items: start;
   }
   .mobile-nav .nav-action {
-    min-height: 44px;
     margin: 0;
-    padding-block: 0.625rem;
   }
   .menu-extras {
     margin-top: 0.375rem;
@@ -505,7 +506,7 @@ body:has(.mobile-menu[open]) {
 
 @media (prefers-reduced-motion: no-preference) {
   .mobile-menu[open] {
-    --menu-x: calc(100% - var(--space-gutter) - 23px);
+    --menu-x: calc(100% - var(--space-gutter) - 22px);
     --menu-y: calc(var(--header-h) / 2 + env(safe-area-inset-top));
     animation: menu-curtain 560ms var(--ease-out);
   }

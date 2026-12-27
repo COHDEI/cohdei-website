@@ -29,12 +29,12 @@ export default function GlobalError({ reset }: { reset: () => void }) {
               onClick={reset}
               style={{
                 minHeight: "2.75rem",
-                padding: "0 1.25rem",
+                padding: "0 1rem",
                 border: 0,
                 borderRadius: "0.7rem",
                 background: brand.purple,
                 color: brand.white,
-                font: "inherit",
+                font: "650 0.9375rem/1.4 Inter, sans-serif",
                 cursor: "pointer",
               }}
             >
@@ -45,12 +45,11 @@ export default function GlobalError({ reset }: { reset: () => void }) {
               onClick={() => window.location.assign("/")}
               style={{
                 minHeight: "2.75rem",
-                padding: "0 1.25rem",
+                padding: "0 1rem",
                 border: 0,
                 background: "transparent",
                 color: "inherit",
-                font: "inherit",
-                fontWeight: 700,
+                font: "650 0.9375rem/1.4 Inter, sans-serif",
                 cursor: "pointer",
               }}
             >

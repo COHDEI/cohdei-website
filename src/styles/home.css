@@ -326,10 +326,7 @@
     aspect-ratio: 1;
   }
   .hero-actions a {
-    font-size: 0.92rem;
-  }
-  .hero-actions .btn-motion {
-    padding-inline: 1rem;
+    font-size: var(--button-text);
   }
 }
 @media (max-width: 47.99rem) {
@@ -407,10 +404,7 @@
     margin-top: 1.45rem;
   }
   .hero-actions a {
-    font-size: 0.92rem;
-  }
-  .hero-actions .btn-motion {
-    padding-inline: 0.95rem;
+    font-size: var(--button-text);
   }
 }
 @media (max-width: 22rem) {

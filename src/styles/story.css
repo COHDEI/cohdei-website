@@ -91,14 +91,15 @@
   margin-top: clamp(1.5rem, 2.7vw, 2.8rem);
 }
 .health-actions button {
-  min-height: 48px;
+  min-height: var(--button-height);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
-  padding: 0.75rem 1.125rem;
+  gap: 0.5rem;
+  padding: var(--button-padding);
   font-weight: 650;
-  font-size: 0.9375rem;
+  font-size: var(--button-text);
+  line-height: 1.4;
   background: var(--color-action);
   color: var(--color-on-action);
   border-radius: var(--radius-md);
@@ -108,7 +109,7 @@
     transform var(--duration-fast) var(--ease-out);
 }
 .health-actions .chapter-back {
-  width: 48px;
+  width: var(--button-height);
   padding: 0;
   color: var(--color-action);
   background-color: var(--color-surface);

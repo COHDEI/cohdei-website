@@ -2,11 +2,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 2.75rem;
-  gap: 0.625rem;
-  padding: 0.8rem 1.3rem;
+  width: fit-content;
+  max-width: 100%;
+  min-height: var(--button-height);
+  gap: 0.5rem;
+  padding: var(--button-padding);
   border-radius: var(--radius-md);
-  font-size: 0.975rem;
+  font-size: var(--button-text);
   font-weight: 650;
   line-height: 1.4;
   text-align: center;
@@ -31,7 +33,7 @@
 
 .cohdei-link {
   display: inline-flex;
-  min-height: 2.75rem;
+  min-height: var(--button-height);
   align-items: center;
   gap: 0.5rem;
   color: var(--color-link);
@@ -209,14 +211,14 @@
 
 .emblem-choice span {
   display: flex;
-  min-height: 2.75rem;
+  min-height: var(--button-height);
   align-items: center;
   padding: 0.5rem 0.8rem;
   border-radius: var(--radius-md);
   background: var(--color-lilac);
   color: var(--color-link);
   font-weight: 600;
-  font-size: 0.94rem;
+  font-size: var(--button-text);
   transition:
     background-color var(--duration-fast),
     color var(--duration-fast);

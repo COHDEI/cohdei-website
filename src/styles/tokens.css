@@ -44,6 +44,10 @@
   --bar-height: calc(var(--header-h) + env(safe-area-inset-top));
   --section-gap: clamp(3.75rem, 7.5vw, 7.75rem);
 
+  --button-height: max(44px, 2.75rem);
+  --button-padding: 0.625rem 1rem;
+  --button-text: 0.9375rem;
+
   --radius-sm: 0.4rem;
   --radius-md: 0.7rem;
   --radius-lg: clamp(0.875rem, 1.4vw, 1.5rem);

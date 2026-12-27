@@ -52,6 +52,7 @@ test("keyboard focus on both surfaces and Donate contrast", async ({ page }) => 
   const donate = primary.getByRole("link", { name: "Donate" });
   await primary.getByRole("link", { name: "Get involved" }).press("Tab");
   await expectFocusRing(donate, page.getByRole("banner"));
+  await expect(donate).toHaveCSS("height", "44px");
 
   const textContrast = async () => {
     const colors = await donate.evaluate((link) => {
@@ -89,6 +90,9 @@ test.describe("expanded touch menu", () => {
       await expect(menu.getByRole("link", { name: "Community Empowerment" })).toBeVisible();
       await page.evaluate(() => document.fonts.ready);
       await expectTouchTargets(menu.locator("a, summary, button"));
+      const donate = menu.getByRole("link", { name: "Donate" });
+      await expect(donate).toHaveCSS("height", "44px");
+      expect((await donate.boundingBox())?.width).toBeLessThan(132);
       const report = await new AxeBuilder({ page })
         .include("dialog[open]")
         .withRules(["color-contrast"])
@@ -135,4 +139,17 @@ test("404 recovery works by keyboard with 200% text", async ({ page }) => {
   await expect(home).toBeInViewport();
   await home.press("Enter");
   await expect(page).toHaveURL("/");
+});
+
+test("homepage actions use a consistent button height", async ({ page }) => {
+  await page.goto("/");
+  for (const width of [320, 390, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.evaluate(() => document.fonts.ready);
+    const actions = page.locator(".cohdei-action, .health-actions button");
+    await expect(actions.first()).toBeVisible();
+    for (const action of await actions.all()) {
+      await expect(action).toHaveCSS("height", "44px");
+    }
+  }
 });

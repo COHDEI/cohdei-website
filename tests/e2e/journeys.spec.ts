@@ -262,8 +262,12 @@ for (const width of [320, 390, 768, 1024, 1280, 1440]) {
     await expect(page.locator("html")).toHaveCSS("background-color", "rgb(255, 255, 255)");
     await expect.poll(source).toEqual(prefix + filename);
     const position = await logo.boundingBox();
-    expect(position?.width).toBeGreaterThanOrEqual(width >= 1024 ? 168 : 124);
-    expect(position?.width).toBeLessThanOrEqual(width >= 1024 ? 192 : 152);
+    const expectedWidth =
+      width >= 1024
+        ? Math.min(212, Math.max(184, width * 0.155))
+        : Math.min(168, Math.max(136, width * 0.39));
+    expect(position?.width).toBeCloseTo(expectedWidth, 1);
+    expect((await header.boundingBox())?.height).toBe(width >= 1024 ? 80 : 72);
     const frame = await page.locator(".hero-photo").boundingBox();
     expect(frame?.x).toBe(0);
     expect(frame?.width).toBe(width);
@@ -341,6 +345,10 @@ test("mobile navigation respects reduced motion and reaches Donate", async ({ pa
   await expect(menu).toHaveCSS("background-color", "rgb(73, 33, 101)");
   await expect(menu.locator(".menu-number")).toHaveCount(0);
   await expect(menu.locator("img")).toHaveAttribute("src", prefix + "Compact-Reverse.svg");
+  const regular = page.locator(".site-header > .header-bar img");
+  expect((await menu.locator("img").boundingBox())?.width).toEqual(
+    (await regular.boundingBox())?.width,
+  );
   await expect(menu.locator(".nav-title").first()).toHaveCSS("animation-name", "none");
   await menu.getByRole("link", { name: "Donate" }).click();
   await expect(page).toHaveURL(/\/donate\/?$/);

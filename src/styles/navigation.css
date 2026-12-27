@@ -34,7 +34,7 @@
   justify-content: space-between;
 }
 .brand-link {
-  width: clamp(7.75rem, 35vw, 9.5rem);
+  width: clamp(8.5rem, 39vw, 10.5rem);
   flex-shrink: 0;
 }
 .brand-link img,
@@ -458,7 +458,7 @@ body:has(.mobile-menu[open]) {
 }
 @media (min-width: 64rem) {
   .brand-link {
-    width: clamp(10.5rem, 14vw, 12rem);
+    width: clamp(11.5rem, 15.5vw, 13.25rem);
   }
   .wide-nav {
     display: flex;

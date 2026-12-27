@@ -70,6 +70,8 @@ for (const { width, height, name } of matrix.slice(0, 2)) {
   const folder = `details/${name}-states`;
 
   test(`${name} community slideshow`, async ({ page }) => {
+    // Three real eight-second intervals plus page load and screenshot encoding.
+    test.setTimeout(75000);
     await page.setViewportSize({ width, height });
     await page.goto("/");
     const hero = page.locator(".home-hero");

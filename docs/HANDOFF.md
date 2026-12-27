@@ -1,6 +1,6 @@
 # Handoff
 
-[PR #7](https://github.com/COHDEI/cohdei-website/pull/7) contains the purple and kraft redesign on `feat/purple-kraft` from `fffd34c`. Use GitHub Actions for all verification. The published package contains only website assets. Keep the working files in `public/brand/concepts` out of release builds.
+The `feat/navbar-logo` branch starts at `6043818`, the merge of [PR #7](https://github.com/COHDEI/cohdei-website/pull/7). The Compact and Compact Reverse marks share a larger width, while the header, buttons and full-screen hero retain their dimensions. Use GitHub Actions for all verification. The published package contains only website assets. Keep the working files in `public/brand/concepts` out of release builds.
 
 ## Review
 

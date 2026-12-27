@@ -32,6 +32,10 @@
   position: absolute;
   inset: 0;
 }
+.chapter-photo[data-photo="water"] img,
+#one-health-tab-water img {
+  filter: brightness(1.28);
+}
 .chapter-photo[data-photo="plant"] img {
   object-position: 50% 44%;
 }
@@ -197,7 +201,11 @@
 }
 @media (max-width: 47.99rem) {
   .health-story {
-    padding-block: 2rem 2.5rem;
+    padding-block: 1.5rem 2rem;
+  }
+  .health-story > .site-wrap {
+    display: flex;
+    flex-direction: column;
   }
   .health-page {
     grid-template-columns: minmax(0, 1fr);
@@ -234,7 +242,8 @@
     gap: 0.4rem;
   }
   .health-tabs {
-    margin-top: 1.5rem;
+    order: -1;
+    margin: 0 0 1.5rem;
     gap: clamp(0.2rem, 1.25vw, 0.5rem);
   }
   .health-tabs button {

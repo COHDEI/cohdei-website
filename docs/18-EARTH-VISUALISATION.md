@@ -1,12 +1,12 @@
 # Earth visualisation
 
-The first chapter of the One Health story on the homepage and `/one-health/` shows Earth facing Africa. Its purpose is to introduce shared land and water before moving to a village landscape. The view carries no project locations or claims about where COHDEI works.
+The first chapter of the One Health story on the homepage and `/one-health/` pairs an Africa-facing Earth with an aerial photograph of a river passing between fields. The view carries no project locations or claims about where COHDEI works.
 
 ## Reader experience
 
 Scrolling brings the globe slightly closer and shifts the view towards West Africa. A visitor can drag the globe horizontally. Scrolling remains native to the story and never forces a chapter change. The six chapter controls and the next button work independently of WebGL. Choosing a different chapter pauses the globe.
 
-Readers who prefer reduced motion see a still Earth and can select each illustration at their own pace. With JavaScript disabled, the static image and a text account of all six chapters are available. If the interactive section fails, a section boundary displays the text and a link to continue.
+Readers who prefer reduced motion see a still Earth and can select each photograph at their own pace. With JavaScript disabled, the static image and a text account of all six chapters are available. If the interactive section fails, a section boundary displays the text and a link to continue.
 
 ## Artwork and preparation
 

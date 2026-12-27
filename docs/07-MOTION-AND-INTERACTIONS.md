@@ -4,19 +4,12 @@ Motion should make a relationship or a change of state easy to follow. Readers c
 
 ## One Health story
 
-The homepage and One Health page share six chapters. The reader can choose a chapter directly, follow the next button or start again. The tab list supports the arrow keys, Home and End. The selected tab and the accompanying heading and paragraph identify the chapter without relying on colour. Changing chapters never jumps the page to a new scroll position.
+The homepage and One Health page share six photographic chapters. Readers can select a thumbnail, go back, advance or start again. The tab list supports arrow keys, Home and End. The active photograph has descriptive alternative text. The chapter label, position and underline show the current selection.
 
-1. **World** introduces shared ecosystems with an Africa-facing Earth.
-2. **Water** follows a drop from a village tap to the ground.
-3. **Plants** traces the water into soil as roots, a stem and leaves appear.
-4. **Animals** shows how livestock depend on water and grazing land.
-5. **People** shows a conversation with a health worker.
-6. **One Health** gathers the landscape into the supplied Care emblem and explains the white cross.
-
-The illustrations are separate from the identity artwork. The closing reveal uses a mask over the unchanged emblem. The programme pages reuse the illustrated landscape alongside explanatory text.
+The first image pairs an aerial view of farmland and a river with the Africa-facing globe. Later photographs show a watercourse, a tea harvest, a herd, a health check and a conversation outside a home. The Care emblem appears beside the final photograph. This sequence illustrates a question about where to put a community water point. The photographs come from different places and do not document a COHDEI project.
 
 ## Scrolling and fallbacks
 
 The approach path uses GSAP ScrollTrigger. Lenis is an optional dynamic import for desktop pointer devices without a reduced-motion preference. Touch scrolling remains native.
 
-Reduced motion keeps the illustrations still, makes the text immediately readable and substitutes a static Earth. Visitors without WebGL can still explore every chapter. With JavaScript disabled, the section includes a text transcript of the story.
+Reduced motion disables the photo transitions, makes the text immediately readable and substitutes a static Earth. Visitors without WebGL can still explore every chapter. With JavaScript disabled, the section includes a text transcript of the story.

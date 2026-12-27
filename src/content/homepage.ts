@@ -77,7 +77,8 @@ export const homepageContent = {
   },
   involved: {
     title: "Bring your skills to One Health.",
-    intro: "You can give your time as a volunteer or explore how your organisation could work with COHDEI.",
+    intro:
+      "You can give your time as a volunteer or explore how your organisation could work with COHDEI.",
     image: {
       src: "/images/community/village-gathering.jpg",
       alt: "Children and a young man gathered on a village street",

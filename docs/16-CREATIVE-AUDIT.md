@@ -7,7 +7,7 @@ The baseline is merged PR #5, commit `1f20cc2`. The [previous review](https://gi
 - The desktop headline crossed the farmer’s face. The phone used an unrelated crop. Frame the same farmer, produce and cattle on both, giving the face and hands space.
 - The transparent header competed with the scene. The tiny descriptor and retired mark no longer fit the approved identity. Use the supplied compact lockup on a steady white surface and the Dark asset inside the navy menu.
 - The globe was very dark with blocky clouds and the wrong opening longitude. Correct texture sampling, orientation and lighting and show the static globe throughout startup.
-- A long pinned chapter section and three broad categories left the role of water and plants unclear. The revised six chapters use a village tap and a growing plant to show the connection.
+- A long pinned chapter section and three broad categories left the role of water and plants unclear. The photo story follows a river, crops, cattle and a household decision through six chapters.
 - Multiple interior pages reused the same dark photographic opening. Assign each picture a role, show people without text over their faces and reserve the navy opening for partnerships.
 - Hover-only disclosures, repeated generic actions and a focus index with inactive buttons made navigation difficult. Use native disclosures, a modal menu and direct links.
 

@@ -6,7 +6,7 @@ import type { FooterGroup } from "@/content/navigation";
 
 export function SiteFooter({ items }: { items: FooterGroup[] }) {
   return (
-    <footer className="site-footer" data-section="footer">
+    <footer id="footer" className="site-footer" data-section="footer">
       <div className="site-wrap">
         <nav id="footer-navigation" aria-label="Footer">
           {items.map(({ title, links }) => (

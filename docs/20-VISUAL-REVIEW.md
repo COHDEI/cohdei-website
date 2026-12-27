@@ -10,6 +10,12 @@ The first pass also exposed a three-line headline with an off-centre underline, 
 
 The [revised capture](https://github.com/COHDEI/cohdei-website/actions/runs/52064197809) passed 30 preview and 48 additional visual cases. Inspection confirmed a two-line home headline and a visible Africa-facing Earth while the colour map request was paused. The 320 px and landscape captures prompted a further adjustment to the space above the home actions. Check the latest PR artifacts for those views.
 
+## Photographic revision
+
+The [first photo review](https://github.com/COHDEI/cohdei-website/actions/runs/52068237178) shows the six new photographs on mobile and desktop. It also exposed an old row of chapter buttons above the new thumbnails. The correction removes the duplicate controls and positions the thumbnails above the photograph on phones so changing the length of a caption cannot move the targets. The full-page sheets show the four revised focus pages, the new invitation and the footer name below the logo.
+
+Review the [latest PR checks](https://github.com/COHDEI/cohdei-website/pull/6/checks) for the corrected build. The browser suite checks six distinct decoded photographs at 320 px and the full name at the end of the footer.
+
 ## Artifacts
 
 - `review-preview` contains phone and desktop viewport and full-page sheets plus the social preview.

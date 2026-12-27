@@ -2,6 +2,9 @@
 
 ## 2026-12-27
 
+- Replaced the illustrated One Health sequence and focus page artwork with registered photography. Added chapter previews and a previous control.
+- Redesigned the focus links, community section and participation invitation. Grouped footer links by purpose and ended the page with the full name beneath the approved logo.
+
 - Integrated the approved Care Final package and retired the previous public artwork. Updated typography, palette, icons, manifest, sharing metadata and structured data.
 - Reworked the homepage and all public routes, including the focus areas, participation pathways, legal pages and error states. Kept unpublished collections hidden.
 - Added a responsive menu, keyboard disclosures, five-part interactive emblem, six illustrated chapters and a corrected Africa-facing Earth with persistent fallback.

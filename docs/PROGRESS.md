@@ -2,6 +2,11 @@
 
 ## 27 December 2026
 
+- Replaced the chapter illustrations with six licensed photographs and added thumbnail navigation and a previous button. Added photographic context to all four focus pages and removed the old SVG scenes.
+- Rebuilt the homepage below the story, grouped the footer links and placed Community One Health Development Empowerment Initiative beneath the logo at the bottom. Added a small-phone browser case for image decoding, chapter navigation and the footer.
+
+### Earlier Care Final work
+
 - Reconciled the local handoff with merged PR #5 and inspected its screenshots. Verified the new logo package against the supplied preview, source groups and brand notes.
 - Integrated Care Final, Montserrat and Inter, official browser icons, metadata, organisation structured data and a new photographic social preview.
 - Redesigned the homepage, 13 interior routes, navigation, footer and error states. Added responsive WebP generation, explicit photography fallbacks and conditional contact links.

@@ -127,33 +127,13 @@ function Chapters({ detail }: StoryProps) {
 
   return (
     <section
+      id="one-health"
       className="health-story"
       aria-labelledby="one-health-heading"
       data-section="one-health"
       data-earth-stage={stage}
     >
       <div className="site-wrap">
-        <div
-          className="health-tabs"
-          role="tablist"
-          aria-label="One Health chapters"
-          onKeyDown={move}
-        >
-          {healthChapters.map(({ id, label }, index) => (
-            <button
-              type="button"
-              role="tab"
-              key={id}
-              id={`one-health-tab-${id}`}
-              aria-controls="one-health-panel"
-              aria-selected={stage === index}
-              tabIndex={stage === index ? 0 : -1}
-              onClick={() => setStage(index)}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
         <div
           className="health-page"
           id="one-health-panel"
@@ -177,7 +157,9 @@ function Chapters({ detail }: StoryProps) {
           </div>
           <div className="health-copy">
             <p className="label chapter-count">
-              <span>{chapter.id === "together" ? "One Health" : "One Health · " + chapter.label}</span>
+              <span>
+                {chapter.id === "together" ? "One Health" : "One Health · " + chapter.label}
+              </span>
               <span>
                 0{stage + 1} / 0{healthChapters.length}
               </span>

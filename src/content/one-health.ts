@@ -74,7 +74,7 @@ export const healthChapters = [
     body: "From above, a river threads through fields and settlements. Follow it downstream to see how water connects families, crops and livestock.",
     image: {
       src: "/images/environment/river-fields-abuja.jpg",
-      alt: "A river winding between fields on the outskirts of Abuja",
+      alt: "An aerial view of a river winding between fields",
       width: 2400,
       height: 1350,
     },
@@ -124,7 +124,7 @@ export const healthChapters = [
       src: "/images/health/kaduna-checkup.jpg",
       alt: "A woman having her blood pressure checked during a health visit in Kaduna",
       width: 2400,
-      height: 1600,
+      height: 1875,
     },
   },
   {

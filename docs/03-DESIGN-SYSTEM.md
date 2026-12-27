@@ -22,6 +22,6 @@ Montserrat sets headlines. Inter sets text and controls. Both use Next font self
 
 ## Layout
 
-Use the shared page width and responsive gutters. Follow a photographic opening with editorial text, a change of scale and a clear action. Rounded control and photograph corners come from the shared radius tokens. Donate, page actions and chapter controls share a minimum height of 44 px. At default size the labels are 15 px with 10 px vertical and 16 px horizontal padding. Width follows content and the buttons can grow when the text wraps at larger zoom settings. Focus states must remain distinct on white, colour and photography.
+Use the shared page width and responsive gutters. Follow a photographic opening with editorial text, a change of scale and a clear action. Rounded control and photograph corners come from the shared radius tokens. Donate, page actions and chapter controls share a minimum height of 44 px. At default size the labels are 15 px with 10 px vertical and 16 px horizontal padding. Only the mobile menu’s Donate button fills its row and uses white with a purple label and heart. Other buttons fit their labels. All can grow when text wraps at larger zoom settings. Focus states must remain distinct on white, colour and photography.
 
 Photographs illustrate context. Never attribute a pictured event or outcome to COHDEI without evidence. See [the asset register](ASSET-REGISTER.md).

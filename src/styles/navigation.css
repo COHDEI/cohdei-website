@@ -274,18 +274,19 @@ body:has(.mobile-menu[open]) {
   margin-left: clamp(1rem, 5vw, 2rem);
 }
 .mobile-nav .nav-action {
-  background-color: var(--color-action-hover);
-  color: var(--color-on-inverse);
+  grid-column: 1 / -1;
+  width: 100%;
   margin-top: clamp(1.5rem, 4svh, 3rem);
-  justify-self: start;
+  background-color: var(--color-white);
+  color: var(--color-primary);
 }
 .mobile-nav .nav-action:is(:hover, :focus-visible, :active) {
-  background-color: var(--color-action-active);
+  color: var(--color-action-active);
 }
 .menu-extras {
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-start;
+  justify-content: center;
   gap: 0.25rem 2rem;
 }
 @media (max-height: 42rem) {

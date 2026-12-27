@@ -2,7 +2,7 @@
 
 ## 2026-12-27
 
-- Reduced Donate and the other action buttons to a consistent 44 px height and content-based width.
+- Reduced actions to a consistent 44 px height. The mobile menu has a full-width white Donate button. Desktop Donate and other page actions fit their labels.
 - Fit the home hero and header into one visible screen. Added a soft fade between the photographs and headline on mobile. Added a white menu exit, subtle photograph movement, scroll-linked depth, directional chapter changes and staggered section and footer entrances. Reduced motion keeps interactions immediate.
 - Applied the approved deep purple and kraft identity across all 14 routes, navigation, menu, story, interactive controls and error pages. Set the homepage copy over four rotating community photographs with a warm sand and kraft tint. Removed the slideshow controls and kept automatic rotation with a static reduced-motion fallback. Redesigned the purple footer and removed text underlines across pages and navigation.
 - Supplied original responsive logos, a new sharing image, icon metadata and build checks for the original artwork and the central cross.

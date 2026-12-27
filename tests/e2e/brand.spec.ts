@@ -53,6 +53,8 @@ test("keyboard focus on both surfaces and Donate contrast", async ({ page }) => 
   await primary.getByRole("link", { name: "Get involved" }).press("Tab");
   await expectFocusRing(donate, page.getByRole("banner"));
   await expect(donate).toHaveCSS("height", "44px");
+  await expect(donate).toHaveCSS("background-color", "rgb(73, 33, 101)");
+  expect((await donate.boundingBox())?.width).toBeLessThan(132);
 
   const textContrast = async () => {
     const colors = await donate.evaluate((link) => {
@@ -92,7 +94,10 @@ test.describe("expanded touch menu", () => {
       await expectTouchTargets(menu.locator("a, summary, button"));
       const donate = menu.getByRole("link", { name: "Donate" });
       await expect(donate).toHaveCSS("height", "44px");
-      expect((await donate.boundingBox())?.width).toBeLessThan(132);
+      await expect(donate).toHaveCSS("background-color", "rgb(255, 255, 255)");
+      await expect(donate).toHaveCSS("color", "rgb(73, 33, 101)");
+      const nav = await menu.locator(".mobile-nav").boundingBox();
+      expect((await donate.boundingBox())?.width).toBe(nav?.width);
       const report = await new AxeBuilder({ page })
         .include("dialog[open]")
         .withRules(["color-contrast"])

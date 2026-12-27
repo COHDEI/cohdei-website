@@ -24,6 +24,8 @@ The browser suite checks six distinct decoded photographs at 320 px and the full
 
 ## Artifacts
 
+The [full-screen review](https://github.com/COHDEI/cohdei-website/actions/runs/52106879521) shows the white menu exit, the Our work chevron and the gradient into the headline on all four mobile scenes. All 80 cases passed. Four graphics-heavy captures reached the test timeout before passing on retry. The workflow now runs the second batch with one Chromium worker to isolate the recordings and wide captures. The preview batch remains parallel.
+
 - `review-preview` contains phone and desktop viewport and full-page sheets plus the social preview and artwork on white and purple.
 - `review-details` contains other viewport sizes and interactive states.
 - `full-visual-review` contains the original captures and desktop and mobile recordings.

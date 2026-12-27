@@ -11,4 +11,4 @@ Use the [approved web artwork](../public/brand/COHDEI-Brand/Web/) through the sh
 
 Regular artwork belongs on white. The open mobile menu uses Compact Reverse. The footer uses the supplied reverse files on solid deep purple. Every version retains the kraft brown central cross. Keep the proportions, clear space, left alignment and cutouts intact. Do not add rules, shadows, colour filters, duplicate wording or replacement type.
 
-The navigation uses Compact at 124–152 px below 1024 px and 168–192 px on desktop. A native picture selects the footer artwork before hydration. Each link has a single accessible label. See the [design system](03-DESIGN-SYSTEM.md) for colour and typography and the [asset register](ASSET-REGISTER.md) for icons.
+The navigation uses Compact at 144–180 px below 1024 px and 192–224 px on desktop. A native picture selects the footer artwork before hydration. Each link has a single accessible label. See the [design system](03-DESIGN-SYSTEM.md) for colour and typography and the [asset register](ASSET-REGISTER.md) for icons.

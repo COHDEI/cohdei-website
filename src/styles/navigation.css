@@ -34,7 +34,7 @@
   justify-content: space-between;
 }
 .brand-link {
-  width: clamp(7.75rem, 35vw, 9.5rem);
+  width: clamp(9rem, 42vw, 11.25rem);
   flex-shrink: 0;
 }
 .brand-link img,
@@ -230,8 +230,11 @@ body:has(.mobile-menu[open]) {
   justify-content: space-between;
 }
 .mobile-nav .nav-link {
-  letter-spacing: -0.044em;
   min-height: max(44px, 1.45em);
+}
+.mobile-nav .nav-title {
+  font-size: 0.93em;
+  letter-spacing: -0.044em;
 }
 .mobile-nav .nav-group:has(details) .nav-link {
   max-width: calc(100% - 3.25rem);
@@ -458,7 +461,7 @@ body:has(.mobile-menu[open]) {
 }
 @media (min-width: 64rem) {
   .brand-link {
-    width: clamp(10.5rem, 14vw, 12rem);
+    width: clamp(12rem, 16.5vw, 14rem);
   }
   .wide-nav {
     display: flex;

@@ -14,14 +14,14 @@ export function TextLink({ href, children, tone = "dark", className }: TextLinkP
     <Link
       href={href}
       className={cn(
-        "group inline-flex items-center gap-2 text-[0.98rem] font-semibold tracking-[-0.02em] transition-opacity duration-200 hover:opacity-70",
-        tone === "light" ? "text-white" : "text-[var(--color-ink)]",
+        "group inline-flex min-h-11 items-center gap-2 text-[0.98rem] font-semibold tracking-[-0.02em] underline-offset-4 hover:underline",
+        tone === "light" ? "text-white" : "text-[var(--color-primary)]",
         className,
       )}
     >
       {children}
       <ArrowRight
-        className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+        className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1"
         aria-hidden
       />
     </Link>

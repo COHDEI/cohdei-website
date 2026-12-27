@@ -1,24 +1,20 @@
-import { readdirSync, statSync } from "node:fs";
-import { join, parse } from "node:path";
+import { mkdir, readdir } from "node:fs/promises";
+import { dirname } from "node:path";
 import sharp from "sharp";
+import { photoPath, photoWidths } from "../src/config/photos.ts";
 
-async function walk(dir) {
-  for (const entry of readdirSync(dir)) {
-    const full = join(dir, entry);
-    if (statSync(full).isDirectory()) {
-      await walk(full);
-      continue;
-    }
-    if (!/\.(jpe?g|png)$/i.test(entry)) continue;
-    const { dir: folder, name } = parse(full);
-    await sharp(full)
-      .webp({ quality: 78 })
-      .toFile(join(folder, `${name}.webp`));
-    await sharp(full)
-      .avif({ quality: 52 })
-      .toFile(join(folder, `${name}.avif`));
+const sources = await readdir("public/images", { recursive: true });
+for (const name of sources.filter((entry) => /\.(jpe?g|png)$/i.test(entry))) {
+  const source = "/images/" + name.replaceAll("\\", "/");
+  const input = sharp("public" + source).rotate();
+  const { width: originalWidth, height: originalHeight } = await input.metadata();
+  console.log(`${source} ${originalWidth}x${originalHeight}`);
+  await mkdir(dirname("public" + photoPath(source, 480)), { recursive: true });
+  for (const width of photoWidths) {
+    await input
+      .clone()
+      .resize({ width, withoutEnlargement: true })
+      .webp({ quality: width <= 768 ? 76 : 81, effort: 4 })
+      .toFile("public" + photoPath(source, width));
   }
 }
-
-await walk("public/images");
-console.log("Generated WebP and AVIF derivatives.");

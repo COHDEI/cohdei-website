@@ -2,6 +2,16 @@
 
 Public pages do not display image sources. This register is internal.
 
+## Care Final and original artwork
+
+- COHDEI supplied the approved assets in `public/brand/COHDEI-Care-Final/`. Keep the package intact. The original lettering is outlined and the browser artwork includes a simplified seedling.
+- The 1200 × 630 preview at `/brand/social-care.png` uses the Dark SVG and the farmer and cattle photograph credited below. The root ICO is a direct copy of the supplied ICO.
+- Montserrat and Inter are served through Next font. The build also uses the [Google Fonts Montserrat variable TTF](https://github.com/google/fonts/tree/main/ofl/montserrat) for the social headline. Its SIL Open Font License is in `scripts/fonts/OFL.txt`.
+- The One Health story uses the existing river and farmland, forest river, tea harvest, cattle, checkup and rural visit photographs below. The four focus pages also use photographs for context. The previous cartoon scenes have been removed. The people shown are illustrative and have no stated affiliation with COHDEI.
+- The CI image pipeline generates WebP variants at widths up to 480, 768, 1200, 1680 and 2160 px in `public/responsive/` from the originals below. Their sources and licences remain the same.
+
+## Photography
+
 | File                                                | Source                                                                                          | Creator               | Licence | Illustrative |
 | --------------------------------------------------- | ----------------------------------------------------------------------------------------------- | --------------------- | ------- | ------------ |
 | `/images/hero/hero-farmer-cattle.jpg`               | https://www.pexels.com/photo/smiling-female-farmer-in-nigerian-field-with-cattle-34705723/      | Achor David           | Pexels  | Yes          |
@@ -26,6 +36,8 @@ Public pages do not display image sources. This register is internal.
 `/images/environment/countryside-farmland.jpg` was downloaded and then excluded because the landscape is not geographically consistent with the rest of the set.
 
 ## Earth textures
+
+The smaller `/earth/earth-small.jpg` is a 520 px version of the static fallback listed below.
 
 | File                        | Source                                                                                                          | Licence                                                                   | Notes                                                                                                |
 | --------------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |

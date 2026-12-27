@@ -1,128 +1,122 @@
-import { TextLink } from "@/components/buttons/TextLink";
-import { ErrorBoundary } from "@/components/layout/ErrorBoundary";
+import { Heart } from "lucide-react";
+import { PrimaryAction, TextLink } from "@/components/buttons/TextLink";
 import { SiteImage } from "@/components/media/SiteImage";
 import { ImageReveal } from "@/components/motion/ImageReveal";
 import { Reveal } from "@/components/motion/Reveal";
-import { TextReveal } from "@/components/motion/TextReveal";
 import { ApproachJourney } from "@/components/sections/ApproachJourney";
 import { FocusAreasInteractive } from "@/components/sections/FocusAreasInteractive";
 import { HeroCinematic } from "@/components/sections/HeroCinematic";
 import { OneHealthExperience } from "@/components/sections/OneHealthExperience";
-import { EarthFallback } from "@/components/three/EarthFallback";
-import { homepageContent } from "@/content/homepage";
+import { siteConfig } from "@/config/site";
 import { contentRepository } from "@/content/repositories/content-repository";
 import { createMetadata } from "@/lib/seo/metadata";
 
 export const metadata = createMetadata({
-  title: "COHDEI",
-  description:
-    "COHDEI brings people, animals and the environment into one approach to community health, with attention to underserved and hard-to-reach communities.",
+  title: siteConfig.shortName,
+  description: siteConfig.purpose,
   path: "/",
 });
 
 export default async function HomePage() {
-  const homepage = await contentRepository.getHomepage();
-  const areas = await contentRepository.getFocusAreas();
+  const [{ hero, challenge, approach, communities, involved, donation }, areas] = await Promise.all([
+    contentRepository.getHomepage(),
+    contentRepository.getFocusAreas(),
+  ]);
 
   return (
     <>
-      <HeroCinematic hero={homepage.hero} />
-
-      <section className="py-24 md:py-32" data-section="challenge">
-        <div className="site-wrap">
-          <Reveal className="max-w-4xl">
-            <p className="label text-[var(--color-primary)]">The challenge</p>
-            <TextReveal as="h2" className="display-section mt-4">
-              {homepage.challenge.title}
-            </TextReveal>
-            <p className="mt-6 max-w-2xl text-[var(--color-slate)] body-lg">
-              {homepage.challenge.body}
-            </p>
-          </Reveal>
-          <div className="mt-14 grid gap-6 md:grid-cols-[1.25fr_0.75fr]">
-            <ImageReveal className="relative min-h-[22rem] md:min-h-[34rem]">
-              <SiteImage image={homepage.challenge.image} />
-            </ImageReveal>
-            <ImageReveal className="relative min-h-[22rem] md:mt-20">
-              <SiteImage image={homepage.challenge.secondaryImage} />
-            </ImageReveal>
-          </div>
-        </div>
-      </section>
-
-      <ErrorBoundary
-        fallback={
-          <section
-            className="bg-[var(--color-midnight)] py-24 text-white"
-            data-section="one-health"
-            aria-labelledby="one-health-heading"
-          >
-            <div className="site-wrap grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]">
-              <div>
-                <p className="label text-[var(--color-sky)]">One Health</p>
-                <h2 id="one-health-heading" className="display-section mt-4">
-                  {homepageContent.oneHealth.stages[0]?.title}
-                </h2>
-                <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/90">
-                  {homepageContent.oneHealth.stages[0]?.body}
-                </p>
-              </div>
-              <div className="relative mx-auto h-[26rem] w-full max-w-[36rem] md:h-[36rem]">
-                <EarthFallback />
-              </div>
-            </div>
-          </section>
-        }
-      >
-        <OneHealthExperience />
-      </ErrorBoundary>
-      <FocusAreasInteractive areas={areas} />
-      <ApproachJourney />
-
-      <section className="relative min-h-[80dvh] overflow-hidden" data-section="communities">
-        <ImageReveal className="absolute inset-0">
-          <SiteImage image={homepage.communities.image} sizes="100vw" />
-        </ImageReveal>
-        <div className="absolute inset-0 bg-[rgba(4,21,45,0.48)]" />
-        <div className="site-wrap relative flex min-h-[80dvh] items-end py-20 text-white">
-          <Reveal className="max-w-2xl">
-            <p className="label text-[var(--color-sky)]">Communities</p>
-            <h2 className="display-section mt-4">{homepage.communities.title}</h2>
-            <p className="mt-6 text-white/90 body-lg">{homepage.communities.body}</p>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="py-24 md:py-32" data-section="accountability">
-        <Reveal className="site-wrap max-w-4xl">
-          <p className="label text-[var(--color-primary)]">Accountability</p>
-          <h2 className="display-section mt-4">{homepage.accountability.title}</h2>
-          <p className="mt-6 text-[var(--color-slate)] body-lg">{homepage.accountability.body}</p>
+      <HeroCinematic hero={hero} />
+      <section className="site-wrap section-space water-question" data-section="challenge">
+        <Reveal>
+          <p className="label text-[var(--color-water)]">The challenge</p>
+          <h2 className="display-section mt-4">{challenge.title}</h2>
+          <p className="body-lg mt-6 text-[var(--color-slate)]">{challenge.body}</p>
+          <p className="body-lg mt-4 font-medium">{challenge.conclusion}</p>
+          <TextLink href="/one-health/" className="mt-5">
+            What is One Health?
+          </TextLink>
         </Reveal>
-      </section>
-
-      <section className="bg-[var(--color-deep)] py-24 text-white md:py-32" data-section="involved">
-        <div className="site-wrap grid items-center gap-12 lg:grid-cols-2">
-          <Reveal>
-            <h2 className="display-section">{homepage.involved.title}</h2>
-            <div className="mt-10 grid gap-8">
-              {homepage.involved.pathways.map((pathway) => (
-                <div key={pathway.title}>
-                  <h3 className="text-2xl font-semibold tracking-[-0.03em]">{pathway.title}</h3>
-                  <p className="mt-2 max-w-md text-white/90">{pathway.body}</p>
-                  <div className="mt-3">
-                    <TextLink href={pathway.href} tone="light">
-                      Continue
-                    </TextLink>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </Reveal>
-          <ImageReveal className="relative aspect-[4/5]">
-            <SiteImage image={homepage.involved.image} />
+        <div className="water-photos">
+          <ImageReveal>
+            <SiteImage image={challenge.image} sizes="(max-width: 760px) 64vw, 36vw" />
+          </ImageReveal>
+          <ImageReveal>
+            <SiteImage image={challenge.secondaryImage} sizes="(max-width: 760px) 50vw, 26vw" />
           </ImageReveal>
         </div>
+      </section>
+
+      <OneHealthExperience />
+      <FocusAreasInteractive areas={areas} />
+      <div className="community-voice">
+        <div className="site-wrap section-space">
+          <section data-section="communities">
+            <ImageReveal className="relative">
+              <SiteImage
+                image={communities.image}
+                sizes="(max-width: 850px) 90vw, 40vw"
+                className="object-[50%_35%]"
+                defer
+              />
+            </ImageReveal>
+            <Reveal>
+              <h2 className="display-sub">{communities.title}</h2>
+              <p className="mt-3 max-w-xl leading-relaxed text-[var(--color-slate)]">
+                {communities.body}
+              </p>
+              <TextLink className="mt-2" href="/our-work/community-empowerment/">
+                Community empowerment
+              </TextLink>
+            </Reveal>
+          </section>
+          <ApproachJourney approach={approach} />
+        </div>
+      </div>
+
+      <section className="home-involved" data-section="involved">
+        <div className="involved-photo">
+          <SiteImage image={involved.image} sizes="(max-width: 767px) 100vw, 48vw" defer />
+        </div>
+        <div className="site-wrap">
+          <Reveal>
+            <p className="label">Get involved</p>
+            <h2 className="display-section">{involved.title}</h2>
+            <p className="body-lg">{involved.intro}</p>
+            <div className="involved-options">
+              <PrimaryAction href={involved.volunteer.href} tone="light">
+                {involved.volunteer.title}
+              </PrimaryAction>
+              <TextLink href={involved.partner.href} tone="light">
+                {involved.partner.title}
+              </TextLink>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section
+        className="site-wrap section-space home-giving"
+        data-section="donations"
+        aria-labelledby="home-donate-title"
+      >
+        <ImageReveal className="giving-left relative">
+          <SiteImage image={donation.left} sizes="(max-width: 767px) 42vw, 21vw" defer />
+        </ImageReveal>
+        <Reveal className="giving-copy">
+          <p className="label flex items-center justify-center gap-2 text-[var(--color-primary)]">
+            <Heart size={18} aria-hidden /> Donations
+          </p>
+          <h2 id="home-donate-title" className="display-section">
+            {donation.title}
+          </h2>
+          <p className="body-lg text-[var(--color-slate)]">{donation.body}</p>
+          <PrimaryAction href="/donate/" tone="solid">
+            Explore giving options
+          </PrimaryAction>
+        </Reveal>
+        <ImageReveal className="giving-right relative">
+          <SiteImage image={donation.right} sizes="(max-width: 767px) 42vw, 21vw" defer />
+        </ImageReveal>
       </section>
     </>
   );

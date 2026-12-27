@@ -33,48 +33,62 @@ jobs:
           corepack prepare pnpm@12.30.1 --activate
       - name: Install
         run: pnpm install --frozen-lockfile
-      - name: Generate brand rasters
-        run: pnpm generate:brand
-      - name: Prepare Earth textures
-        run: pnpm prepare:earth
-      - name: Validate assets
-        run: pnpm validate:assets
+      - name: Check formatting for review
+        id: style
+        continue-on-error: true
+        run: pnpm format
+      - name: Prepare suggested formatting changes
+        if: steps.style.outcome == 'failure'
+        run: |
+          pnpm format:write
+          git diff > "$RUNNER_TEMP/format.patch"
+          git restore --worktree .
+      - uses: actions/upload-artifact@v4
+        if: steps.style.outcome == 'failure'
+        with:
+          name: format-patch
+          path: ${{ runner.temp }}/format.patch
+          if-no-files-found: ignore
       - name: Validate content
         run: pnpm validate:content
       - name: Lint
         run: pnpm lint
-      - name: Format
-        run: pnpm format
       - name: Typecheck
         run: pnpm typecheck
       - name: Unit tests
         run: pnpm test
       - name: Production build
         run: pnpm build
+      - name: Validate assets
+        run: pnpm validate:assets
       - name: Verify static export
         run: test -f out/index.html && test -f out/404.html
       - name: Validate internal links
         run: pnpm validate:links
       - name: Install Playwright
+        id: browser
         run: pnpm exec playwright install --with-deps chromium
       - name: Browser tests
-        run: pnpm test:e2e
+        run: pnpm test:e2e --workers=1
+      - name: Upload browser diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-diagnostics
+          path: playwright-report
+          if-no-files-found: ignore
       - name: Lighthouse
+        if: "!cancelled() && steps.browser.outcome == 'success'"
         run: pnpm exec lhci autorun --config=lighthouserc.cjs
-        continue-on-error: true
+      - name: Summarise lab measurements
+        if: "!cancelled() && steps.browser.outcome == 'success'"
+        run: node scripts/report-lighthouse.mjs
       - name: Upload Lighthouse
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: lighthouse
           path: screenshots/lighthouse
-          if-no-files-found: ignore
-      - name: Upload screenshots
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: visual-screenshots
-          path: screenshots
           if-no-files-found: ignore
       - name: Upload static export
         uses: actions/upload-artifact@v4
@@ -84,3 +98,6 @@ jobs:
       - name: Dependency audit
         run: pnpm audit --prod
         continue-on-error: true
+      - name: Enforce formatting on the original source
+        if: "!cancelled() && steps.style.outcome == 'failure'"
+        run: pnpm format

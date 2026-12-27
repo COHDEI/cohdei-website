@@ -1,28 +1,39 @@
 :root {
   --color-primary: #125cde;
-  --color-institutional: #0649c9;
-  --color-deep: #062754;
-  --color-midnight: #04152d;
-  --color-electric: #277bff;
-  --color-sky: #70c6ff;
-  --color-glacier: #dceeff;
-  --color-ice: #f0f7ff;
-  --color-soft: #fafbfd;
+  --color-earth: #b65321;
+  --color-plant: #008352;
+  --color-water: #037d9c;
+  --color-deep: #072954;
   --color-white: #ffffff;
-  --color-ink: #101b2d;
-  --color-slate: #4c5d72;
-  --color-amber: #efae52;
 
-  --space-gutter: clamp(1.25rem, 4vw, 4.5rem);
+  --color-midnight: #041b38;
+  --color-institutional: #0b4197;
+  --color-sky: #9adfff;
+  --color-glacier: #daeefa;
+  --color-ice: #edf6fc;
+  --color-soft: #f5f8fa;
+  --color-ink: #102842;
+  --color-slate: #455b70;
+
+  --space-gutter: clamp(1.125rem, 5.55vw, 6rem);
   --content-max: 86rem;
-  --header-h: 4.75rem;
+  --header-h: 5rem;
+  --bar-height: calc(var(--header-h) + env(safe-area-inset-top));
+  --section-gap: clamp(3.75rem, 7.5vw, 7.75rem);
 
   --radius-sm: 0.4rem;
   --radius-md: 0.7rem;
-  --radius-lg: 1rem;
+  --radius-lg: clamp(0.875rem, 1.4vw, 1.5rem);
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-fast: 200ms;
-  --duration-med: 360ms;
-  --duration-slow: 800ms;
+  --duration-med: 320ms;
+  --duration-reveal: 650ms;
+  --duration-slow: 900ms;
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --header-h: 5.875rem;
+  }
 }

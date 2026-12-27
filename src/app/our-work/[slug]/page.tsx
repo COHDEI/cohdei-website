@@ -1,6 +1,10 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { PrimaryAction } from "@/components/buttons/TextLink";
+import { ArrowLeft } from "lucide-react";
+import { PrimaryAction, TextLink } from "@/components/buttons/TextLink";
 import { PageIntro } from "@/components/editorial/PageIntro";
+import { SiteImage } from "@/components/media/SiteImage";
+import { ImageReveal } from "@/components/motion/ImageReveal";
 import { Reveal } from "@/components/motion/Reveal";
 import { contentRepository } from "@/content/repositories/content-repository";
 import { createMetadata } from "@/lib/seo/metadata";
@@ -23,57 +27,72 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function FocusAreaPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const area = await contentRepository.getFocusAreaBySlug(slug);
+  const areas = await contentRepository.getFocusAreas();
+  const index = areas.findIndex((area) => area.slug === slug);
+  const area = areas[index];
   if (!area) notFound();
+  const next = areas[(index + 1) % areas.length];
+  const wide = area.slug === "environmental-health" || area.slug === "human-health";
 
   return (
-    <>
-      <PageIntro eyebrow="Our Work" title={area.title} body={area.summary} image={area.image} />
-      <section className="site-wrap grid gap-12 py-24 md:grid-cols-2">
-        <Reveal>
-          <h2 className="display-sub">The challenge</h2>
-          <p className="mt-4 text-[var(--color-slate)] body-lg">{area.challenge}</p>
-        </Reveal>
-        <Reveal>
-          <h2 className="display-sub">Why it matters</h2>
-          <p className="mt-4 text-[var(--color-slate)] body-lg">{area.whyItMatters}</p>
-        </Reveal>
-      </section>
-      <section className="bg-[var(--color-soft)] py-24">
-        <div className="site-wrap grid gap-12 md:grid-cols-2">
+    <article data-programme={area.slug}>
+      <div className="site-wrap programme-intro editorial-opening">
+        <PageIntro
+          eyebrow={
+            <Link
+              href="/our-work/"
+              className="inline-flex min-h-11 items-center gap-2 hover:underline"
+            >
+              <ArrowLeft size={16} aria-hidden /> Our work
+            </Link>
+          }
+          title={area.title}
+          body={area.summary}
+        />
+        <ImageReveal immediate className="programme-photo relative">
+          <SiteImage image={area.image} priority sizes={wide ? "100vw" : undefined} />
+        </ImageReveal>
+      </div>
+      <section className="programme-context">
+        <div className="site-wrap section-space editorial-pair">
           <Reveal>
-            <h2 className="display-sub">Intended approach</h2>
-            <ul className="mt-6 grid gap-4">
-              {area.approach.map((item) => (
-                <li key={item} className="text-[var(--color-slate)] body-lg">
-                  {item}
-                </li>
-              ))}
-            </ul>
+            <h2 className="display-section">{area.challenge}</h2>
+            <p className="body-lg mt-5 max-w-xl">{area.whyItMatters}</p>
           </Reveal>
-          <Reveal>
-            <h2 className="display-sub">Intended community benefits</h2>
-            <ul className="mt-6 grid gap-4">
-              {area.benefits.map((item) => (
-                <li key={item} className="text-[var(--color-slate)] body-lg">
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
+          <ImageReveal className="programme-context-photo relative">
+            <SiteImage
+              image={area.contextImage}
+              sizes="(max-width: 767px) 90vw, (max-width: 1540px) 42vw, 640px"
+            />
+          </ImageReveal>
         </div>
       </section>
-      <Reveal className="site-wrap py-24">
-        <h2 className="display-section">Take part in this work</h2>
-        <p className="mt-4 max-w-2xl text-[var(--color-slate)] body-lg">
-          Volunteers and partners can help COHDEI prepare responsible community programmes.
-        </p>
-        <div className="mt-8">
+      <section className="site-wrap section-space">
+        <h2 className="display-sub">How we aim to help</h2>
+        <ol className="mt-10 grid gap-8 md:grid-cols-3 md:gap-12">
+          {area.approach.map((item, step) => (
+            <li key={item}>
+              <Reveal>
+                <span className="label text-[var(--accent)]" aria-hidden>
+                  0{step + 1}
+                </span>
+                <h3 className="mt-3 text-xl font-semibold">{item}</h3>
+                <p className="mt-3 leading-relaxed text-[var(--color-slate)]">
+                  {area.benefits[step]}
+                </p>
+              </Reveal>
+            </li>
+          ))}
+        </ol>
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-6">
           <PrimaryAction href="/get-involved/" tone="solid">
             Get involved
           </PrimaryAction>
+          {next && next !== area ? (
+            <TextLink href={`/our-work/${next.slug}/`}>Explore {next.title}</TextLink>
+          ) : null}
         </div>
-      </Reveal>
-    </>
+      </section>
+    </article>
   );
 }

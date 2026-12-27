@@ -9,5 +9,4 @@ Still needed from the organisation:
 - Confirmed social accounts
 - Physical address, if it should be public
 - Verified projects, stories, media and impact records
-- Final approval of the proposed logo
 - Privacy and accessibility policy review

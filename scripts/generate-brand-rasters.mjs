@@ -1,34 +1,42 @@
-import { readFileSync } from "node:fs";
+import { copyFile } from "node:fs/promises";
+import { resolve } from "node:path";
 import sharp from "sharp";
+import { brand } from "../src/config/brand.ts";
 
-const symbol = readFileSync("public/brand/cohdei-symbol.svg");
-const logo = readFileSync("public/brand/cohdei-logo.svg");
-const wordmark = readFileSync("public/brand/cohdei-wordmark-white.svg");
-const favicon = readFileSync("public/brand/favicon.svg");
-
-await sharp(logo).resize({ width: 1200 }).png().toFile("public/brand/cohdei-logo-transparent.png");
-await sharp(favicon).resize(180, 180).png().toFile("public/brand/apple-touch-icon.png");
-await sharp(favicon).resize(32, 32).png().toFile("public/brand/favicon-32.png");
-await sharp(favicon).resize(32, 32).toFile("public/brand/favicon.ico");
-
-const socialSymbol = await sharp(symbol).resize(280, 280).png().toBuffer();
-const socialWordmark = await sharp(wordmark).resize({ width: 520 }).png().toBuffer();
-
-await sharp({
-  create: { width: 1080, height: 1080, channels: 4, background: "#04152D" },
-})
-  .composite([{ input: socialSymbol, top: 400, left: 400 }])
+await copyFile("public" + brand.ico, "public/favicon.ico");
+await sharp("public" + brand.profile)
+  .resize(180, 180)
+  .flatten({ background: brand.blue })
   .png()
-  .toFile("public/brand/cohdei-social-profile.png");
+  .toFile("public" + brand.apple);
 
-await sharp({
-  create: { width: 1200, height: 630, channels: 4, background: "#04152D" },
+const { width, height, url } = brand.social;
+const photoWidth = 620;
+const photo = await sharp("public/images/hero/hero-farmer-cattle.jpg")
+  .resize(photoWidth, height, { position: "centre" })
+  .png()
+  .toBuffer();
+const logo = await sharp("public" + brand.dark)
+  .resize(352)
+  .png()
+  .toBuffer();
+const headline = await sharp({
+  text: {
+    text: '<span foreground="#ffffff">Health begins\nwith connection.</span>',
+    fontfile: resolve("scripts/fonts/Montserrat.ttf"),
+    font: "Montserrat Bold 48",
+    rgba: true,
+    spacing: 6,
+  },
 })
+  .png()
+  .toBuffer();
+
+await sharp({ create: { width, height, channels: 3, background: brand.blue } })
   .composite([
-    { input: await sharp(symbol).resize(168, 168).png().toBuffer(), top: 231, left: 96 },
-    { input: socialWordmark, top: 286, left: 292 },
+    { input: photo, top: 0, left: width - photoWidth },
+    { input: logo, top: 68, left: 62 },
+    { input: headline, top: 430, left: 62 },
   ])
   .png()
-  .toFile("public/brand/cohdei-social.png");
-
-console.log("Brand raster assets generated.");
+  .toFile("public" + url);

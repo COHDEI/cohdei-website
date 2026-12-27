@@ -1,42 +1,10 @@
-export const legalContent = {
-  privacy: {
-    title: "Privacy",
-    draft: true,
-    sections: [
-      {
-        heading: "What this website does",
-        body: "This website is a public information site. It does not operate user accounts, a contact form, a newsletter, analytics tracking or payment processing.",
-      },
-      {
-        heading: "Information we collect",
-        body: "The site itself does not collect personal information through forms. If you later use an external registration form or email a confirmed organisational address, that service will have its own privacy terms.",
-      },
-      {
-        heading: "Cookies and analytics",
-        body: "No analytics or advertising scripts are enabled. If privacy-respecting analytics are added later, this notice will be updated.",
-      },
-      {
-        heading: "Review status",
-        body: "This privacy notice describes the website as currently built and remains subject to organisational review.",
-      },
-    ],
+export const privacy = [
+  {
+    title: "Browsing this site",
+    body: "You can browse without an account. We don’t use advertising or analytics trackers. Our hosting provider may log your IP address and the pages you request.",
   },
-  accessibility: {
-    title: "Accessibility",
-    draft: true,
-    sections: [
-      {
-        heading: "Our aim",
-        body: "We aim to meet WCAG 2.2 AA. The site uses semantic structure, keyboard access, visible focus, alternative text and a reduced-motion experience.",
-      },
-      {
-        heading: "Motion and 3D",
-        body: "The One Health Earth experience has a static alternative. Information is not available only through animation or WebGL.",
-      },
-      {
-        heading: "Feedback",
-        body: "Accessibility feedback is welcome through the Contact page.",
-      },
-    ],
+  {
+    title: "Email and donations",
+    body: "We receive the information you choose to send us by email. This website does not collect card or bank details. External services have their own privacy policies.",
   },
-} as const;
+] as const;

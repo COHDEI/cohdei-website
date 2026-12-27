@@ -1,22 +1,31 @@
+import { z } from "zod";
+
 export const siteConfig = {
   name: "Community One Health Development Empowerment Initiative",
   shortName: "COHDEI",
   domain: process.env.NEXT_PUBLIC_SITE_URL || "https://cohdei.com",
   locale: "en",
   purpose:
-    "COHDEI works to strengthen community health and resilience through the One Health approach, with particular attention to underserved, rural and hard-to-reach communities.",
+    "COHDEI is an emerging NGO focused on the health of people, animals and the environment in rural and underserved communities.",
 } as const;
 
-export function getPublicContact() {
-  const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || undefined;
-  const partnershipEmail = process.env.NEXT_PUBLIC_PARTNERSHIP_EMAIL?.trim() || undefined;
-  const volunteerEmail = process.env.NEXT_PUBLIC_VOLUNTEER_EMAIL?.trim() || undefined;
-  const koboVolunteerUrl = process.env.NEXT_PUBLIC_KOBO_VOLUNTEER_URL?.trim() || undefined;
+const email = z.string().trim().email();
+const externalLink = z
+  .string()
+  .trim()
+  .url()
+  .refine((value) => {
+    const url = URL.parse(value);
+    return url?.protocol === "https:" && !url.username && !url.password;
+  });
 
+export function getPublicContact() {
   return {
-    contactEmail,
-    partnershipEmail,
-    volunteerEmail,
-    koboVolunteerUrl,
+    contactEmail: email.safeParse(process.env.NEXT_PUBLIC_CONTACT_EMAIL).data,
+    partnershipEmail: email.safeParse(process.env.NEXT_PUBLIC_PARTNERSHIP_EMAIL).data,
+    volunteerEmail: email.safeParse(process.env.NEXT_PUBLIC_VOLUNTEER_EMAIL).data,
+    donationUrl: externalLink.safeParse(process.env.NEXT_PUBLIC_DONATION_URL).data,
+    donationEmail: email.safeParse(process.env.NEXT_PUBLIC_DONATION_EMAIL).data,
+    koboVolunteerUrl: externalLink.safeParse(process.env.NEXT_PUBLIC_KOBO_VOLUNTEER_URL).data,
   };
 }

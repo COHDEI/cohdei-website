@@ -1,177 +1,244 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { PrimaryAction } from "@/components/buttons/TextLink";
-import { EarthErrorBoundary } from "@/components/three/EarthErrorBoundary";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { ArrowLeft, ArrowRight, RotateCcw } from "lucide-react";
+import { Logo } from "@/components/brand/Logo";
+import { TextLink } from "@/components/buttons/TextLink";
+import { ErrorBoundary } from "@/components/layout/ErrorBoundary";
+import { SiteImage } from "@/components/media/SiteImage";
 import { EarthFallback } from "@/components/three/EarthFallback";
-import { homepageContent } from "@/content/homepage";
+import { healthChapters } from "@/content/one-health";
 import { useIsMobile } from "@/hooks/useIsMobile";
 import { useNearViewport } from "@/hooks/useNearViewport";
 import { useOnscreen } from "@/hooks/useOnscreen";
 import { usePageVisible } from "@/hooks/usePageVisible";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useWebGLCapabilities } from "@/hooks/useWebGLSupport";
+import "@/styles/story.css";
 
-gsap.registerPlugin(ScrollTrigger);
+const EarthScene = dynamic(() => import("@/components/three/EarthScene"), {
+  ssr: false,
+  loading: () => null,
+});
 
-const EarthScene = dynamic(
-  () =>
-    import("@/components/three/EarthScene").catch(() => ({
-      default: function EarthSceneUnavailable() {
-        return <EarthFallback />;
-      },
-    })),
-  {
-    ssr: false,
-    loading: () => <EarthFallback />,
-  },
-);
+type StoryProps = { detail?: boolean };
 
-export function OneHealthExperience() {
-  const stages = homepageContent.oneHealth.stages;
-  const sectionRef = useRef<HTMLElement>(null);
-  const panelRef = useRef<HTMLDivElement>(null);
-  const progressRef = useRef(0);
-  const [stage, setStage] = useState(0);
+function World({ active }: { active: boolean }) {
   const capabilities = useWebGLCapabilities();
-  const reduced = useReducedMotion();
   const mobile = useIsMobile();
-  const near = useNearViewport(sectionRef);
-  const panelVisible = useOnscreen(panelRef);
-  const pageVisible = usePageVisible();
-  const active = panelVisible && pageVisible;
-  const current = stages[stage] ?? stages[0];
-  const canLoadScene = capabilities.supported && capabilities.webgl2 && !reduced;
-  const useScene = canLoadScene && near;
+  const frame = useRef<HTMLDivElement>(null);
+  const progressRef = useRef(0);
 
   useEffect(() => {
-    if (!near || !canLoadScene) return;
-    const colour = new Image();
-    colour.src = "/earth/earth-color-2k.jpg";
-    void import("@/components/three/EarthScene");
-  }, [canLoadScene, near]);
+    const node = frame.current;
+    if (!node || !active || !capabilities.supported) return;
 
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-
-    if (mobile || reduced) {
-      return;
-    }
-
-    const trigger = ScrollTrigger.create({
-      trigger: section,
-      start: "top top",
-      end: "bottom bottom",
-      scrub: true,
-      onUpdate: (self) => {
-        progressRef.current = self.progress;
-        const next = Math.min(stages.length - 1, Math.floor(self.progress * stages.length));
-        setStage((value) => (value === next ? value : next));
-      },
-    });
-
-    return () => {
-      trigger.kill();
+    const updateProgress = () => {
+      const { top, height } = node.getBoundingClientRect();
+      const position = (window.innerHeight - top) / (window.innerHeight + height);
+      progressRef.current = Math.max(0, Math.min(1, position * 1.8));
     };
-  }, [mobile, reduced, stages.length]);
 
-  const goTo = (index: number) => {
+    updateProgress();
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress);
+    return () => {
+      window.removeEventListener("scroll", updateProgress);
+      window.removeEventListener("resize", updateProgress);
+    };
+  }, [active, capabilities.supported]);
+
+  return (
+    <div ref={frame} className="absolute inset-0">
+      {capabilities.supported ? (
+        <ErrorBoundary fallback={null} resetKey={capabilities.maxTextureSize}>
+          <EarthScene
+            progressRef={progressRef}
+            mobile={mobile}
+            active={active}
+            maxTextureSize={capabilities.maxTextureSize}
+            maxAnisotropy={capabilities.maxAnisotropy}
+          />
+        </ErrorBoundary>
+      ) : null}
+    </div>
+  );
+}
+
+function StoryLink({ detail }: StoryProps) {
+  return (
+    <TextLink href={detail ? "/our-work/" : "/one-health/"} tone="light">
+      {detail ? "Explore our work" : "About One Health"}
+    </TextLink>
+  );
+}
+
+function StoryTranscript() {
+  return (
+    <ol className="mt-8 grid gap-7 sm:grid-cols-2">
+      {healthChapters.map(({ id, title, body }) => (
+        <li key={id}>
+          <h3 className="display-sub">{title}</h3>
+          <p className="mt-2 max-w-lg leading-relaxed">{body}</p>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function Chapters({ detail }: StoryProps) {
+  const [stage, setStage] = useState(0);
+  const panel = useRef<HTMLDivElement>(null);
+  const near = useNearViewport(panel, "300px 0px");
+  const visible = useOnscreen(panel);
+  const pageVisible = usePageVisible();
+  const reduced = useReducedMotion();
+  const chapter = healthChapters[stage] ?? healthChapters[0];
+  const next = healthChapters[stage + 1];
+  const world = chapter.id === "world";
+  const [started, setStarted] = useState(false);
+
+  useEffect(() => {
+    if (started || reduced || !near || !world || !pageVisible) return;
+    const touch = window.matchMedia("(pointer: coarse)").matches;
+    if (touch && !visible) return;
+    // Skip GPU initialisation when a reader swipes past or selects another chapter.
+    const timer = window.setTimeout(() => setStarted(true), touch ? 500 : 80);
+    return () => window.clearTimeout(timer);
+  }, [near, pageVisible, reduced, started, visible, world]);
+
+  const move = (event: KeyboardEvent<HTMLDivElement>) => {
+    const last = healthChapters.length - 1;
+    const destinations: Record<string, number> = {
+      ArrowRight: next ? stage + 1 : 0,
+      ArrowDown: next ? stage + 1 : 0,
+      ArrowLeft: stage === 0 ? last : stage - 1,
+      ArrowUp: stage === 0 ? last : stage - 1,
+      Home: 0,
+      End: last,
+    };
+    const index = destinations[event.key];
+    if (index === undefined) return;
+    event.preventDefault();
     setStage(index);
-    progressRef.current = index / Math.max(1, stages.length - 1);
-    const section = sectionRef.current;
-    if (!section || mobile || reduced) return;
-    const top =
-      section.offsetTop + (index / stages.length) * (section.offsetHeight - window.innerHeight);
-    window.scrollTo({ top, behavior: "smooth" });
-  };
-
-  const onKey = (event: React.KeyboardEvent<HTMLDivElement>) => {
-    if (event.key === "ArrowRight" || event.key === "ArrowDown") {
-      event.preventDefault();
-      goTo((stage + 1) % stages.length);
-    }
-    if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
-      event.preventDefault();
-      goTo((stage - 1 + stages.length) % stages.length);
-    }
+    event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]')[index]?.focus();
   };
 
   return (
     <section
-      ref={sectionRef}
-      className={`bg-[var(--color-midnight)] text-white ${
-        mobile || reduced ? "" : "one-health-scroll"
-      }`}
+      id="one-health"
+      className="health-story"
       aria-labelledby="one-health-heading"
       data-section="one-health"
       data-earth-stage={stage}
     >
-      <div className="one-health-panel site-wrap grid min-h-[100dvh] items-center gap-10 py-20 lg:grid-cols-[0.9fr_1.1fr]">
-        <div>
-          <p className="label text-[var(--color-sky)]">One Health</p>
-          <h2 id="one-health-heading" className="display-section mt-4">
-            {current.title}
-          </h2>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/90">{current.body}</p>
-          <div
-            className="mt-10 flex flex-col gap-3"
-            role="tablist"
-            aria-label="One Health chapters"
-            onKeyDown={onKey}
-          >
-            {stages.map((item, index) => (
-              <button
-                key={item.id}
-                type="button"
-                role="tab"
-                id={`one-health-tab-${item.id}`}
-                aria-selected={stage === index}
-                aria-controls="one-health-panel"
-                className={`flex min-h-11 items-center gap-4 text-left text-sm tracking-[0.08em] uppercase ${
-                  stage === index ? "text-white" : "text-white/90 hover:text-white"
-                }`}
-                onClick={() => goTo(index)}
-              >
-                <span
-                  className={`h-px w-10 ${stage === index ? "bg-[var(--color-sky)]" : "bg-white/20"}`}
-                />
-                {item.label}
-              </button>
-            ))}
+      <div className="site-wrap">
+        <div
+          className="health-page"
+          id="one-health-panel"
+          role="tabpanel"
+          aria-labelledby={`one-health-tab-${chapter.id}`}
+        >
+          <div ref={panel} className="health-art" data-topic={chapter.id}>
+            <div className="chapter-photo" key={chapter.id} data-photo={chapter.id}>
+              <SiteImage
+                image={chapter.image}
+                sizes="(max-width: 767px) 92vw, (max-width: 1540px) 52vw, 800px"
+              />
+            </div>
+            <div className="health-world" data-active={world} aria-hidden>
+              <EarthFallback />
+              {started && !reduced ? <World active={world && visible && pageVisible} /> : null}
+            </div>
+            {chapter.id === "together" && (
+              <Logo variant="emblem" className="health-emblem" alt="" />
+            )}
           </div>
-          <div className="mt-10">
-            <PrimaryAction href={homepageContent.oneHealth.cta.href} tone="light">
-              {homepageContent.oneHealth.cta.label}
-            </PrimaryAction>
+          <div className="health-copy">
+            <p className="label chapter-count">
+              <span>
+                {chapter.id === "together" ? "One Health" : "One Health · " + chapter.label}
+              </span>
+              <span>
+                0{stage + 1} / 0{healthChapters.length}
+              </span>
+            </p>
+            <div aria-live="polite" aria-atomic="true">
+              <div key={chapter.id} className="health-caption">
+                <h2 className="display-section" id="one-health-heading">
+                  {chapter.title}
+                </h2>
+                <p className="body-lg text-white/90">{chapter.body}</p>
+              </div>
+            </div>
+            <div className="health-actions">
+              <button
+                type="button"
+                aria-label="Previous chapter"
+                className="chapter-back"
+                onClick={() => setStage(stage === 0 ? healthChapters.length - 1 : stage - 1)}
+              >
+                <ArrowLeft size={19} aria-hidden />
+              </button>
+              <button type="button" onClick={() => setStage(next ? stage + 1 : 0)}>
+                {next ? `Next · ${next.label}` : "Start again"}
+                {next ? <ArrowRight size={18} aria-hidden /> : <RotateCcw size={18} aria-hidden />}
+              </button>
+              <StoryLink detail={detail} />
+            </div>
           </div>
         </div>
         <div
-          ref={panelRef}
-          id="one-health-panel"
-          role="tabpanel"
-          aria-labelledby={`one-health-tab-${current.id}`}
-          className="relative mx-auto h-[26rem] w-full max-w-[36rem] md:h-[36rem]"
+          className="health-tabs"
+          role="tablist"
+          aria-label="One Health chapters"
+          onKeyDown={move}
         >
-          {useScene ? (
-            <EarthErrorBoundary resetKey={`${mobile}-${reduced}-${capabilities.maxTextureSize}`}>
-              <EarthScene
-                progressRef={progressRef}
-                reduced={reduced}
-                mobile={mobile}
-                active={active}
-                maxTextureSize={capabilities.maxTextureSize}
-                maxAnisotropy={capabilities.maxAnisotropy}
-              />
-            </EarthErrorBoundary>
-          ) : (
-            <EarthFallback />
-          )}
+          {healthChapters.map(({ id, label, image }, index) => (
+            <button
+              type="button"
+              role="tab"
+              key={id}
+              id={`one-health-tab-${id}`}
+              aria-controls="one-health-panel"
+              aria-selected={stage === index}
+              tabIndex={stage === index ? 0 : -1}
+              onClick={() => setStage(index)}
+            >
+              <span className="chapter-preview" aria-hidden>
+                <SiteImage image={image} sizes="(max-width: 768px) 15vw, 92px" defer />
+              </span>
+              <span className="chapter-label">{label}</span>
+            </button>
+          ))}
         </div>
+        <noscript>
+          <StoryTranscript />
+        </noscript>
       </div>
     </section>
+  );
+}
+
+export function OneHealthExperience({ detail }: StoryProps) {
+  return (
+    <ErrorBoundary
+      fallback={
+        <section className="health-story" data-section="one-health">
+          <div className="site-wrap">
+            <h2 className="display-section mb-8" id="one-health-heading">
+              One Health
+            </h2>
+            <StoryTranscript />
+            <div className="mt-6">
+              <StoryLink detail={detail} />
+            </div>
+          </div>
+        </section>
+      }
+    >
+      <Chapters detail={detail} />
+    </ErrorBoundary>
   );
 }

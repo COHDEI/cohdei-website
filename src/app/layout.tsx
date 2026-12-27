@@ -1,37 +1,35 @@
-import type { Metadata } from "next";
-import { Instrument_Serif, Manrope } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Inter, Montserrat } from "next/font/google";
 import { SiteShell } from "@/components/layout/SiteShell";
+import { brand } from "@/config/brand";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
 
-const manrope = Manrope({
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const montserrat = Montserrat({
   subsets: ["latin"],
-  variable: "--font-manrope",
+  variable: "--font-montserrat",
   display: "swap",
 });
 
-const instrument = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument",
-  display: "swap",
-});
+export const viewport: Viewport = {
+  themeColor: brand.blue,
+  viewportFit: "cover",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.domain),
-  title: {
-    default: `${siteConfig.shortName} | ${siteConfig.name}`,
-    template: `%s | ${siteConfig.shortName}`,
-  },
+  title: siteConfig.shortName + " | " + siteConfig.name,
   description: siteConfig.purpose,
   icons: {
-    icon: "/brand/favicon.svg",
-    apple: "/brand/apple-touch-icon.png",
+    icon: [
+      { url: brand.ico, type: "image/x-icon" },
+      { url: brand.png, type: "image/png", sizes: "128x128" },
+      { url: brand.favicon, type: "image/svg+xml", sizes: "any" },
+    ],
+    apple: [{ url: brand.apple, sizes: "180x180", type: "image/png" }],
   },
-  openGraph: {
-    images: ["/brand/cohdei-social.png"],
-  },
+  openGraph: { images: [brand.social] },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -42,24 +40,23 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     alternateName: siteConfig.shortName,
     url: siteConfig.domain,
     description: siteConfig.purpose,
+    logo: {
+      "@type": "ImageObject",
+      url: new URL(brand.emblem, siteConfig.domain).href,
+      width: 300,
+      height: 300,
+    },
+    image: new URL(brand.social.url, siteConfig.domain).href,
   };
 
   return (
-    <html lang="en" className={`${manrope.variable} ${instrument.variable}`}>
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `document.documentElement.classList.add("js")`,
-          }}
-        />
-        <noscript>
-          <style>{`.reveal,.image-reveal,.hero-copy>*{opacity:1!important;transform:none!important;clip-path:none!important}`}</style>
-        </noscript>
-      </head>
+    <html lang="en-GB" className={`${inter.variable} ${montserrat.variable}`}>
       <body>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organisation) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organisation).replace(/</g, "\\u003c"),
+          }}
         />
         <SiteShell>{children}</SiteShell>
       </body>

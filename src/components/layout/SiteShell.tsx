@@ -13,7 +13,7 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
         Skip to content
       </a>
       <SiteHeader items={navigation.primary} />
-      <main id="content">
+      <main id="content" tabIndex={-1}>
         <PageTransition>{children}</PageTransition>
       </main>
       <SiteFooter items={navigation.footer} />

@@ -1,0 +1,296 @@
+.health-story {
+  padding-block: clamp(2.75rem, 5.25vw, 5.75rem);
+  color: white;
+  background: var(--color-midnight);
+}
+
+.health-page {
+  display: grid;
+  grid-template-areas: "caption visual";
+  grid-template-columns: minmax(0, 0.77fr) minmax(0, 1.23fr);
+  align-items: center;
+  gap: clamp(3rem, 7vw, 8rem);
+}
+
+.health-art {
+  grid-area: visual;
+  position: relative;
+  aspect-ratio: 1.55;
+  min-height: 23rem;
+  width: 100%;
+  background-color: var(--color-deep);
+  border-radius: var(--radius-lg);
+}
+
+.chapter-photo,
+.chapter-preview {
+  overflow: hidden;
+  position: relative;
+  border-radius: inherit;
+}
+.chapter-photo {
+  position: absolute;
+  inset: 0;
+}
+.chapter-photo[data-photo="water"] img,
+#one-health-tab-water img {
+  filter: brightness(1.28);
+}
+.chapter-photo[data-photo="plant"] img {
+  object-position: 50% 44%;
+}
+.chapter-photo[data-photo="animal"] img {
+  object-position: 50% 56%;
+}
+.chapter-photo[data-photo="people"] img {
+  object-position: 50% 41%;
+}
+
+.health-world,
+.health-emblem {
+  position: absolute;
+  width: 36%;
+  aspect-ratio: 1;
+  left: -8%;
+  bottom: 4%;
+  border-radius: 50%;
+  background: var(--color-midnight);
+  box-shadow: 0 10px 32px #041b3866;
+}
+.health-world[data-active="false"] {
+  visibility: hidden;
+  pointer-events: none;
+}
+.health-emblem {
+  width: 21%;
+  left: -5%;
+  background: white;
+  padding: 0.25rem;
+}
+.health-world .earth-fallback {
+  position: absolute;
+  inset: 0;
+  clip-path: circle(48%);
+}
+.health-world:has([data-earth="webgl"]) .earth-fallback {
+  visibility: hidden;
+}
+
+.health-copy {
+  grid-area: caption;
+}
+.chapter-count {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  color: var(--color-sky);
+  font-variant-numeric: tabular-nums;
+}
+.chapter-count::after {
+  content: "";
+  width: 2.75rem;
+  height: 1px;
+  background: currentColor;
+}
+.chapter-count span:last-child {
+  order: 1;
+  color: var(--color-glacier);
+  letter-spacing: 0.05em;
+}
+
+.health-caption h2 {
+  font-size: clamp(2.25rem, 4.15vw, 4.45rem);
+  line-height: 1.06;
+  margin-block: 1.35rem;
+}
+.health-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: clamp(1.5rem, 2.7vw, 2.8rem);
+}
+.health-actions button {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.125rem;
+  font-weight: 650;
+  font-size: 0.9375rem;
+  background: white;
+  color: var(--color-midnight);
+  border-radius: var(--radius-md);
+  transition: background-color var(--duration-fast);
+}
+.health-actions .chapter-back {
+  width: 48px;
+  padding: 0;
+  color: white;
+  background-color: #ffffff24;
+}
+.health-actions button:hover {
+  background: var(--color-sky);
+  color: var(--color-midnight);
+}
+.health-actions a {
+  margin-left: auto;
+}
+.health-tabs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(0.5rem, 2vw, 2rem);
+  margin-top: clamp(2.75rem, 4vw, 4.5rem);
+}
+.health-tabs button {
+  position: relative;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: clamp(0.5rem, 1vw, 1rem);
+  padding-bottom: 1rem;
+  color: var(--color-glacier);
+  font-weight: 600;
+  font-size: clamp(0.875rem, 1.15vw, 1.125rem);
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  text-align: left;
+}
+.health-tabs button::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background-color: #ffffff30;
+  transition: background-color var(--duration-fast);
+}
+.health-tabs button[aria-selected="true"]::after {
+  height: 4px;
+  background-color: var(--color-sky);
+}
+.chapter-preview {
+  width: 42%;
+  max-width: 5.75rem;
+  aspect-ratio: 1.24;
+  border-radius: var(--radius-sm);
+  opacity: 0.7;
+  transition: opacity var(--duration-fast);
+}
+.health-tabs button:is([aria-selected="true"], :hover, :focus-visible) .chapter-preview {
+  opacity: 1;
+}
+.health-tabs button[aria-selected="true"] {
+  color: white;
+}
+@media (max-width: 67rem) {
+  .health-actions a {
+    width: 100%;
+    margin: 0;
+  }
+  .health-tabs button {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+  .chapter-preview {
+    width: 100%;
+    max-width: none;
+    aspect-ratio: 1.7;
+  }
+}
+@media (max-width: 47.99rem) {
+  .health-story {
+    padding-block: 1.5rem 2rem;
+  }
+  .health-story > .site-wrap {
+    display: flex;
+    flex-direction: column;
+  }
+  .health-page {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "visual" "caption";
+    gap: 2rem;
+  }
+  .health-art {
+    aspect-ratio: 1.48;
+    min-height: 0;
+  }
+  .health-world,
+  .health-emblem {
+    left: -2.5%;
+    bottom: -5%;
+  }
+  .chapter-count {
+    font-size: 0.6875rem;
+  }
+  .health-caption h2 {
+    margin-block: 0.8rem;
+    font-size: clamp(1.85rem, 8.25vw, 2.8rem);
+  }
+  .health-actions {
+    margin-top: 1.25rem;
+  }
+  .health-actions a {
+    margin-left: auto;
+    width: auto;
+    font-size: 0.875rem;
+  }
+  .health-actions button {
+    font-size: 0.875rem;
+    padding-inline: 0.8rem;
+    gap: 0.4rem;
+  }
+  .health-tabs {
+    order: -1;
+    margin: 0 0 1.5rem;
+    gap: clamp(0.2rem, 1.25vw, 0.5rem);
+  }
+  .health-tabs button {
+    padding: 0.35rem 0 0.65rem;
+    justify-content: center;
+  }
+  .chapter-preview {
+    aspect-ratio: 1.1;
+  }
+  .chapter-label {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+}
+@media (max-width: 24.99rem) {
+  .health-actions a {
+    width: 100%;
+    margin: 0;
+  }
+}
+@media (scripting: none) {
+  .health-tabs,
+  .health-actions button,
+  .chapter-count {
+    display: none;
+  }
+  .health-page {
+    grid-template-columns: 1fr;
+    grid-template-areas: "visual" "caption";
+    gap: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chapter-photo img {
+    animation: settle 950ms var(--ease-out);
+  }
+  .health-caption,
+  .health-emblem {
+    animation: enter 500ms var(--ease-out);
+  }
+}
+@keyframes settle {
+  from {
+    transform: scale(1.06);
+    opacity: 0.5;
+  }
+}

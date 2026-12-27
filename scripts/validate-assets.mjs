@@ -1,51 +1,65 @@
-import { existsSync, readdirSync, statSync } from "node:fs";
-import { join } from "node:path";
+import { readFileSync, readdirSync, statSync } from "node:fs";
+import sharp from "sharp";
+import { brand } from "../src/config/brand.ts";
+import { photoPath, photoWidths } from "../src/config/photos.ts";
 
 const required = [
-  "public/brand/cohdei-logo.svg",
-  "public/brand/cohdei-logo-white.svg",
-  "public/brand/cohdei-symbol.svg",
-  "public/brand/cohdei-symbol-white.svg",
-  "public/brand/cohdei-wordmark.svg",
-  "public/brand/cohdei-wordmark-white.svg",
-  "public/brand/cohdei-lockup-compact.svg",
-  "public/brand/cohdei-monochrome.svg",
-  "public/brand/favicon.svg",
-  "public/brand/cohdei-logo-transparent.png",
-  "public/brand/apple-touch-icon.png",
-  "public/brand/favicon-32.png",
-  "public/brand/cohdei-social.png",
-  "public/brand/cohdei-social-profile.png",
-  "public/earth/earth-color-2k.jpg",
-  "public/earth/earth-color-4k.jpg",
-  "public/earth/earth-bump.jpg",
-  "public/earth/earth-clouds.png",
-  "public/earth/earth-fallback.jpg",
-  "public/images/hero/hero-farmer-cattle.jpg",
-  "public/images/health/kaduna-clinician.jpg",
-  "public/images/health/healthcare-rural-visit.jpg",
-  "public/images/animals/farmer-cattle-adamawa.jpg",
-  "public/images/environment/river-fields-abuja.jpg",
-  "public/images/community/aerial-village-kaduna.jpg",
+  brand.header,
+  brand.dark,
+  brand.emblem,
+  brand.whiteEmblem,
+  brand.profile,
+  brand.favicon,
+  brand.png,
+  brand.ico,
+  brand.apple,
+  brand.social.url,
+  "/favicon.ico",
+  "/earth/earth-color-2k.jpg",
+  "/earth/earth-color-4k.jpg",
+  "/earth/earth-bump.jpg",
+  "/earth/earth-clouds.png",
+  "/earth/earth-fallback.jpg",
+  "/earth/earth-small.jpg",
 ];
 
-const missing = required.filter((file) => !existsSync(file));
-if (missing.length) {
-  console.error("Missing assets:\n" + missing.join("\n"));
-  process.exit(1);
+for (const file of required) {
+  if (statSync("public" + file).size < 1000) throw new Error("Invalid asset: " + file);
 }
 
-function walk(dir) {
-  for (const entry of readdirSync(dir)) {
-    const full = join(dir, entry);
-    if (statSync(full).isDirectory()) walk(full);
-    else if (statSync(full).size < 1000) {
-      console.error(`Asset too small: ${full}`);
-      process.exit(1);
-    }
+for (const [positive, reversed, viewBox] of [
+  [brand.header, brand.dark, "0 0 1016 246"],
+  [brand.emblem, brand.whiteEmblem, "0 0 300 300"],
+]) {
+  const blue = readFileSync("public" + positive, "utf8");
+  const white = readFileSync("public" + reversed, "utf8");
+  if (!blue.includes(`viewBox="${viewBox}"`) || !blue.includes(`fill="${brand.blue}"`)) {
+    throw new Error("Unexpected Website Blue artwork: " + positive);
+  }
+  if (blue.replace(brand.blue, "#FFFFFF") !== white) {
+    throw new Error("Lockup and reversal must use identical geometry: " + reversed);
+  }
+  if (positive === brand.header && !blue.includes("One Health. Stronger Communities.")) {
+    throw new Error("The approved slogan must be part of the supplied lockup.");
   }
 }
-
-walk("public/images");
-walk("public/earth");
-console.log("Asset validation passed.");
+if (!readFileSync("public/favicon.ico").equals(readFileSync("public" + brand.ico))) {
+  throw new Error("Root favicon must match Website Blue");
+}
+for (const [file, width, height] of [
+  [brand.social.url, 1200, 630],
+  [brand.apple, 180, 180],
+  [brand.png, 128, 128],
+]) {
+  const info = await sharp("public" + file).metadata();
+  if (info.width !== width || info.height !== height) throw new Error("Incorrect size: " + file);
+  if (file === brand.apple && info.hasAlpha) throw new Error("Apple icon must be opaque");
+}
+for (const name of readdirSync("public/images", { recursive: true })) {
+  if (!/\.(jpe?g|png)$/i.test(name)) continue;
+  for (const width of photoWidths) {
+    const file = "public" + photoPath("/images/" + name.replaceAll("\\", "/"), width);
+    if (!statSync(file).size) throw new Error("Empty image: " + file);
+  }
+}
+console.log("Website Blue artwork, icons, Earth and responsive images verified.");

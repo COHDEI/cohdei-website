@@ -1,0 +1,120 @@
+.giving-page {
+  --portrait-overlap: clamp(3rem, 5vw, 5rem);
+  color: var(--color-deep);
+}
+
+.giving-intro,
+.giving-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.75rem, 5vw, 5rem);
+}
+
+.giving-intro {
+  align-items: center;
+  padding-top: clamp(2.5rem, 5vw, 5rem);
+}
+
+.giving-intro h1 {
+  font-size: clamp(2.45rem, 10vw, 4rem);
+  max-width: 13ch;
+}
+
+.giving-options {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: 0.625rem;
+  margin-top: clamp(1.5rem, 3.5vw, 2.5rem);
+}
+
+.giving-options > div {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.giving-link,
+.giving-jump {
+  display: inline-flex;
+  gap: 0.625rem;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 650;
+}
+
+.giving-link {
+  padding: 0.875rem 1.375rem;
+  color: white;
+  background: var(--color-primary);
+  border-radius: var(--radius-md);
+}
+
+.giving-link:hover {
+  background: var(--color-institutional);
+}
+
+.giving-jump {
+  color: var(--color-primary);
+  text-underline-offset: 0.25em;
+}
+
+.giving-jump:hover {
+  text-decoration: underline;
+}
+
+.giving-portrait {
+  position: relative;
+  aspect-ratio: 4 / 3;
+}
+
+.giving-portrait img {
+  object-position: 68% 52%;
+}
+
+.giving-priorities {
+  color: white;
+  background: var(--color-deep);
+  margin-top: calc(-1 * var(--portrait-overlap));
+  padding-block: calc(var(--portrait-overlap) + var(--section-gap)) var(--section-gap);
+}
+
+.giving-goals {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.giving-goals h3 a {
+  font-size: clamp(1rem, 1rem + 0.35vw, 1.4rem);
+  font-weight: 700;
+}
+
+@media (min-width: 48rem) {
+  .giving-intro {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: stretch;
+  }
+
+  .giving-intro .hero-copy {
+    align-self: center;
+    padding-block: 1.25rem calc(var(--portrait-overlap) + var(--section-gap));
+  }
+
+  .giving-intro h1 {
+    font-size: clamp(2.5rem, 5.35vw, 5.15rem);
+  }
+
+  .giving-portrait {
+    aspect-ratio: auto;
+    min-height: clamp(24rem, 45vw, 42rem);
+  }
+
+  .giving-portrait img {
+    object-position: 49% center;
+  }
+
+  .giving-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: min(8vw, 8rem);
+  }
+}

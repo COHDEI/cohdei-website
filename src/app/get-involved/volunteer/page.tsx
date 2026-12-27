@@ -1,5 +1,10 @@
+import { ArrowUpRight } from "lucide-react";
+import { TextLink } from "@/components/buttons/TextLink";
+import { Disclosure } from "@/components/editorial/Disclosure";
+import { EmailLink } from "@/components/editorial/EmailLink";
 import { PageIntro } from "@/components/editorial/PageIntro";
-import { PrimaryAction } from "@/components/buttons/TextLink";
+import { SiteImage } from "@/components/media/SiteImage";
+import { ImageReveal } from "@/components/motion/ImageReveal";
 import { Reveal } from "@/components/motion/Reveal";
 import { contentRepository } from "@/content/repositories/content-repository";
 import { createMetadata } from "@/lib/seo/metadata";
@@ -7,78 +12,70 @@ import { createMetadata } from "@/lib/seo/metadata";
 export const metadata = createMetadata({
   title: "Volunteer",
   description:
-    "How to volunteer with COHDEI, including professional support and community mobilisation.",
+    "Explore ways to volunteer with COHDEI, from occasional outreach to regular support and professional advice.",
   path: "/get-involved/volunteer/",
 });
 
 export default async function VolunteerPage() {
-  const contact = await contentRepository.getContactInformation();
-  const kobo = contact.contact.koboVolunteerUrl;
-  const email = contact.contact.volunteerEmail || contact.contact.contactEmail;
+  const { contact, volunteer } = await contentRepository.getContactInformation();
+  const kobo = contact.koboVolunteerUrl;
+  const email = contact.volunteerEmail || contact.contactEmail;
 
   return (
     <>
-      <PageIntro
-        eyebrow="Volunteer"
-        title="Bring your time, skill or local knowledge."
-        body="COHDEI is building a volunteer network for people who want to support community health with care, humility and practical skill."
-        image={{
-          src: "/images/health/kaduna-outreach.jpg",
-          alt: "A health worker checking an older man's blood pressure at outreach",
-          width: 2400,
-          height: 1600,
-        }}
-      />
-      <section className="site-wrap grid gap-10 py-24 md:grid-cols-2">
-        <Reveal>
-          <h2 className="display-sub">Ways to help</h2>
-          <ul className="mt-5 grid gap-3 text-[var(--color-slate)] body-lg">
-            <li>Core team volunteering</li>
-            <li>Occasional volunteering</li>
-            <li>Professional support</li>
-            <li>Community mobilisation</li>
-          </ul>
-        </Reveal>
-        <Reveal>
-          <h2 className="display-sub">What happens next</h2>
-          {kobo ? (
-            <>
-              <p className="mt-5 text-[var(--color-slate)] body-lg">
-                Registration opens an external form. Please review the questions before submitting.
-              </p>
-              <div className="mt-6">
+      <div className="site-wrap editorial-opening">
+        <div className="editorial-heading">
+          <PageIntro eyebrow="Get involved" title={volunteer.title} body={volunteer.intro} />
+        </div>
+        <div className="editorial-pair">
+          <ImageReveal className="relative aspect-[4/3]" immediate>
+            <SiteImage image={volunteer.image} priority />
+          </ImageReveal>
+          <div>
+            <h2 className="display-sub mb-5">Ways you could help</h2>
+            {volunteer.interests.map((item) => (
+              <Disclosure key={item.title} {...item} />
+            ))}
+          </div>
+        </div>
+      </div>
+      <section className="bg-[var(--color-ice)]">
+        <Reveal className="site-wrap section-space editorial-pair">
+          <div>
+            <h2 className="display-sub">Volunteer enquiries</h2>
+            <p className="body-lg mt-4 max-w-xl">
+              Think about how much time you can give, what you can offer and which communities you
+              know well.
+            </p>
+          </div>
+          <div>
+            {kobo ? (
+              <>
+                <p className="mb-5">
+                  Registration takes place on an external form. Review your details before
+                  submitting.
+                </p>
                 <a
                   href={kobo}
-                  className="btn-motion inline-flex min-h-11 items-center rounded-[var(--radius-md)] bg-[var(--color-primary)] px-5 text-white"
+                  className="btn-motion inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-md)] bg-[var(--color-primary)] px-5 py-3 font-semibold text-white"
                   rel="noreferrer"
                 >
-                  Open volunteer registration
+                  Open volunteer registration <ArrowUpRight size={18} aria-hidden />
                 </a>
-              </div>
-            </>
-          ) : email ? (
-            <>
-              <p className="mt-5 text-[var(--color-slate)] body-lg">
-                You can write to the volunteer address to begin a conversation.
-              </p>
-              <div className="mt-6">
-                <a href={`mailto:${email}`} className="font-semibold text-[var(--color-primary)]">
-                  {email}
-                </a>
-              </div>
-            </>
-          ) : (
-            <p className="mt-5 text-[var(--color-slate)] body-lg">
-              COHDEI is preparing a careful volunteer pathway. This page sets out how people can
-              take part in the work.
-            </p>
-          )}
+              </>
+            ) : email ? (
+              <>
+                <p className="mb-2">Email us with a short introduction and your availability.</p>
+                <EmailLink email={email} />
+              </>
+            ) : (
+              <p data-contact-unavailable>Volunteer applications are not open on this site yet.</p>
+            )}
+            <div className="mt-4">
+              <TextLink href="/our-work/">Explore our focus areas</TextLink>
+            </div>
+          </div>
         </Reveal>
-      </section>
-      <section className="site-wrap pb-24">
-        <PrimaryAction href="/get-involved/" tone="solid">
-          Back to Get Involved
-        </PrimaryAction>
       </section>
     </>
   );

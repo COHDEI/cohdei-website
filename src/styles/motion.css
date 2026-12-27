@@ -1,118 +1,107 @@
-@keyframes hero-zoom {
+@keyframes enter {
   from {
-    transform: scale(1.12);
+    transform: translateY(0.875rem);
+    opacity: 0.8;
   }
   to {
-    transform: scale(1);
-  }
-}
-
-@keyframes rise-in {
-  from {
-    opacity: 0;
-    transform: translateY(1.6rem);
-  }
-  to {
-    opacity: 1;
     transform: none;
-  }
-}
-
-@keyframes menu-in {
-  from {
-    opacity: 0;
-  }
-  to {
     opacity: 1;
   }
 }
 
-@keyframes menu-item {
+@keyframes editorial-rise {
   from {
-    opacity: 0;
-    transform: translateY(1.4rem);
+    translate: 0 var(--rise, 1.125rem);
   }
   to {
-    opacity: 1;
-    transform: none;
+    translate: 0 0;
   }
 }
 
-@keyframes curtain {
+@keyframes photo-arrive {
   from {
-    transform: scaleY(1);
+    clip-path: inset(4% 5% 12% 0 round var(--radius-lg));
   }
   to {
-    transform: scaleY(0);
+    clip-path: inset(0 round 0);
   }
 }
 
-.page-curtain {
-  pointer-events: none;
-  position: fixed;
-  inset: 0;
-  z-index: 80;
-  background: var(--color-midnight);
-  transform: scaleY(0);
-  transform-origin: top;
-}
-
-.page-curtain.is-active {
-  animation: curtain 0.42s var(--ease-out) both;
+@keyframes photo-settle {
+  from {
+    scale: var(--photo-scale, 1.065);
+  }
+  to {
+    scale: 1;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html.js .hero-mask {
-    display: block;
-    overflow: hidden;
+  /* Headings lead the new page. No cover or wait before links can be used. */
+  .page-enter :is(.editorial-opening, article) .hero-copy .label,
+  .page-enter .editorial-title,
+  .page-enter :is(.editorial-opening, article) .hero-copy .body-lg {
+    animation: editorial-rise var(--duration-reveal) var(--ease-out) backwards;
+  }
+  .page-enter :is(.editorial-opening, article) .hero-copy .label {
+    --rise: 0.5rem;
+  }
+  .page-enter .editorial-title {
+    animation-delay: 55ms;
+  }
+  .page-enter :is(.editorial-opening, article) .hero-copy .body-lg {
+    animation-delay: 120ms;
   }
 
-  html.js .hero-line {
-    display: block;
+  /* Move the copy within its reserved space. Keep targets and the timeline fixed. */
+  .reveal.is-revealed > :is(h2, h3, p, div:not(:has(a, button, summary, input))),
+  .focus-entry.is-revealed .focus-note,
+  .approach li.is-revealed > :is(h3, p),
+  .work-index article.is-revealed :is(h2, p),
+  article > .hero-copy + div > section.is-revealed {
+    animation: editorial-rise var(--duration-reveal) var(--ease-out)
+      calc(var(--arrival-delay, 0ms) + var(--line-delay, 0ms)) backwards;
+  }
+  .reveal.is-revealed > .label {
+    --rise: 0.5rem;
+  }
+  .reveal.is-revealed > :nth-child(2),
+  .approach li.is-revealed > p {
+    --line-delay: 60ms;
+  }
+  .reveal.is-revealed > :nth-child(n + 3),
+  .focus-entry.is-revealed .focus-note {
+    --line-delay: 115ms;
   }
 
-  html.js .page-enter {
-    animation: rise-in 0.55s var(--ease-out) both;
+  /* Animate the picture so the frame's radius and keyboard outline never move.
+     Keep the img transform available for pointer and focus feedback. */
+  .image-reveal.is-immediate picture {
+    --photo-scale: 1.04;
+    animation: photo-settle var(--duration-slow) var(--ease-out);
+  }
+  .image-reveal.is-revealed picture,
+  .focus-entry.is-revealed picture,
+  .involved-photo.is-revealed picture {
+    animation:
+      photo-arrive var(--duration-reveal) var(--ease-out) backwards,
+      photo-settle var(--duration-slow) var(--ease-out) backwards;
+    animation-delay: var(--arrival-delay, 0ms);
+  }
+  .water-photos > :last-child picture {
+    transform-origin: 65% 45%;
+  }
+  .involved-photo.is-revealed picture {
+    transform-origin: 75% 50%;
+    animation-name: photo-settle;
+    animation-duration: var(--duration-slow);
   }
 
-  html.js .mobile-menu {
-    animation: menu-in 0.35s var(--ease-out) both;
-  }
-
-  html.js .mobile-menu a,
-  html.js .mobile-menu .menu-cta {
-    animation: menu-item 0.55s var(--ease-out) both;
-  }
-
-  html.js .mobile-menu .menu-cta a {
-    animation: none;
-  }
-
-  html.js .reveal {
-    opacity: 0;
-    transform: translateY(2.2rem);
-    transition:
-      opacity 0.85s var(--ease-out),
-      transform 0.85s var(--ease-out);
-  }
-
-  html.js .reveal.is-revealed {
-    opacity: 1;
-    transform: none;
-  }
-
-  html.js .image-reveal {
-    clip-path: inset(10% 0 10% 0);
-    transform: scale(1.06);
-    transition:
-      clip-path 1.15s var(--ease-out),
-      transform 1.15s var(--ease-out);
-  }
-
-  html.js .image-reveal.is-revealed,
-  html.js .image-reveal.is-immediate {
-    clip-path: inset(0);
-    transform: none;
+  /* Keyboard focus takes precedence even if it arrives mid-animation. */
+  .page-enter :focus-within:is(.reveal, .editorial-intro, .focus-entry, .work-index article)
+    :is(h1, h2, h3, p, picture, .focus-note):not(.editorial-disclosure *) {
+    animation-delay: 0ms !important;
+    animation-duration: 1ms !important;
   }
 
   .btn-motion {
@@ -121,52 +110,17 @@
       background-color var(--duration-fast) ease,
       color var(--duration-fast) ease;
   }
-
   .btn-motion:hover {
     transform: translateY(-2px);
-  }
-
-  .nav-link {
-    position: relative;
-  }
-
-  .nav-link::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: -0.35rem;
-    width: 100%;
-    height: 1.5px;
-    background: currentColor;
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.3s var(--ease-out);
-  }
-
-  .nav-link:hover::after,
-  .nav-link.is-active::after {
-    transform: scaleX(1);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    animation: none !important;
+    transition: none !important;
     scroll-behavior: auto !important;
-  }
-
-  .reveal,
-  .image-reveal {
-    opacity: 1;
-    transform: none;
-    clip-path: none;
   }
 }

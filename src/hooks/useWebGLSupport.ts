@@ -28,6 +28,14 @@ function detectWebGLCapabilities(): WebGLCapabilities {
   if (cached) return cached;
   if (typeof document === "undefined") return unsupported;
 
+  const device = navigator as Navigator & {
+    deviceMemory?: number;
+    connection?: { saveData?: boolean };
+  };
+  if (device.connection?.saveData || (device.deviceMemory ?? Infinity) < 2) {
+    return unsupported;
+  }
+
   try {
     const canvas = document.createElement("canvas");
     const gl = canvas.getContext("webgl2", {
@@ -36,7 +44,7 @@ function detectWebGLCapabilities(): WebGLCapabilities {
       depth: false,
       stencil: false,
       failIfMajorPerformanceCaveat: false,
-      powerPreference: "high-performance",
+      powerPreference: "default",
     });
 
     if (!gl) {

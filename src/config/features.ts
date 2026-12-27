@@ -3,5 +3,4 @@ export const featureFlags = {
   storiesEnabled: false,
   projectsEnabled: false,
   mediaEnabled: false,
-  donateEnabled: false,
 } as const;

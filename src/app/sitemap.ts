@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { featureFlags } from "@/config/features";
 import { siteConfig } from "@/config/site";
 import { contentRepository } from "@/content/repositories/content-repository";
 
@@ -15,20 +16,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/one-health/",
     "/our-work/",
     "/get-involved/",
+    "/donate/",
     "/get-involved/volunteer/",
     "/get-involved/partnerships/",
     "/contact/",
     "/privacy/",
-    "/accessibility/",
     ...areas.map((area) => `/our-work/${area.slug}/`),
-    ...(projects.length
+    ...(featureFlags.projectsEnabled && projects.length
       ? ["/projects/", ...projects.map((project) => `/projects/${project.slug}/`)]
       : []),
-    ...(stories.length ? ["/stories/", ...stories.map((story) => `/stories/${story.slug}/`)] : []),
+    ...(featureFlags.storiesEnabled && stories.length
+      ? ["/stories/", ...stories.map((story) => `/stories/${story.slug}/`)]
+      : []),
   ];
 
   return routes.map((path) => ({
     url: new URL(path, siteConfig.domain).toString(),
-    lastModified: new Date("2026-12-24"),
   }));
 }

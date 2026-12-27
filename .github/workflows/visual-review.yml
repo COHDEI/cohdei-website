@@ -7,6 +7,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: visual-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   screenshots:
     runs-on: ubuntu-latest
@@ -23,12 +27,37 @@ jobs:
           corepack enable
           corepack prepare pnpm@12.30.1 --activate
       - run: pnpm install --frozen-lockfile
-      - run: pnpm generate:brand
-      - run: pnpm prepare:earth
       - run: pnpm build
       - run: pnpm exec playwright install --with-deps chromium
-      - run: pnpm test:visual
+      - name: Capture phone and desktop pages
+        id: previews
+        run: pnpm test:visual --grep @preview
+      - name: Assemble phone and desktop review sheets
+        if: "!cancelled() && steps.previews.outcome != 'skipped'"
+        run: node scripts/visual-sheets.mjs preview
       - uses: actions/upload-artifact@v4
+        if: "!cancelled()"
+        with:
+          name: review-preview
+          path: screenshots/sheets/preview
+          if-no-files-found: ignore
+      - name: Capture other widths, interactions and motion
+        id: details
+        if: "!cancelled() && steps.previews.outcome != 'skipped'"
+        run: pnpm test:visual --grep-invert @preview
+      - name: Assemble additional review sheets
+        if: "!cancelled() && steps.details.outcome != 'skipped'"
+        run: node scripts/visual-sheets.mjs details
+      - uses: actions/upload-artifact@v4
+        if: "!cancelled()"
+        with:
+          name: review-details
+          path: screenshots/sheets/details
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        if: "!cancelled()"
         with:
           name: full-visual-review
           path: screenshots
+          compression-level: 0
+          if-no-files-found: ignore

@@ -163,9 +163,7 @@ function Chapters({ detail }: StoryProps) {
           <div ref={panel} className="health-art" aria-hidden="true">
             <div className="health-world" data-active={world}>
               <EarthFallback />
-              {started && !reduced ? (
-                <World active={world && visible && pageVisible} />
-              ) : null}
+              {started && !reduced ? <World active={world && visible && pageVisible} /> : null}
             </div>
             {chapter.id === "together" ? (
               <div className="health-finale">

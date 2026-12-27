@@ -1,5 +1,20 @@
 # Creative audit
 
+## Care Final review on 27 December 2026
+
+The baseline is merged PR #5, commit `1f20cc2`. The [previous review](https://github.com/COHDEI/cohdei-website/actions/runs/51756320541) showed these issues.
+
+- The desktop headline crossed the farmer’s face. The phone used an unrelated crop. Frame the same farmer, produce and cattle on both, giving the face and hands space.
+- The transparent header competed with the scene. The tiny descriptor and retired mark no longer fit the approved identity. Use the supplied compact lockup on a steady white surface and the Dark asset inside the navy menu.
+- The globe was very dark with blocky clouds and the wrong opening longitude. Correct texture sampling, orientation and lighting and show the static globe throughout startup.
+- A long pinned chapter section and three broad categories left the role of water and plants unclear. The revised six chapters use a village tap and a growing plant to show the connection.
+- Multiple interior pages reused the same dark photographic opening. Assign each picture a role, show people without text over their faces and reserve the navy opening for partnerships.
+- Hover-only disclosures, repeated generic actions and a focus index with inactive buttons made navigation difficult. Use native disclosures, a modal menu and direct links.
+
+See [visual review](20-VISUAL-REVIEW.md) for the revisions made after inspecting the new screenshots.
+
+## Historical audit
+
 Audit date: 2026-12-25. Source: repository `main` at `0ba928a` and the live site at https://cohdei.vercel.app/.
 
 ## What is worth keeping

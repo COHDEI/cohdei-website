@@ -139,7 +139,7 @@
   object-position: 72% 50%;
 }
 .focus-entry[data-area="environmental-health"] img {
-  object-position: 75% 34%;
+  object-position: 75% 21%;
 }
 @media (min-width: 57rem) {
   .focus-entry {
@@ -324,7 +324,7 @@
 }
 @media (max-width: 22rem) {
   .hero-photo {
-    height: clamp(14rem, 42svh, 18rem);
+    height: clamp(12.5rem, 36svh, 18rem);
   }
   .home-hero .hero-copy {
     margin-top: -2rem;
@@ -338,6 +338,38 @@
   }
   .hero-actions .btn-motion {
     padding-inline: 0.75rem;
+  }
+}
+@media (min-width: 40rem) and (max-height: 29rem) {
+  .home-hero {
+    min-height: calc(100svh - var(--header-h));
+    display: grid;
+    padding-block: 1.5rem;
+  }
+  .hero-photo {
+    position: absolute;
+    inset: 0 0 0 30%;
+    height: auto;
+  }
+  .hero-photo::after {
+    background: linear-gradient(90deg, var(--color-midnight), #041b38cc 22%, transparent 55%);
+  }
+  .home-hero .hero-copy {
+    margin: 0 auto;
+    padding: 0;
+  }
+  .home-hero h1 {
+    font-size: clamp(1.9rem, 4.5vw, 2.375rem);
+    margin: 0.5rem 0 1rem;
+  }
+  .home-hero .body-lg {
+    max-width: 44vw;
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+  .hero-actions {
+    margin-top: 0.9rem;
+    gap: 1rem;
   }
 }
 @media (min-width: 110rem) {

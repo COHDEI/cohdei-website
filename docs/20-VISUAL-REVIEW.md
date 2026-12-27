@@ -1,7 +1,19 @@
 # Visual review
 
-GitHub Actions captures full-page and viewport screenshots across mobile, tablet, laptop and desktop widths. Additional captures cover the Earth section and the open mobile menu.
+The pull request workflow captures all 14 published routes and the 404 page at 390, 768, 1280 and 1440 px. Additional home captures cover 320, 360, 375, 414, 430, 844 landscape, 1024, 1366 and 1920 px. The review includes both entire pages and individual viewports.
 
-Review checks composition, wrapping, crops, contrast, borders, mobile layout and whether the Earth or its fallback is visible.
+## Review record for PR #6
 
-The 25 December 2026 review of commit `f94b2a6` found three product issues: the mobile menu overlay was clipped, some Earth captures were taken before WebGL finished drawing, and full-page captures were distorted by smooth scrolling in automated browsers. Those issues are corrected on this branch. A later artifact review is still required after the next visual-review run.
+The [first rendered version](https://github.com/COHDEI/cohdei-website/actions/runs/52062888428) showed the approved lockups and icon artwork, the six illustrations and the interactive emblem. Compared with [PR #5](https://github.com/COHDEI/cohdei-website/actions/runs/51756320541), the desktop headline cleared the farmer’s face and the live globe showed Africa without the previous blocky cloud cover.
+
+The first pass also exposed a three-line headline with an off-centre underline, very similar group photographs on About and Contact, a narrow tablet title and a loading capture with an empty Earth frame. Refinements included a two-line headline, a distinct checkup photograph for Contact, revised work index typography and a persistent still image. The loading capture now checks the decoded fallback itself while the colour map request is held.
+
+The [revised capture](https://github.com/COHDEI/cohdei-website/actions/runs/52064197809) passed 30 preview and 48 additional visual cases. Inspection confirmed a two-line home headline and a visible Africa-facing Earth while the colour map request was paused. The 320 px and landscape captures prompted a further adjustment to the space above the home actions. Check the latest PR artifacts for those views.
+
+## Artifacts
+
+- `review-preview` contains phone and desktop viewport and full-page sheets plus the social preview.
+- `review-details` contains other viewport sizes and interactive states.
+- `full-visual-review` contains the original captures and desktop and mobile recordings.
+
+These are Chromium checks. Real-device and assistive-technology review remain separate from screenshots and automated accessibility scans.

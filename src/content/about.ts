@@ -11,7 +11,7 @@ export const aboutContent = {
     src: "/images/community/village-gathering.jpg",
     alt: "A young man and children gathered in a village street",
     width: 2400,
-    height: 3200,
+    height: 3000,
   },
   secondaryImage: {
     src: "/images/community/schoolchildren-classroom.jpg",

@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-27
+
+- Integrated the approved Care Final package and retired the previous public artwork. Updated typography, palette, icons, manifest, sharing metadata and structured data.
+- Reworked the homepage and all public routes, including the focus areas, participation pathways, legal pages and error states. Kept unpublished collections hidden.
+- Added a responsive menu, keyboard disclosures, five-part interactive emblem, six illustrated chapters and a corrected Africa-facing Earth with persistent fallback.
+- Generated responsive photographs and a 1200 × 630 social preview through CI. Expanded browser journeys, visual sheets, motion recordings and Lighthouse measurement.
+- Refined the headline, phone crop, tablet type, Contact photograph, loading state and touch-device rendering after inspecting the Actions artifacts.
+
 ## 2026-12-25
 
 - Began the premium redesign: new Community Emblem identity, cinematic homepage, realistic Earth visualisation, and public copy without internal development notes.

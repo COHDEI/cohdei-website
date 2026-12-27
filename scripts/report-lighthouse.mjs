@@ -28,9 +28,7 @@ for (const [path, samples] of pages) {
   const lcp = audit("largest-contentful-paint").toFixed(0);
   const cls = audit("cumulative-layout-shift").toFixed(3);
   const tbt = audit("total-blocking-time").toFixed(0);
-  lines.push(
-    `| ${path} | ${samples.length} | ${scores.join(" | ")} | ${lcp} | ${cls} | ${tbt} |`,
-  );
+  lines.push(`| ${path} | ${samples.length} | ${scores.join(" | ")} | ${lcp} | ${cls} | ${tbt} |`);
 }
 lines.push("", "These are lab measurements. Field INP requires real visitor data.", "");
 const summary = lines.join("\n");

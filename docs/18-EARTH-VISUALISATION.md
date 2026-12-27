@@ -19,11 +19,11 @@ GitHub Actions runs `scripts/prepare-earth-textures.mjs`. See [the asset registe
 
 ## Loading and recovery
 
-`OneHealthExperience` waits until the illustration is within 300 px of the viewport before mounting the capability probe. Reduced motion bypasses the probe. Where browsers expose the settings, data saving or less than 2 GB of device memory selects the static image.
+`OneHealthExperience` waits until the illustration is within 300 px of the viewport. On coarse pointers the Earth chapter must remain visible for half a second before starting WebGL. Reduced motion bypasses the probe. Where browsers expose the settings, data saving or less than 2 GB of device memory selects the static image.
 
 `useWebGLCapabilities` checks for WebGL2, a maximum texture size of at least 2048 and anisotropic filtering support. It releases the probe context and caches the result. The scene loads through a dynamic import. The fallback stays visible until a live frame has drawn.
 
-The 2K colour texture loads first. If it fails, a capable desktop can retry with 4K. Missing colour imagery, an unavailable context, or a failed scene import leaves the fallback in place. On context loss, the fallback returns and the canvas remains mounted. After restoration the scene must draw again before replacing the still image.
+The 2K colour texture loads first. If it fails, a capable desktop can retry with 4K. The same responsive 520 or 1000 px still remains mounted through capability checks, chunk loading and scene initialisation. On context loss the still returns and the canvas remains mounted. After restoration the scene must draw again before replacing the still image.
 
 ## Rendering budget
 

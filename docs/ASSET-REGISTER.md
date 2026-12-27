@@ -37,6 +37,8 @@ Public pages do not display image sources. This register is internal.
 
 ## Earth textures
 
+The smaller `/earth/earth-small.jpg` is a 520 px version of the static fallback listed below.
+
 | File                        | Source                                                                                                          | Licence                                                                   | Notes                                                                                                |
 | --------------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
 | `/earth/earth-color-2k.jpg` | NASA Blue Marble Next Generation, topography and bathymetry                                                     | NASA Earth Observatory imagery, generally not subject to US copyright     | Prepared in GitHub Actions. No NASA insignia. No endorsement implied.                                |

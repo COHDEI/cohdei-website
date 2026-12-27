@@ -1,5 +1,15 @@
 # Technical decisions
 
+## Care Final and static assets
+
+The approved package is the single source of logo artwork. Keep the original SVGs, icons and print files byte-preserved. The React logo component and build scripts share `src/config/brand.ts`. The build creates a photographic social image and copies the supplied ICO for clients that request the root path.
+
+The asset workflow uses Sharp during the GitHub Actions build. Local photos have width-specific WebP sources and JPEG recovery. The home focus index waits until it approaches the viewport before requesting its images. Without scripting it provides native picture elements.
+
+## Progressive interaction
+
+The primary links remain ordinary links. The work submenu uses a disclosure, the phone menu uses a modal dialog and the emblem explanation uses native radios. The story uses a tab list, associated panel and a text transcript. The Earth canvas enhances a persistent still image only after drawing.
+
 ## Static export
 
 - Date: 2026-12-24

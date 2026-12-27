@@ -1,10 +1,13 @@
-﻿# Progress
+# Progress
 
-- Creative audit: Complete
-- Art direction: Complete
-- Brand redesign: Replaced rejected pictorial and abstract concepts with a type-led Three Pillars identity; awaiting visual CI review
-- Design system: Implemented
-- Homepage and Earth: Reliability items implemented; context-loss browser assertion corrected, pending CI
-- Internal pages and copy: Implemented
-- CI visual review expansion: Implemented
-- Pull request and artifact inspection: PR #4 merged; follow-up PR creation was denied by GitHub integration, current logo and hero updates await CI
+## 27 December 2026
+
+- Reconciled the local handoff with merged PR #5 and inspected its screenshots. Verified the new logo package against the supplied preview, source groups and brand notes.
+- Integrated Care Final, Montserrat and Inter, official browser icons, metadata, organisation structured data and a new photographic social preview.
+- Redesigned the homepage, 13 interior routes, navigation, footer and error states. Added responsive WebP generation, explicit photography fallbacks and conditional contact links.
+- Built an original six-chapter One Health sequence, a five-part emblem explorer and an Africa-facing globe. Kept the static transcript, reduced-motion experience and WebGL recovery.
+- [Visual review](20-VISUAL-REVIEW.md) covers the full-page and viewport sheets. The first 52 browser checks passed at `d006fd4`. Their Lighthouse results prompted a smaller mobile hero, deferred photography, a delayed touch-device WebGL probe and repeated lab measurements.
+- The [revised run](https://github.com/COHDEI/cohdei-website/actions/runs/52064197788) at `a5317cf` passed 3 unit and 52 browser cases. Mobile Lighthouse medians across three runs were 98 performance on home, 100 on About, 99 on One Health and 100 on Contact. All four scored 100 for accessibility, best practices and SEO. Homepage LCP was 2.409 seconds and CLS rounded to 0.000. The slowest of eight recorded synthetic touches took 64 ms. These are lab results. Formatting still failed on two files.
+- Applied the Actions formatting suggestions and refined the shortest phone layouts. Track the final verification and review status in [PR #6](https://github.com/COHDEI/cohdei-website/pull/6/checks).
+
+No programme results, endorsements, contacts or registration links were added.

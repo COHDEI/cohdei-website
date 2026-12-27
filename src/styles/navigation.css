@@ -97,16 +97,14 @@
 .nav-action[aria-current] svg {
   fill: currentColor;
 }
-.nav-action:hover,
-.menu-toggle:hover .menu-symbol {
+.nav-action:hover {
   background-color: var(--color-action-hover);
 }
-.nav-action:active,
-.menu-toggle:active .menu-symbol {
+.nav-action:active {
   background-color: var(--color-action-active);
 }
-.nav-group summary:hover,
-.nav-group details[open] summary {
+.wide-nav summary:hover,
+.wide-nav details[open] summary {
   background-color: var(--color-lilac);
 }
 .nav-link:hover,
@@ -123,46 +121,49 @@
 .menu-toggle {
   display: inline-flex;
   align-items: center;
-  border-radius: 50%;
-  min-height: 46px;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
 }
 .menu-symbol {
   display: block;
   position: relative;
   width: 46px;
   height: 46px;
-  border-radius: 50%;
-  background: var(--color-action);
-  color: var(--color-on-action);
-  transition:
-    color 250ms ease,
-    background-color 250ms ease;
+  transition: scale var(--duration-fast) var(--ease-out);
+}
+.menu-toggle:active .menu-symbol {
+  scale: 0.9;
 }
 .menu-symbol span {
   position: absolute;
-  left: 12px;
-  right: 12px;
+  left: 9px;
+  right: 9px;
   height: 2px;
   border-radius: 2px;
   background: currentColor;
-  top: 18px;
+  top: 17px;
 }
 .menu-symbol span + span {
-  top: 26px;
-  left: 19px;
+  top: 27px;
+  left: 17px;
 }
 .menu-symbol span + span::before {
   content: "";
   position: absolute;
-  width: 3px;
-  height: 3px;
-  left: -7px;
-  top: -0.5px;
+  width: 4px;
+  height: 4px;
+  left: -8px;
+  top: -1px;
   border-radius: 50%;
   background: currentColor;
 }
 .mobile-menu .menu-symbol span {
-  left: 12px;
+  left: 9px;
   top: 22px;
   transform: rotate(45deg);
 }
@@ -178,6 +179,10 @@ body:has(.mobile-menu[open]) {
   overflow: hidden;
 }
 .mobile-menu {
+  --color-focus: var(--color-focus-inverse);
+  --color-surface: var(--color-inverse);
+  --color-link: var(--color-on-inverse);
+  --color-link-hover: var(--color-on-inverse);
   position: fixed;
   inset: 0;
   margin: 0;
@@ -217,17 +222,17 @@ body:has(.mobile-menu[open]) {
   justify-content: space-between;
 }
 .mobile-nav .nav-link {
-  gap: clamp(1rem, 5vw, 2rem);
   letter-spacing: -0.044em;
   min-height: max(44px, 1.45em);
 }
-.menu-number {
-  color: var(--color-accent-text);
-  font:
-    500 0.8125rem var(--font-inter),
-    sans-serif;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.02em;
+.mobile-nav .nav-group:has(details) .nav-link {
+  max-width: calc(100% - 3.25rem);
+}
+.mobile-menu :is(.nav-link, .sub-links a, .menu-extras a) {
+  transition: translate var(--duration-fast) var(--ease-out);
+}
+.mobile-menu :is(.nav-link, .sub-links a, .menu-extras a):is(:hover, :focus-visible) {
+  translate: 0.25rem 0;
 }
 .mobile-nav details {
   width: 100%;
@@ -236,11 +241,7 @@ body:has(.mobile-menu[open]) {
   position: absolute;
   right: 0;
   top: max(0px, 0.725em - 22px);
-  background-color: var(--color-lilac);
-  border-radius: 50%;
-}
-.mobile-nav details[open] summary {
-  background-color: var(--color-selection);
+  color: var(--color-on-inverse);
 }
 .mobile-nav summary svg {
   width: 22px;
@@ -254,19 +255,25 @@ body:has(.mobile-menu[open]) {
   margin-top: 0.75rem;
 }
 .mobile-nav .sub-links {
-  margin-left: clamp(2rem, 9vw, 3rem);
+  margin-left: clamp(1rem, 5vw, 2rem);
 }
 .mobile-nav .nav-action {
+  background-color: var(--color-action-hover);
+  color: var(--color-on-inverse);
   margin-top: clamp(1.5rem, 4svh, 3rem);
   min-height: 3.5rem;
   font:
     650 1.0625rem var(--font-inter),
     sans-serif;
 }
+.mobile-nav .nav-action:is(:hover, :focus-visible, :active) {
+  background-color: var(--color-action-active);
+}
 .menu-extras {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 2rem;
+  gap: 0.25rem 2rem;
 }
 @media (max-height: 42rem) {
   .menu-body {
@@ -289,9 +296,6 @@ body:has(.mobile-menu[open]) {
     gap: 0.25rem 1.25rem;
     font-size: 1.45rem;
     align-items: start;
-  }
-  .mobile-nav .nav-link {
-    gap: 0.75rem;
   }
   .mobile-nav .nav-action {
     min-height: 44px;

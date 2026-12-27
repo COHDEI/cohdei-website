@@ -22,7 +22,39 @@
   max-width: none;
   object-position: 14% 31%;
 }
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0s var(--duration-slow);
+}
+.hero-slide[data-active="true"] {
+  z-index: 1;
+  opacity: 1;
+  transition: opacity var(--duration-slow) ease;
+}
+@media (min-width: 48rem) {
+  .hero-slide[data-scene="outreach"] img {
+    left: 19%;
+    width: 102%;
+    object-position: 42% 19%;
+  }
+  .hero-slide[data-scene="community"] img {
+    left: 25%;
+    width: 82%;
+    object-position: 50% 46%;
+  }
+  .hero-slide[data-scene="visit"] img {
+    left: 22%;
+    width: 78%;
+    object-position: 74% 53%;
+  }
+  .hero-slide:not([data-scene="farming"]) {
+    mask-image: linear-gradient(90deg, transparent 26%, black 46%);
+  }
+}
 .hero-photo::after {
+  z-index: 2;
   content: "";
   background: linear-gradient(
     90deg,
@@ -31,6 +63,38 @@
     var(--hero-soft) 45%,
     transparent 56%
   );
+}
+.hero-controls {
+  display: flex;
+  position: absolute;
+  bottom: clamp(1.25rem, 3vw, 3rem);
+  right: max(var(--space-gutter), (100% - var(--content-max)) / 2);
+  background: var(--color-surface);
+  color: var(--color-action);
+  border-radius: var(--radius-md);
+}
+.hero-controls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: inherit;
+  transition: background var(--duration-fast);
+}
+.hero-controls button:hover {
+  background: var(--color-lilac);
+}
+.hero-controls button:active {
+  background: var(--color-selection);
+}
+.hero-controls button:focus-visible {
+  outline-offset: -4px;
+  box-shadow: none;
+}
+@media (scripting: none) {
+  .hero-controls {
+    display: none;
+  }
 }
 .home-hero .hero-copy > * {
   max-width: min(39vw, 39rem);
@@ -307,6 +371,17 @@
     width: 100%;
     height: calc(var(--scene) * 1.28);
     object-position: 46% 38%;
+  }
+  .hero-controls {
+    top: 0.75rem;
+    bottom: auto;
+    right: var(--space-gutter);
+  }
+  .hero-slide[data-scene="visit"] img {
+    object-position: 62% 40%;
+  }
+  .hero-slide[data-scene="community"] img {
+    object-position: 50% 45%;
   }
   .hero-photo::after {
     background: linear-gradient(

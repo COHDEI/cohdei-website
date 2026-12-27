@@ -60,7 +60,7 @@ function Links({ items, mobile = false }: { items: NavItem[]; mobile?: boolean }
   const links: NavItem[] = [...items, { label: "Get involved", href: "/get-involved/" }];
   return (
     <nav aria-label={mobile ? "Mobile" : "Primary"} className={mobile ? "mobile-nav" : "wide-nav"}>
-      {links.map((item, index) => (
+      {links.map((item) => (
         <div key={item.href} className="nav-group">
           <Link
             href={item.href}
@@ -73,11 +73,6 @@ function Links({ items, mobile = false }: { items: NavItem[]; mobile?: boolean }
                   : undefined
             }
           >
-            {mobile && (
-              <span className="menu-number" aria-hidden>
-                {String(index + 1).padStart(2, "0")}
-              </span>
-            )}
             <span className="nav-title">{item.label}</span>
           </Link>
           {item.children && <Submenu item={item} current={current} mobile={mobile} />}
@@ -94,10 +89,10 @@ function Links({ items, mobile = false }: { items: NavItem[]; mobile?: boolean }
   );
 }
 
-function BrandLink() {
+function BrandLink({ reverse = false }: { reverse?: boolean }) {
   return (
     <Link href="/" aria-label="COHDEI home" className="brand-link">
-      <Logo variant="compact" alt="" />
+      <Logo variant={reverse ? "compactReverse" : "compact"} alt="" />
     </Link>
   );
 }
@@ -190,7 +185,7 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
       >
         <div className="menu-sheet">
           <div className="site-wrap header-bar">
-            <BrandLink />
+            <BrandLink reverse />
             <button
               type="button"
               aria-label="Close menu"

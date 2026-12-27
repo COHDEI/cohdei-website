@@ -333,8 +333,9 @@ test("mobile navigation respects reduced motion and reaches Donate", async ({ pa
   const menu = page.getByRole("dialog", { name: "Menu" });
   await expect(menu.getByRole("button", { name: "Close menu" })).toHaveText("");
   await expect(trigger).toHaveAttribute("aria-expanded", "true");
-  await expect(menu).toHaveCSS("background-color", "rgb(255, 255, 255)");
-  await expect(menu.locator("img")).toHaveAttribute("src", prefix + "Compact.svg");
+  await expect(menu).toHaveCSS("background-color", "rgb(73, 33, 101)");
+  await expect(menu.locator(".menu-number")).toHaveCount(0);
+  await expect(menu.locator("img")).toHaveAttribute("src", prefix + "Compact-Reverse.svg");
   await expect(menu.locator(".nav-title").first()).toHaveCSS("animation-name", "none");
   await menu.getByRole("link", { name: "Donate" }).click();
   await expect(page).toHaveURL(/\/donate\/?$/);

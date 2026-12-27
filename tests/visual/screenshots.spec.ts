@@ -69,6 +69,19 @@ for (const [width, height] of [
 for (const { width, height, name } of matrix.slice(0, 2)) {
   const folder = `details/${name}-states`;
 
+  test(`${name} community slideshow`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto("/");
+    const hero = page.locator(".home-hero");
+    await hero.getByRole("button", { name: "Pause slideshow" }).click();
+    for (const id of ["outreach", "community", "visit"]) {
+      await hero.getByRole("button", { name: "Next photo" }).click();
+      const slide = hero.locator(`[data-scene="${id}"][data-active="true"]`);
+      await expect(slide).toHaveCSS("opacity", "1");
+      await capture(page, `details/${name}-slides/${id}`);
+    }
+  });
+
   test(`${name} chapters and live Earth`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.goto("/");

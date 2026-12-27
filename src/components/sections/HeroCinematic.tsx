@@ -1,5 +1,5 @@
 import { PrimaryAction, TextLink } from "@/components/buttons/TextLink";
-import { SiteImage } from "@/components/media/SiteImage";
+import { HeroSlideshow } from "@/components/sections/HeroSlideshow";
 import type { homepageContent } from "@/content/homepage";
 
 type Hero = (typeof homepageContent)["hero"];
@@ -8,9 +8,7 @@ export function HeroCinematic({ hero }: { hero: Hero }) {
   const lastWord = hero.title.lastIndexOf(" ") + 1;
   return (
     <section className="home-hero" data-section="hero" aria-labelledby="home-title">
-      <div className="hero-photo">
-        <SiteImage image={hero.image} priority sizes="(max-width: 767px) 100vw, 115vw" />
-      </div>
+      <HeroSlideshow slides={hero.slides} />
       <div className="hero-copy site-wrap">
         <p className="label">{hero.eyebrow}</p>
         <h1 id="home-title">

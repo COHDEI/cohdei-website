@@ -1,20 +1,21 @@
 import { expect, test } from "@playwright/test";
 import { expectPageFits } from "../pages";
 
-const folder = "/brand/COHDEI-Care-Final/";
-const prefix = folder + "COHDEI-Care-";
+const folder = "/brand/COHDEI-Website-Blue/";
+const prefix = folder + "Web/COHDEI-";
 
 test("approved logo, metadata, icon files and social preview", async ({ page, request }) => {
   await page.goto("/");
   const home = page.locator("header").getByRole("link", { name: /cohdei home/i });
   await expect(home).toHaveAttribute("href", "/");
-  await expect(home.locator("img")).toHaveAttribute("src", prefix + "Header.svg");
-  await expect(page.locator(`footer img[src="${prefix}Dark.svg"]`)).toBeVisible();
+  await expect(home.locator(".brand-blue")).toHaveAttribute("src", prefix + "Blue.svg");
+  await expect(home.locator(".brand-white")).toHaveAttribute("src", prefix + "White.svg");
+  await expect(page.locator(`footer img[src="${prefix}White.svg"]`)).toBeVisible();
   for (const url of [
     prefix + "Favicon.svg",
-    prefix + "Favicon.png",
-    folder + "favicon.ico",
-    prefix + "Apple-Touch-Icon.png",
+    folder + "PNG/COHDEI-Favicon.png",
+    folder + "Web/favicon.ico",
+    "/brand/apple-blue.png",
   ]) {
     await expect(page.locator(`link[rel*="icon"][href="${url}"]`)).toBeAttached();
     expect((await request.get(url)).ok()).toBeTruthy();
@@ -22,10 +23,10 @@ test("approved logo, metadata, icon files and social preview", async ({ page, re
   const manifest = await (await request.get("/manifest.webmanifest")).json();
   expect(manifest.icons).toContainEqual(expect.objectContaining({ src: prefix + "Favicon.svg" }));
   const schema = await page.locator('script[type="application/ld+json"]').first().textContent();
-  expect(JSON.parse(schema ?? "{}").logo.url).toContain(prefix + "Emblem.svg");
+  expect(JSON.parse(schema ?? "{}").logo.url).toContain(prefix + "Blue-Emblem.svg");
   const size = await page.evaluate(async () => {
     const preview = new Image();
-    preview.src = "/brand/social-care.png";
+    preview.src = "/brand/social-blue.png";
     await preview.decode();
     return [preview.naturalWidth, preview.naturalHeight];
   });
@@ -111,7 +112,7 @@ test("all six chapters are operable with a keyboard and without motion", async (
     );
     await expect(page.locator("#one-health-heading")).toBeVisible();
   }
-  await expect(page.getByRole("tabpanel").locator(`img[src="${prefix}Emblem.svg"]`)).toBeVisible();
+  await expect(page.getByRole("tabpanel").locator(`img[src="${prefix}Blue-Emblem.svg"]`)).toBeVisible();
   await page.keyboard.press("Home");
   await expect(tabs.first()).toBeFocused();
   await page.keyboard.press("End");
@@ -240,4 +241,68 @@ test.describe("no JavaScript", () => {
     await page.locator('footer a[href="/about/"]').first().click();
     await expect(page).toHaveURL(/\/about\/?$/);
   });
+});
+
+for (const width of [390, 1024, 1440]) {
+  test(`the header returns to the hero at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("/");
+    const header = page.locator(".site-header");
+    const bar = header.locator(":scope > .header-bar");
+    const blue = bar.locator(".brand-blue");
+    const white = bar.locator(".brand-white");
+    await expect(header).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    await expect(white).toHaveCSS("opacity", "1");
+    await expect(blue).toHaveCSS("opacity", "0");
+    expect((await page.locator(".home-hero").boundingBox())?.y).toBe(0);
+    await page.locator('[data-section="challenge"]').evaluate((node) => node.scrollIntoView());
+    await page.evaluate(() => window.scrollBy(0, 160));
+    await expect(header).toHaveCSS("background-color", "rgb(255, 255, 255)");
+    await expect(blue).toHaveCSS("opacity", "1");
+    await expect(white).toHaveCSS("opacity", "0");
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect(header).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    await expect(white).toHaveCSS("opacity", "1");
+    await expectPageFits(page);
+  });
+}
+
+test("the donation path and privacy page match the published channels", async ({ page, request }) => {
+  await page.goto("/");
+  await page.locator('[data-section="donations"] a[href="/donate/"]').click();
+  await expect(page).toHaveURL(/\/donate\/?$/);
+  await expect(page.locator("main form")).toHaveCount(0);
+  await expect(page.locator('.giving-goals a[href^="/our-work/"]')).toHaveCount(4);
+  const link = page.locator("[data-donation-link]");
+  if (await link.count()) {
+    const url = await link.getAttribute("href");
+    expect(url).toBe(process.env.NEXT_PUBLIC_DONATION_URL?.trim());
+    expect(url).toMatch(/^https:\/\//);
+  } else {
+    await expect(page.locator("[data-donation-unavailable]")).toBeVisible();
+  }
+  if (!process.env.NEXT_PUBLIC_DONATION_EMAIL) {
+    await expect(page.locator("[data-donation-enquiry]")).toHaveCount(0);
+  }
+  await page.locator('footer a[href="/privacy/"]').click();
+  await expect(page.getByRole("heading", { level: 1, name: "Privacy" })).toBeVisible();
+  await expect(page.locator('a[href="/accessibility/"]')).toHaveCount(0);
+  const map = await (await request.get("/sitemap.xml")).text();
+  expect(map).toContain("/donate/");
+  expect(map).not.toContain("/accessibility/");
+});
+
+test("mobile navigation respects reduced motion and reaches Donate", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/");
+  const trigger = page.locator('button[aria-label="Open menu"]');
+  await trigger.click();
+  const menu = page.getByRole("dialog", { name: "Menu" });
+  await expect(trigger).toHaveAttribute("aria-expanded", "true");
+  await expect(menu.locator(".nav-title").first()).toHaveCSS("animation-name", "none");
+  await menu.getByRole("link", { name: "Donate" }).click();
+  await expect(page).toHaveURL(/\/donate\/?$/);
+  await expect(trigger).toHaveAttribute("aria-expanded", "false");
+  await expect(page.locator(".site-header")).toHaveCSS("background-color", "rgb(255, 255, 255)");
 });

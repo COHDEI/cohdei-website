@@ -15,7 +15,10 @@ next-env.d.ts
 # generated earth textures
 public/earth
 public/responsive
-public/brand/social-care.png
+
+# generated brand derivatives
+public/brand/social-blue.png
+public/brand/apple-blue.png
 public/favicon.ico
 
 # test / ci

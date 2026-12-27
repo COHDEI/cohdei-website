@@ -10,11 +10,11 @@ export const routes = [
   "/our-work/environmental-health/",
   "/our-work/community-empowerment/",
   "/get-involved/",
+  "/donate/",
   "/get-involved/volunteer/",
   "/get-involved/partnerships/",
   "/contact/",
   "/privacy/",
-  "/accessibility/",
 ];
 
 export async function expectPageFits(page: Page) {

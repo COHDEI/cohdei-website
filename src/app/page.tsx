@@ -1,3 +1,4 @@
+import { Heart } from "lucide-react";
 import { PrimaryAction, TextLink } from "@/components/buttons/TextLink";
 import { SiteImage } from "@/components/media/SiteImage";
 import { ImageReveal } from "@/components/motion/ImageReveal";
@@ -17,7 +18,7 @@ export const metadata = createMetadata({
 });
 
 export default async function HomePage() {
-  const [{ hero, challenge, approach, communities, involved }, areas] = await Promise.all([
+  const [{ hero, challenge, approach, communities, involved, donation }, areas] = await Promise.all([
     contentRepository.getHomepage(),
     contentRepository.getFocusAreas(),
   ]);
@@ -91,6 +92,31 @@ export default async function HomePage() {
             </div>
           </Reveal>
         </div>
+      </section>
+
+      <section
+        className="site-wrap section-space home-giving"
+        data-section="donations"
+        aria-labelledby="home-donate-title"
+      >
+        <ImageReveal className="giving-left relative">
+          <SiteImage image={donation.left} sizes="(max-width: 767px) 42vw, 21vw" defer />
+        </ImageReveal>
+        <Reveal className="giving-copy">
+          <p className="label flex items-center justify-center gap-2 text-[var(--color-primary)]">
+            <Heart size={18} aria-hidden /> Donations
+          </p>
+          <h2 id="home-donate-title" className="display-section">
+            {donation.title}
+          </h2>
+          <p className="body-lg text-[var(--color-slate)]">{donation.body}</p>
+          <PrimaryAction href="/donate/" tone="solid">
+            Explore giving options
+          </PrimaryAction>
+        </Reveal>
+        <ImageReveal className="giving-right relative">
+          <SiteImage image={donation.right} sizes="(max-width: 767px) 42vw, 21vw" defer />
+        </ImageReveal>
       </section>
     </>
   );

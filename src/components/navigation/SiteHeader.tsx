@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useId, useRef } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
+import { ChevronDown, Heart } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import type { NavItem } from "@/content/types/content";
 
@@ -56,9 +56,10 @@ function Submenu({ item, current }: { item: NavItem; current: string }) {
 
 function Links({ items, mobile = false }: { items: NavItem[]; mobile?: boolean }) {
   const current = usePathname();
+  const links: NavItem[] = [...items, { label: "Get involved", href: "/get-involved/" }];
   return (
     <nav aria-label={mobile ? "Mobile" : "Primary"} className={mobile ? "mobile-nav" : "wide-nav"}>
-      {items.map((item) => (
+      {links.map((item, index) => (
         <div key={item.href} className="nav-group">
           <Link
             href={item.href}
@@ -71,33 +72,45 @@ function Links({ items, mobile = false }: { items: NavItem[]; mobile?: boolean }
                   : undefined
             }
           >
-            {item.label}
+            {mobile && (
+              <span className="menu-number" aria-hidden>
+                {String(index + 1).padStart(2, "0")}
+              </span>
+            )}
+            <span className="nav-title">{item.label}</span>
           </Link>
           {item.children && <Submenu item={item} current={current} />}
         </div>
       ))}
       <Link
         className="nav-action btn-motion"
-        href="/get-involved/"
-        aria-current={
-          current === "/get-involved/"
-            ? "page"
-            : current.startsWith("/get-involved/")
-              ? "location"
-              : undefined
-        }
+        href="/donate/"
+        aria-current={current === "/donate/" ? "page" : undefined}
       >
-        Get involved <ArrowUpRight size={19} aria-hidden />
+        <Heart size={18} strokeWidth={2} aria-hidden /> Donate
       </Link>
     </nav>
   );
 }
 
-function BrandLink({ dark = false }: { dark?: boolean }) {
+function BrandLink({ reversed = false }: { reversed?: boolean }) {
   return (
     <Link href="/" aria-label="COHDEI home" className="brand-link">
-      <Logo variant={dark ? "dark" : "header"} alt="" />
+      {!reversed && <Logo variant="header" className="brand-blue" alt="" />}
+      <Logo variant="dark" className="brand-white" alt="" />
     </Link>
+  );
+}
+
+function MenuIcon({ closing = false }: { closing?: boolean }) {
+  return (
+    <>
+      <span aria-hidden>{closing ? "Close" : "Menu"}</span>
+      <span className="menu-symbol" aria-hidden>
+        <span />
+        <span />
+      </span>
+    </>
   );
 }
 
@@ -107,6 +120,7 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const close = useRef<HTMLButtonElement>(null);
   const menuId = useId();
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     const node = header.current;
@@ -117,14 +131,26 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
       menu.close();
       node.querySelectorAll("details").forEach((detail) => (detail.open = false));
     };
-    const onScroll = () => node.toggleAttribute("data-scrolled", window.scrollY > 8);
     dismiss();
-    onScroll();
     desktop.addEventListener("change", dismiss);
-    window.addEventListener("scroll", onScroll, { passive: true });
+    const hero = path === "/" ? document.querySelector(".home-hero") : null;
+    // The header stays transparent until its lower edge leaves the hero.
+    const updateSurface = () => {
+      const bottom = hero?.getBoundingClientRect().bottom ?? 0;
+      node.toggleAttribute("data-away", bottom <= node.offsetHeight);
+      node.toggleAttribute("data-scrolled", window.scrollY > 8);
+    };
+    updateSurface();
+    const resize = new ResizeObserver(updateSurface);
+    if (hero) resize.observe(hero);
+    resize.observe(node);
+    window.addEventListener("scroll", updateSurface, { passive: true });
+    window.addEventListener("pageshow", updateSurface);
     return () => {
       desktop.removeEventListener("change", dismiss);
-      window.removeEventListener("scroll", onScroll);
+      resize.disconnect();
+      window.removeEventListener("scroll", updateSurface);
+      window.removeEventListener("pageshow", updateSurface);
     };
   }, [path]);
 
@@ -132,6 +158,7 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
     <header
       ref={header}
       className="site-header"
+      data-home={path === "/" ? "" : undefined}
       onClick={(event) => {
         if (!(event.target instanceof Element) || !event.target.closest("a")) return;
         dialog.current?.close();
@@ -145,14 +172,16 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
           type="button"
           aria-label="Open menu"
           aria-haspopup="dialog"
+          aria-expanded={open}
           aria-controls={menuId}
           className="menu-toggle"
           onClick={() => {
             dialog.current?.showModal();
-            close.current?.focus();
+            setOpen(true);
+            close.current?.focus({ preventScroll: true });
           }}
         >
-          <Menu aria-hidden />
+          <MenuIcon />
         </button>
         <noscript>
           <style>{".menu-toggle{display:none}"}</style>
@@ -167,25 +196,32 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
         aria-label="Menu"
         className="mobile-menu"
         data-lenis-prevent=""
+        onClose={() => {
+          setOpen(false);
+          dialog.current?.querySelectorAll("details").forEach((detail) => (detail.open = false));
+        }}
       >
-        <div className="site-wrap header-bar">
-          <BrandLink dark />
-          <button
-            type="button"
-            aria-label="Close menu"
-            ref={close}
-            className="menu-toggle"
-            onClick={() => dialog.current?.close()}
-          >
-            <X aria-hidden />
-          </button>
-        </div>
-        <div className="site-wrap menu-body">
-          <Links items={items} mobile />
-          <div className="menu-extras">
-            <Link href="/get-involved/volunteer/">Volunteer</Link>
-            <Link href="/get-involved/partnerships/">Partnerships</Link>
+        <div className="menu-sheet">
+          <div className="site-wrap header-bar">
+            <BrandLink reversed />
+            <button
+              type="button"
+              aria-label="Close menu"
+              ref={close}
+              className="menu-toggle"
+              onClick={() => dialog.current?.close()}
+            >
+              <MenuIcon closing />
+            </button>
           </div>
+          <div className="site-wrap menu-body">
+            <Links items={items} mobile />
+            <div className="menu-extras">
+              <Link href="/get-involved/volunteer/">Volunteer</Link>
+              <Link href="/get-involved/partnerships/">Partnerships</Link>
+            </div>
+          </div>
+          <Logo variant="whiteEmblem" className="menu-watermark" alt="" />
         </div>
       </dialog>
     </header>

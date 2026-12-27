@@ -32,6 +32,7 @@ export const footerNavigation: FooterGroup[] = [
       { label: "About COHDEI", href: "/about/" },
       { label: "One Health", href: "/one-health/" },
       { label: "Our work", href: "/our-work/" },
+      { label: "Contact us", href: "/contact/" },
     ],
   },
   {
@@ -42,16 +43,9 @@ export const footerNavigation: FooterGroup[] = [
     title: "Get involved",
     links: [
       { label: "Ways to help", href: "/get-involved/" },
+      { label: "Donations", href: "/donate/" },
       { label: "Volunteer", href: "/get-involved/volunteer/" },
       { label: "Partnerships", href: "/get-involved/partnerships/" },
-      { label: "Contact us", href: "/contact/" },
-    ],
-  },
-  {
-    title: "Site information",
-    links: [
-      { label: "Privacy", href: "/privacy/" },
-      { label: "Accessibility", href: "/accessibility/" },
     ],
   },
 ];

@@ -24,6 +24,7 @@ export function SiteFooter({ items }: { items: FooterGroup[] }) {
         </nav>
         <div className="footer-tools">
           <p>© {new Date().getFullYear()} COHDEI</p>
+          <Link href="/privacy/">Privacy</Link>
           <a href="#content">
             Back to top <ArrowUp size={17} aria-hidden />
           </a>

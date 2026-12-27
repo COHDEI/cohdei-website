@@ -14,7 +14,7 @@
 html {
   background: var(--color-white);
   color: var(--color-ink);
-  scroll-padding-top: calc(var(--header-h) + env(safe-area-inset-top) + 0.75rem);
+  scroll-padding-top: calc(var(--bar-height) + 0.75rem);
 }
 
 body {

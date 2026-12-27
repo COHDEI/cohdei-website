@@ -16,11 +16,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/one-health/",
     "/our-work/",
     "/get-involved/",
+    "/donate/",
     "/get-involved/volunteer/",
     "/get-involved/partnerships/",
     "/contact/",
     "/privacy/",
-    "/accessibility/",
     ...areas.map((area) => `/our-work/${area.slug}/`),
     ...(featureFlags.projectsEnabled && projects.length
       ? ["/projects/", ...projects.map((project) => `/projects/${project.slug}/`)]

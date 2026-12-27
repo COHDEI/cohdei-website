@@ -75,6 +75,22 @@ export const homepageContent = {
       height: 4265,
     },
   },
+  donation: {
+    title: "Help bring care closer to home.",
+    body: "Explore how giving could support health education, safer water and the families who depend on farming.",
+    left: {
+      src: "/images/health/kaduna-outreach.jpg",
+      alt: "A health worker checking an older man’s blood pressure",
+      width: 2400,
+      height: 1848,
+    },
+    right: {
+      src: "/images/community/schoolchildren-classroom.jpg",
+      alt: "Schoolchildren sitting together in a classroom",
+      width: 2400,
+      height: 1631,
+    },
+  },
   involved: {
     title: "Bring your skills to One Health.",
     intro:

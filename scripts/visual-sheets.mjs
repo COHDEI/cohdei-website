@@ -58,5 +58,5 @@ async function compose(name, files) {
 
 for (const [name, files] of groups) await compose(name, files);
 if (batch === "preview") {
-  await sharp("out/brand/social-care.png").jpeg({ quality: 95 }).toFile(`${output}/social.jpg`);
+  await sharp("out/brand/social-blue.png").jpeg({ quality: 95 }).toFile(`${output}/social.jpg`);
 }

@@ -13,7 +13,7 @@ const montserrat = Montserrat({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#072954",
+  themeColor: brand.blue,
   viewportFit: "cover",
 };
 
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: brand.ico, type: "image/x-icon" },
-      { url: brand.png, type: "image/png" },
+      { url: brand.png, type: "image/png", sizes: "128x128" },
       { url: brand.favicon, type: "image/svg+xml", sizes: "any" },
     ],
     apple: [{ url: brand.apple, sizes: "180x180", type: "image/png" }],

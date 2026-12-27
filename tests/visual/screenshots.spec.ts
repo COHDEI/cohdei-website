@@ -96,6 +96,7 @@ for (const { width, height, name } of matrix.slice(0, 2)) {
       "approach",
       "communities",
       "involved",
+      "donations",
       "footer",
     ]) {
       const section = page.locator(key === "footer" ? "footer" : `[data-section="${key}"]`).first();
@@ -105,7 +106,9 @@ for (const { width, height, name } of matrix.slice(0, 2)) {
     }
     if (width < 1024) {
       await page.getByRole("button", { name: "Open menu" }).click();
-      await page.waitForTimeout(600);
+      await page.waitForTimeout(330);
+      await capture(page, `${folder}/menu-opening`);
+      await page.waitForTimeout(760);
       await capture(page, `${folder}/menu`);
     }
     await page.locator('summary[aria-label="Show Our work links"]:visible').click();

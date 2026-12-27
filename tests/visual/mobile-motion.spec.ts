@@ -8,10 +8,11 @@ test("mobile menu and scroll recording", async ({ page }) => {
   mkdirSync("screenshots/motion", { recursive: true });
   await page.goto("/", { waitUntil: "networkidle" });
   await page.getByRole("button", { name: "Open menu" }).tap();
-  await page.waitForTimeout(700);
+  await page.waitForTimeout(1150);
   await page.locator("dialog summary").tap();
-  await page.waitForTimeout(700);
+  await page.waitForTimeout(1150);
   await page.getByRole("button", { name: "Close menu" }).tap();
+  await page.waitForTimeout(480);
   await page.mouse.wheel(0, 1200);
   await page.waitForTimeout(800);
   const video = page.video();

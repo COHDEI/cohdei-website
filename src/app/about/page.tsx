@@ -56,7 +56,7 @@ export default async function AboutPage() {
           <p className="label text-[var(--color-primary)]">Our emblem</p>
           <h2 className="display-section mt-4">What connects us</h2>
           <p className="body-lg mt-5 text-[var(--color-slate)]">
-            The white cross at the centre brings four parts of daily life together around a shared
+            The central cross brings four parts of daily life together around a shared
             goal of prevention and care.
           </p>
           <div className="mt-5">
@@ -68,8 +68,8 @@ export default async function AboutPage() {
             Explore One Health
           </TextLink>
         </Reveal>
-        <div className="grid place-items-center rounded-[var(--radius-lg)] bg-[var(--color-deep)] p-12 md:aspect-square">
-          <Logo variant="emblem" className="h-auto w-full max-w-[18rem]" />
+        <div className="grid place-items-center rounded-[var(--radius-lg)] bg-[var(--color-primary)] p-12 md:aspect-square">
+          <Logo variant="whiteEmblem" className="h-auto w-full max-w-[18rem]" />
         </div>
       </section>
     </>

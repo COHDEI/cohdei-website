@@ -1,20 +1,21 @@
-const path = "/brand/COHDEI-Care-Final";
-const prefix = path + "/COHDEI-Care-";
+const path = "/brand/COHDEI-Website-Blue";
+const web = path + "/Web/";
 
 export const brand = {
-  header: prefix + "Header.svg",
-  dark: prefix + "Dark.svg",
-  primary: prefix + "Primary.svg",
-  emblem: prefix + "Emblem.svg",
-  ink: prefix + "Ink.svg",
-  favicon: prefix + "Favicon.svg",
-  png: prefix + "Favicon.png",
-  ico: path + "/favicon.ico",
-  apple: prefix + "Apple-Touch-Icon.png",
+  blue: "#125CDE",
+  header: web + "COHDEI-Blue.svg",
+  dark: web + "COHDEI-White.svg",
+  emblem: web + "COHDEI-Blue-Emblem.svg",
+  whiteEmblem: web + "COHDEI-White-Emblem.svg",
+  favicon: web + "COHDEI-Favicon.svg",
+  png: path + "/PNG/COHDEI-Favicon.png",
+  ico: web + "favicon.ico",
+  profile: path + "/Profile/COHDEI-on-Blue.svg",
+  apple: "/brand/apple-blue.png",
   social: {
-    url: "/brand/social-care.png",
+    url: "/brand/social-blue.png",
     width: 1200,
     height: 630,
-    alt: "COHDEI — Health begins with connection. A farmer in a field with grazing cattle.",
+    alt: "COHDEI — One Health. Stronger Communities. Health begins with connection. A farmer with grazing cattle.",
   },
 } as const;

@@ -30,6 +30,7 @@ export default async function GetInvolvedPage() {
               Volunteer
             </PrimaryAction>
             <TextLink href="/get-involved/partnerships/">Partner with us</TextLink>
+            <TextLink href="/donate/">Donations</TextLink>
           </div>
         </div>
         <ImageReveal className="relative aspect-[5/4] md:aspect-square" immediate>

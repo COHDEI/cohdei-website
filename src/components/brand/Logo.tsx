@@ -1,24 +1,48 @@
 import Image from "next/image";
-import { brand } from "@/config/brand";
+import { brand, logoDimensions } from "@/config/brand";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utilities/cn";
 
+type Variant = keyof typeof logoDimensions;
+
 type LogoProps = {
-  variant?: "header" | "dark" | "emblem" | "whiteEmblem";
+  variant?: Variant;
+  wide?: { media: string; variant: Variant };
   className?: string;
   alt?: string;
 };
 
-export function Logo({ variant = "header", className, alt }: LogoProps) {
-  const emblem = variant === "emblem" || variant === "whiteEmblem";
-  return (
+function description(variant: Variant) {
+  if (variant.startsWith("primary")) return `COHDEI — ${siteConfig.name}. ${brand.slogan}`;
+  if (variant.startsWith("header")) return `COHDEI — ${brand.slogan}`;
+  return siteConfig.shortName;
+}
+
+export function Logo({ variant = "compact", wide, className, alt }: LogoProps) {
+  const [width, height] = logoDimensions[variant];
+  const logo = (
     <Image
       src={brand[variant]}
-      width={emblem ? 300 : 1016}
-      height={emblem ? 300 : 246}
-      alt={alt ?? (emblem ? siteConfig.shortName : "COHDEI — One Health. Stronger Communities.")}
-      loading={emblem ? "lazy" : "eager"}
+      width={width}
+      height={height}
+      alt={alt ?? description(variant)}
+      loading={variant === "compact" || variant === "header" ? "eager" : "lazy"}
       className={cn("h-auto", className)}
+      unoptimized
     />
+  );
+
+  if (!wide) return logo;
+  const [wideWidth, wideHeight] = logoDimensions[wide.variant];
+  return (
+    <picture>
+      <source
+        media={wide.media}
+        srcSet={brand[wide.variant]}
+        width={wideWidth}
+        height={wideHeight}
+      />
+      {logo}
+    </picture>
   );
 }

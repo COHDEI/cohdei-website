@@ -14,7 +14,7 @@ GitHub Actions runs `scripts/prepare-earth-textures.mjs`. See [the asset registe
 
 - NASA Blue Marble colour imagery supplies the 2K and 4K maps and an approximate relief layer. Colour textures use sRGB sampling with lighting in linear space.
 - The cloud preparation step reads the source PNG’s alpha channel or the JPEG’s luminance. The scene uses a separate, lightly drifting cloud layer. NASA Black Marble supplies optional night lighting.
-- The 1000 × 1000 JPEG fallback uses the same colour source, a centre near 16° E and 8° N, and a navy background. The live globe accounts for the longitude origin in Three.js sphere geometry.
+- The 1000 × 1000 JPEG fallback uses the same colour source, a centre near 16° E and 8° N, and a white matte clipped to the globe. The live globe accounts for the longitude origin in Three.js sphere geometry.
 - Soft directional light and a thin atmospheric rim keep the focus on the land and ocean. Both versions use historical imagery.
 
 ## Loading and recovery

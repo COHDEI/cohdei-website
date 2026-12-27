@@ -14,8 +14,8 @@ export function TextLink({ href, children, tone = "dark", className }: TextLinkP
     <Link
       href={href}
       className={cn(
-        "group inline-flex min-h-11 items-center gap-2 text-[0.98rem] font-semibold tracking-[-0.02em] underline-offset-4 hover:underline",
-        tone === "light" ? "text-white" : "text-[var(--color-primary)]",
+        "group cohdei-link tracking-[-0.02em]",
+        tone === "light" && "cohdei-link-light",
         className,
       )}
     >
@@ -37,20 +37,10 @@ export function PrimaryAction({
   children: React.ReactNode;
   tone?: "dark" | "light" | "solid";
 }) {
-  const styles =
-    tone === "solid"
-      ? "bg-[var(--color-primary)] text-white hover:bg-[var(--color-institutional)]"
-      : tone === "light"
-        ? "bg-white text-[var(--color-midnight)] hover:bg-[var(--color-ice)]"
-        : "bg-[var(--color-midnight)] text-white hover:bg-[var(--color-deep)]";
-
   return (
     <Link
       href={href}
-      className={cn(
-        "btn-motion inline-flex min-h-11 items-center justify-center rounded-[var(--radius-md)] px-5 py-3 text-[0.95rem] font-semibold tracking-[-0.02em]",
-        styles,
-      )}
+      className={cn("btn-motion cohdei-action", tone === "light" && "cohdei-action-light")}
     >
       {children}
     </Link>

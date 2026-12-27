@@ -9,7 +9,7 @@ test("homepage motion recording", async ({ page }) => {
   mkdirSync("screenshots/motion", { recursive: true });
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/", { waitUntil: "networkidle" });
-  await page.waitForTimeout(1800);
+  await page.waitForTimeout(9900);
   await page.mouse.wheel(0, 900);
   await page.waitForTimeout(800);
   await page.locator('[data-section="one-health"]').evaluate((section) => section.scrollIntoView());
@@ -22,6 +22,10 @@ test("homepage motion recording", async ({ page }) => {
   await page.locator('[data-section="focus"]').evaluate((section) => section.scrollIntoView());
   await page.locator('[data-area="animal-health"]').hover();
   await page.waitForTimeout(800);
+  await page.locator('[data-section="donations"]').evaluate((section) => section.scrollIntoView());
+  await page.waitForTimeout(1200);
+  await page.locator("footer").evaluate((section) => section.scrollIntoView());
+  await page.waitForTimeout(1300);
   const video = page.video();
   await page.close();
   await video?.saveAs("screenshots/motion/homepage-desktop.webm");

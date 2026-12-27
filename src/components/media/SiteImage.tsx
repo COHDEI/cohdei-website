@@ -12,6 +12,8 @@ type SiteImageProps = {
   priority?: boolean;
   defer?: boolean;
   sizes?: string;
+  onReady?: () => void;
+  onMissing?: () => void;
 };
 
 function srcSet(source: string, max: number) {
@@ -25,6 +27,8 @@ function Picture({
   image,
   className,
   priority,
+  onReady,
+  onMissing,
   sizes = "(max-width: 768px) 100vw, 50vw",
 }: SiteImageProps) {
   const [state, setState] = useState<"responsive" | "original" | "missing">("responsive");
@@ -55,7 +59,11 @@ function Picture({
         loading={priority ? "eager" : "lazy"}
         fetchPriority={priority ? "high" : "auto"}
         decoding="async"
-        onError={() => setState(state === "responsive" ? "original" : "missing")}
+        onLoad={onReady}
+        onError={() => {
+          if (state === "original") onMissing?.();
+          setState(state === "responsive" ? "original" : "missing");
+        }}
         className={cn("absolute inset-0 h-full w-full object-cover", className)}
       />
     </picture>

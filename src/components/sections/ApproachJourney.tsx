@@ -55,7 +55,7 @@ export function ApproachJourney({ approach }: { approach: typeof homepageContent
     <section className="approach" ref={section} data-section="approach">
       <div>
         <Reveal>
-          <p className="label text-[var(--color-primary)]">Our approach</p>
+          <p className="label text-[var(--color-accent-text)]">Our approach</p>
           <h2 className="display-section mt-4">{approach.title}</h2>
         </Reveal>
         <ol>

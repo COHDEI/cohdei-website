@@ -6,12 +6,36 @@ export const homepageContent = {
       "COHDEI is an emerging NGO focused on people, livestock, safe water and sustainable farming in underserved communities.",
     primary: { label: "Explore our work", href: "/our-work/" },
     secondary: { label: "Get involved", href: "/get-involved/" },
-    image: {
-      src: "/images/hero/hero-farmer-cattle.jpg",
-      alt: "A farmer in a patterned headscarf holds fresh produce as cattle graze behind her",
-      width: 2400,
-      height: 1600,
-    },
+    slides: [
+      {
+        id: "farming",
+        src: "/images/hero/hero-farmer-cattle.jpg",
+        alt: "A farmer in a patterned headscarf holds fresh produce as cattle graze behind her",
+        width: 2400,
+        height: 1600,
+      },
+      {
+        id: "outreach",
+        src: "/images/health/kaduna-outreach.jpg",
+        alt: "A health worker checking an older man’s blood pressure",
+        width: 2400,
+        height: 1848,
+      },
+      {
+        id: "community",
+        src: "/images/hero/hero-community-portrait.jpg",
+        alt: "Children gathered around a young man on a village street",
+        width: 2400,
+        height: 3000,
+      },
+      {
+        id: "visit",
+        src: "/images/health/healthcare-rural-visit.jpg",
+        alt: "Health workers talking with residents outside a village home",
+        width: 2400,
+        height: 1600,
+      },
+    ],
   },
   challenge: {
     title: "What happens when a village loses its water supply?",

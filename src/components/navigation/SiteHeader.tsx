@@ -7,24 +7,25 @@ import { ChevronDown, Heart } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import type { NavItem } from "@/content/types/content";
 
-function Submenu({ item, current }: { item: NavItem; current: string }) {
+function Submenu({ item, current, mobile }: { item: NavItem; current: string; mobile: boolean }) {
   const details = useRef<HTMLDetailsElement>(null);
 
   useEffect(() => {
     const node = details.current;
-    if (!node) return;
+    // Collapsing an in-flow mobile submenu on pointerdown moves the tapped link.
+    if (!node || mobile) return;
     const dismiss = (event: Event) => {
       if (!node.contains(event.target as Node)) node.open = false;
     };
     document.addEventListener("pointerdown", dismiss);
     return () => document.removeEventListener("pointerdown", dismiss);
-  }, []);
+  }, [mobile]);
 
   return (
     <details
       ref={details}
       onBlur={(event) => {
-        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+        if (!mobile && event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
           event.currentTarget.open = false;
         }
       }}
@@ -59,7 +60,7 @@ function Links({ items, mobile = false }: { items: NavItem[]; mobile?: boolean }
   const links: NavItem[] = [...items, { label: "Get involved", href: "/get-involved/" }];
   return (
     <nav aria-label={mobile ? "Mobile" : "Primary"} className={mobile ? "mobile-nav" : "wide-nav"}>
-      {links.map((item, index) => (
+      {links.map((item) => (
         <div key={item.href} className="nav-group">
           <Link
             href={item.href}
@@ -72,14 +73,9 @@ function Links({ items, mobile = false }: { items: NavItem[]; mobile?: boolean }
                   : undefined
             }
           >
-            {mobile && (
-              <span className="menu-number" aria-hidden>
-                {String(index + 1).padStart(2, "0")}
-              </span>
-            )}
             <span className="nav-title">{item.label}</span>
           </Link>
-          {item.children && <Submenu item={item} current={current} />}
+          {item.children && <Submenu item={item} current={current} mobile={mobile} />}
         </div>
       ))}
       <Link
@@ -93,24 +89,20 @@ function Links({ items, mobile = false }: { items: NavItem[]; mobile?: boolean }
   );
 }
 
-function BrandLink({ reversed = false }: { reversed?: boolean }) {
+function BrandLink({ reverse = false }: { reverse?: boolean }) {
   return (
     <Link href="/" aria-label="COHDEI home" className="brand-link">
-      {!reversed && <Logo variant="header" className="brand-blue" alt="" />}
-      <Logo variant="dark" className="brand-white" alt="" />
+      <Logo variant={reverse ? "compactReverse" : "compact"} alt="" />
     </Link>
   );
 }
 
-function MenuIcon({ closing = false }: { closing?: boolean }) {
+function MenuIcon() {
   return (
-    <>
-      <span aria-hidden>{closing ? "Close" : "Menu"}</span>
-      <span className="menu-symbol" aria-hidden>
-        <span />
-        <span />
-      </span>
-    </>
+    <span className="menu-symbol" aria-hidden>
+      <span />
+      <span />
+    </span>
   );
 }
 
@@ -122,6 +114,23 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
   const menuId = useId();
   const [open, setOpen] = useState(false);
 
+  function closeMenu() {
+    const menu = dialog.current;
+    if (!menu?.open || menu.hasAttribute("data-closing")) return;
+
+    // Keep the native focus trap until the white reveal finishes. If animations
+    // are disabled or cancelled, release the dialog immediately.
+    menu.setAttribute("data-closing", "");
+    const exit = menu.getAnimations?.().find((animation) => {
+      return animation instanceof CSSAnimation && animation.animationName === "menu-depart";
+    });
+    const finish = () => {
+      if (menu.hasAttribute("data-closing")) menu.close();
+    };
+    if (exit) void exit.finished.then(finish, finish);
+    else finish();
+  }
+
   useEffect(() => {
     const node = header.current;
     const menu = dialog.current;
@@ -131,24 +140,15 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
       menu.close();
       node.querySelectorAll("details").forEach((detail) => (detail.open = false));
     };
-    dismiss();
+    // A link may change the route while its menu exit is still playing.
+    if (!menu.hasAttribute("data-closing")) dismiss();
     desktop.addEventListener("change", dismiss);
-    const hero = path === "/" ? document.querySelector(".home-hero") : null;
-    // The header stays transparent until its lower edge leaves the hero.
-    const updateSurface = () => {
-      const bottom = hero?.getBoundingClientRect().bottom ?? 0;
-      node.toggleAttribute("data-away", bottom <= node.offsetHeight);
-      node.toggleAttribute("data-scrolled", window.scrollY > 8);
-    };
+    const updateSurface = () => node.toggleAttribute("data-scrolled", window.scrollY > 8);
     updateSurface();
-    const resize = new ResizeObserver(updateSurface);
-    if (hero) resize.observe(hero);
-    resize.observe(node);
     window.addEventListener("scroll", updateSurface, { passive: true });
     window.addEventListener("pageshow", updateSurface);
     return () => {
       desktop.removeEventListener("change", dismiss);
-      resize.disconnect();
       window.removeEventListener("scroll", updateSurface);
       window.removeEventListener("pageshow", updateSurface);
     };
@@ -161,7 +161,10 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
       data-home={path === "/" ? "" : undefined}
       onClick={(event) => {
         if (!(event.target instanceof Element) || !event.target.closest("a")) return;
-        dialog.current?.close();
+        if (dialog.current?.open) {
+          closeMenu();
+          return;
+        }
         event.currentTarget.querySelectorAll("details").forEach((detail) => (detail.open = false));
       }}
     >
@@ -176,6 +179,7 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
           aria-controls={menuId}
           className="menu-toggle"
           onClick={() => {
+            dialog.current?.removeAttribute("data-closing");
             dialog.current?.showModal();
             setOpen(true);
             close.current?.focus({ preventScroll: true });
@@ -185,8 +189,8 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
         </button>
         <noscript>
           <style>{".menu-toggle{display:none}"}</style>
-          <a href="#footer-navigation" className="lg:hidden min-h-11 inline-flex items-center">
-            Menu
+          <a href="#footer-navigation" className="lg:hidden" aria-label="Go to navigation">
+            <MenuIcon />
           </a>
         </noscript>
       </div>
@@ -196,22 +200,28 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
         aria-label="Menu"
         className="mobile-menu"
         data-lenis-prevent=""
-        onClose={() => {
+        onCancel={(event) => {
+          event.preventDefault();
+          closeMenu();
+        }}
+        onClose={(event) => {
+          if (event.currentTarget.open) return;
+          event.currentTarget.removeAttribute("data-closing");
           setOpen(false);
           dialog.current?.querySelectorAll("details").forEach((detail) => (detail.open = false));
         }}
       >
         <div className="menu-sheet">
           <div className="site-wrap header-bar">
-            <BrandLink reversed />
+            <BrandLink reverse />
             <button
               type="button"
               aria-label="Close menu"
               ref={close}
               className="menu-toggle"
-              onClick={() => dialog.current?.close()}
+              onClick={closeMenu}
             >
-              <MenuIcon closing />
+              <MenuIcon />
             </button>
           </div>
           <div className="site-wrap menu-body">
@@ -221,7 +231,6 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
               <Link href="/get-involved/partnerships/">Partnerships</Link>
             </div>
           </div>
-          <Logo variant="whiteEmblem" className="menu-watermark" alt="" />
         </div>
       </dialog>
     </header>

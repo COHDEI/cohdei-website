@@ -23,6 +23,7 @@ const EarthScene = dynamic(() => import("@/components/three/EarthScene"), {
 });
 
 type StoryProps = { detail?: boolean };
+type Direction = "forward" | "backward";
 
 function World({ active }: { active: boolean }) {
   const capabilities = useWebGLCapabilities();
@@ -68,7 +69,7 @@ function World({ active }: { active: boolean }) {
 
 function StoryLink({ detail }: StoryProps) {
   return (
-    <TextLink href={detail ? "/our-work/" : "/one-health/"} tone="light">
+    <TextLink href={detail ? "/our-work/" : "/one-health/"}>
       {detail ? "Explore our work" : "About One Health"}
     </TextLink>
   );
@@ -88,7 +89,7 @@ function StoryTranscript() {
 }
 
 function Chapters({ detail }: StoryProps) {
-  const [stage, setStage] = useState(0);
+  const [{ stage, direction }, setChapter] = useState({ stage: 0, direction: "forward" });
   const panel = useRef<HTMLDivElement>(null);
   const near = useNearViewport(panel, "300px 0px");
   const visible = useOnscreen(panel);
@@ -96,6 +97,8 @@ function Chapters({ detail }: StoryProps) {
   const reduced = useReducedMotion();
   const chapter = healthChapters[stage] ?? healthChapters[0];
   const next = healthChapters[stage + 1];
+  const nextIndex = next ? stage + 1 : 0;
+  const previousIndex = stage === 0 ? healthChapters.length - 1 : stage - 1;
   const world = chapter.id === "world";
   const [started, setStarted] = useState(false);
 
@@ -108,20 +111,26 @@ function Chapters({ detail }: StoryProps) {
     return () => window.clearTimeout(timer);
   }, [near, pageVisible, reduced, started, visible, world]);
 
+  // Direct jumps follow tab order. Arrows retain their direction when wrapping.
+  const select = (index: number, motion: Direction = index < stage ? "backward" : "forward") => {
+    if (index === stage) return;
+    setChapter({ stage: index, direction: motion });
+  };
+
   const move = (event: KeyboardEvent<HTMLDivElement>) => {
-    const last = healthChapters.length - 1;
-    const destinations: Record<string, number> = {
-      ArrowRight: next ? stage + 1 : 0,
-      ArrowDown: next ? stage + 1 : 0,
-      ArrowLeft: stage === 0 ? last : stage - 1,
-      ArrowUp: stage === 0 ? last : stage - 1,
-      Home: 0,
-      End: last,
+    const destinations: Record<string, [number, Direction]> = {
+      ArrowRight: [nextIndex, "forward"],
+      ArrowDown: [nextIndex, "forward"],
+      ArrowLeft: [previousIndex, "backward"],
+      ArrowUp: [previousIndex, "backward"],
+      Home: [0, "backward"],
+      End: [healthChapters.length - 1, "forward"],
     };
-    const index = destinations[event.key];
-    if (index === undefined) return;
+    const destination = destinations[event.key];
+    if (!destination) return;
     event.preventDefault();
-    setStage(index);
+    const [index, motion] = destination;
+    select(index, motion);
     event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]')[index]?.focus();
   };
 
@@ -132,6 +141,7 @@ function Chapters({ detail }: StoryProps) {
       aria-labelledby="one-health-heading"
       data-section="one-health"
       data-earth-stage={stage}
+      data-direction={direction}
     >
       <div className="site-wrap">
         <div
@@ -156,20 +166,15 @@ function Chapters({ detail }: StoryProps) {
             )}
           </div>
           <div className="health-copy">
-            <p className="label chapter-count">
-              <span>
-                {chapter.id === "together" ? "One Health" : "One Health · " + chapter.label}
-              </span>
-              <span>
-                0{stage + 1} / 0{healthChapters.length}
-              </span>
+            <p className="label chapter-topic">
+              {chapter.id === "together" ? "One Health" : "One Health · " + chapter.label}
             </p>
             <div aria-live="polite" aria-atomic="true">
               <div key={chapter.id} className="health-caption">
                 <h2 className="display-section" id="one-health-heading">
                   {chapter.title}
                 </h2>
-                <p className="body-lg text-white/90">{chapter.body}</p>
+                <p className="body-lg">{chapter.body}</p>
               </div>
             </div>
             <div className="health-actions">
@@ -177,11 +182,11 @@ function Chapters({ detail }: StoryProps) {
                 type="button"
                 aria-label="Previous chapter"
                 className="chapter-back"
-                onClick={() => setStage(stage === 0 ? healthChapters.length - 1 : stage - 1)}
+                onClick={() => select(previousIndex, "backward")}
               >
                 <ArrowLeft size={19} aria-hidden />
               </button>
-              <button type="button" onClick={() => setStage(next ? stage + 1 : 0)}>
+              <button type="button" onClick={() => select(nextIndex, "forward")}>
                 {next ? `Next · ${next.label}` : "Start again"}
                 {next ? <ArrowRight size={18} aria-hidden /> : <RotateCcw size={18} aria-hidden />}
               </button>
@@ -204,7 +209,7 @@ function Chapters({ detail }: StoryProps) {
               aria-controls="one-health-panel"
               aria-selected={stage === index}
               tabIndex={stage === index ? 0 : -1}
-              onClick={() => setStage(index)}
+              onClick={() => select(index)}
             >
               <span className="chapter-preview" aria-hidden>
                 <SiteImage image={image} sizes="(max-width: 768px) 15vw, 92px" defer />

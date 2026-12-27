@@ -11,8 +11,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: siteConfig.purpose,
     start_url: "/",
     display: "browser",
-    background_color: "#ffffff",
-    theme_color: brand.blue,
+    background_color: brand.white,
+    theme_color: brand.purple,
     icons: [
       { src: brand.favicon, type: "image/svg+xml", sizes: "any" },
       { src: brand.png, type: "image/png", sizes: "128x128" },

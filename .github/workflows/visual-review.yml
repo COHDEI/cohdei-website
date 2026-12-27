@@ -44,7 +44,8 @@ jobs:
       - name: Capture other widths, interactions and motion
         id: details
         if: "!cancelled() && steps.previews.outcome != 'skipped'"
-        run: pnpm test:visual --grep-invert @preview
+        # Avoid competing software WebGL, full-page captures and video on the same runner.
+        run: pnpm test:visual --grep-invert @preview --workers=1
       - name: Assemble additional review sheets
         if: "!cancelled() && steps.details.outcome != 'skipped'"
         run: node scripts/visual-sheets.mjs details

@@ -13,10 +13,10 @@ Published routes:
 - `/get-involved/`
 - `/get-involved/volunteer/`
 - `/get-involved/partnerships/`
+- `/donate/`
 - `/contact/`
 - `/privacy/`
-- `/accessibility/`
 
 `/projects/`, `/stories/` and `/media/` are not published until verified records exist. Requests to those paths return the static 404 page.
 
-Future routes such as `/impact`, `/team`, `/donate` and `/events` remain unpublished.
+Future routes such as `/impact`, `/team` and `/events` remain unpublished.

@@ -46,16 +46,17 @@ export default async function OurWorkPage() {
                 />
               </ImageReveal>
               <div className="mt-6 flex items-start justify-between gap-2">
-                <h2
-                  className="display-sub group-hover:underline underline-offset-4"
-                  id={`title-${area.slug}`}
-                >
+                <h2 className="display-sub" id={`title-${area.slug}`}>
                   {area.title}
                 </h2>
-                <ArrowUpRight className="shrink-0 text-[var(--accent)]" aria-hidden size={28} />
+                <ArrowUpRight
+                  className="shrink-0 text-[var(--color-accent)]"
+                  aria-hidden
+                  size={28}
+                />
               </div>
             </Link>
-            <p className="body-lg mt-3 max-w-xl text-[var(--color-slate)]">{area.summary}</p>
+            <p className="body-lg mt-3 max-w-xl text-[var(--color-muted)]">{area.summary}</p>
           </article>
         ))}
       </div>

@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Montserrat } from "next/font/google";
 import { SiteShell } from "@/components/layout/SiteShell";
-import { brand } from "@/config/brand";
+import { brand, logoDimensions } from "@/config/brand";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
 
@@ -13,7 +13,7 @@ const montserrat = Montserrat({
 });
 
 export const viewport: Viewport = {
-  themeColor: brand.blue,
+  themeColor: brand.purple,
   viewportFit: "cover",
 };
 
@@ -38,13 +38,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     "@type": "NGO",
     name: siteConfig.name,
     alternateName: siteConfig.shortName,
+    slogan: brand.slogan,
     url: siteConfig.domain,
     description: siteConfig.purpose,
     logo: {
       "@type": "ImageObject",
       url: new URL(brand.emblem, siteConfig.domain).href,
-      width: 300,
-      height: 300,
+      width: logoDimensions.emblem[0],
+      height: logoDimensions.emblem[1],
     },
     image: new URL(brand.social.url, siteConfig.domain).href,
   };

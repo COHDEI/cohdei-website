@@ -1,6 +1,7 @@
 import { mkdir, readdir } from "node:fs/promises";
 import { basename } from "node:path";
 import sharp from "sharp";
+import { brand } from "../src/config/brand.ts";
 
 const batch = process.argv[2];
 const output = `screenshots/sheets/${batch}`;
@@ -48,7 +49,7 @@ async function compose(name, files) {
       width: tile * columns,
       height: Math.max(...rows),
       channels: 3,
-      background: "#072954",
+      background: brand.purple,
     },
   })
     .composite(layers)
@@ -58,5 +59,34 @@ async function compose(name, files) {
 
 for (const [name, files] of groups) await compose(name, files);
 if (batch === "preview") {
-  await sharp("out/brand/social-blue.png").jpeg({ quality: 95 }).toFile(`${output}/social.jpg`);
+  await sharp("out" + brand.social.url)
+    .jpeg({ quality: 95 })
+    .toFile(`${output}/social.jpg`);
+
+  // Review the exported originals at their intended widths, independent of page crops.
+  const sheet = { width: 680, height: 560, channels: 3 };
+  const reverse = await sharp({ create: { ...sheet, background: brand.purple } })
+    .png()
+    .toBuffer();
+  const samples = [{ input: reverse, left: sheet.width, top: 0 }];
+  for (const [key, width, top] of [
+    ["primary", 560, 50],
+    ["header", 345, 240],
+    ["compact", 220, 369],
+    ["emblem", 75, 455],
+  ]) {
+    for (const suffix of ["", "Reverse"]) {
+      const input = await sharp("out" + brand[key + suffix])
+        .resize(width)
+        .png()
+        .toBuffer();
+      samples.push({ input, top, left: 54 + (suffix ? sheet.width : 0) });
+    }
+  }
+  await sharp({
+    create: { ...sheet, width: sheet.width * 2, background: brand.white },
+  })
+    .composite(samples)
+    .png()
+    .toFile(`${output}/brand.png`);
 }

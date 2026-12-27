@@ -7,6 +7,7 @@ const revealTargets = [
   ".reveal",
   ".image-reveal:not(.is-immediate)",
   ".focus-entry",
+  ".health-story",
   ".involved-photo",
   ".approach li",
   ".work-index article",
@@ -39,6 +40,9 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
       { rootMargin: "0px 0px -16px" },
     );
     root.querySelectorAll(revealTargets).forEach((node) => observer.observe(node));
+    // The footer persists outside the changing route. Reveal it once per visit.
+    const footer = document.querySelector(".site-footer:not(.is-revealed)");
+    if (footer) observer.observe(footer);
     return () => observer.disconnect();
   }, [pathname]);
 

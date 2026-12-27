@@ -1,6 +1,6 @@
 .giving-page {
   --portrait-overlap: clamp(3rem, 5vw, 5rem);
-  color: var(--color-deep);
+  color: var(--color-body);
 }
 
 .giving-intro,
@@ -33,35 +33,6 @@
   max-width: 100%;
 }
 
-.giving-link,
-.giving-jump {
-  display: inline-flex;
-  gap: 0.625rem;
-  align-items: center;
-  min-height: 2.75rem;
-  font-weight: 650;
-}
-
-.giving-link {
-  padding: 0.875rem 1.375rem;
-  color: white;
-  background: var(--color-primary);
-  border-radius: var(--radius-md);
-}
-
-.giving-link:hover {
-  background: var(--color-institutional);
-}
-
-.giving-jump {
-  color: var(--color-primary);
-  text-underline-offset: 0.25em;
-}
-
-.giving-jump:hover {
-  text-decoration: underline;
-}
-
 .giving-portrait {
   position: relative;
   aspect-ratio: 4 / 3;
@@ -72,14 +43,14 @@
 }
 
 .giving-priorities {
-  color: white;
-  background: var(--color-deep);
+  background: var(--color-sand);
   margin-top: calc(-1 * var(--portrait-overlap));
   padding-block: calc(var(--portrait-overlap) + var(--section-gap)) var(--section-gap);
 }
 
 .giving-goals {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
 }
 

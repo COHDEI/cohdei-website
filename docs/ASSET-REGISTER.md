@@ -2,10 +2,12 @@
 
 Public pages do not display image sources. This register is internal.
 
-## Care Final and original artwork
+## Approved COHDEI artwork
 
-- COHDEI supplied the approved assets in `public/brand/COHDEI-Care-Final/`. Keep the package intact. The original lettering is outlined and the browser artwork includes a simplified seedling.
-- The 1200 × 630 preview at `/brand/social-care.png` uses the Dark SVG and the farmer and cattle photograph credited below. The root ICO is a direct copy of the supplied ICO.
+- COHDEI supplied the original purple, kraft and white artwork. The published [package](../public/brand/COHDEI-Brand/) contains the eight regular and reverse SVGs in `Web/`, the SVG and seven-size ICO favicons, the opaque 180 × 180 Apple icon and `PNG/COHDEI-Favicon.png` at 128 × 128. All are delivered byte-for-byte. The code and reference materials remain outside the GitHub build.
+- CI copies `Web/favicon.ico` to the root and renders the 1200 × 630 `/brand/social.png` from the regular Header logo, Montserrat and the registered farmer and cattle photograph.
+- The homepage slideshow reuses the registered farmer and cattle photograph, Kaduna outreach, community portrait and rural visit. The photographs illustrate context and do not establish COHDEI involvement.
+- The donation page uses the registered Kaduna checkup photograph. The homepage invitation uses Kaduna outreach and classroom photographs.
 - Montserrat and Inter are served through Next font. The build also uses the [Google Fonts Montserrat variable TTF](https://github.com/google/fonts/tree/main/ofl/montserrat) for the social headline. Its SIL Open Font License is in `scripts/fonts/OFL.txt`.
 - The One Health story uses the existing river and farmland, forest river, tea harvest, cattle, checkup and rural visit photographs below. The four focus pages also use photographs for context. The previous cartoon scenes have been removed. The people shown are illustrative and have no stated affiliation with COHDEI.
 - The CI image pipeline generates WebP variants at widths up to 480, 768, 1200, 1680 and 2160 px in `public/responsive/` from the originals below. Their sources and licences remain the same.

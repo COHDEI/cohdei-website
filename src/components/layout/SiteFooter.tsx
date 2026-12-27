@@ -11,7 +11,7 @@ export function SiteFooter({ items }: { items: FooterGroup[] }) {
         <nav id="footer-navigation" aria-label="Footer">
           {items.map(({ title, links }) => (
             <div key={title}>
-              <p className="label">{title}</p>
+              <h2>{title}</h2>
               <ul>
                 {links.map((item) => (
                   <li key={item.href}>
@@ -22,18 +22,23 @@ export function SiteFooter({ items }: { items: FooterGroup[] }) {
             </div>
           ))}
         </nav>
+        <div className="footer-signature">
+          <Link href="/" aria-label={`Return to the COHDEI homepage — ${siteConfig.name}`}>
+            <Logo
+              variant="compactReverse"
+              wide={{ media: "(min-width: 38rem)", variant: "primaryReverse" }}
+              alt=""
+            />
+          </Link>
+          <p>{siteConfig.name}</p>
+        </div>
         <div className="footer-tools">
           <p>© {new Date().getFullYear()} COHDEI</p>
           <Link href="/privacy/">Privacy</Link>
-          <a href="#content">
-            Back to top <ArrowUp size={17} aria-hidden />
+          <a className="footer-return" href="#content">
+            <span>Back to top</span>
+            <ArrowUp aria-hidden />
           </a>
-        </div>
-        <div className="footer-signature">
-          <Link href="/" aria-label="Return to the COHDEI homepage">
-            <Logo variant="dark" alt="" />
-          </Link>
-          <p>{siteConfig.name}</p>
         </div>
       </div>
     </footer>

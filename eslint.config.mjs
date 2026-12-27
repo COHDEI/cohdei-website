@@ -5,14 +5,7 @@ import nextTs from "eslint-config-next/typescript";
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
-  globalIgnores([
-    ".next/**",
-    "out/**",
-    "node_modules/**",
-    "playwright-report/**",
-    "coverage/**",
-    "public/brand/COHDEI-Website-Blue/**",
-  ]),
+  globalIgnores([".next/**", "out/**", "node_modules/**", "playwright-report/**", "coverage/**"]),
 ]);
 
 export default eslintConfig;

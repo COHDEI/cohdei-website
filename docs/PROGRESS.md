@@ -2,6 +2,20 @@
 
 ## 27 December 2026
 
+- Standardised Donate, page actions and chapter buttons at 44 px at default text size. Only the mobile menu uses a full-width white Donate button. The desktop version remains compact and purple.
+- Set the hero height to one dynamic viewport, including the sticky header. Blended the lower portion of all four photographs into the warm reading surface in portrait. Added gentle camera movement, scroll-linked photograph pairs, directional chapter transitions, staggered footer entrances and a white circular menu exit. Added browser coverage for the viewport height, direction and both menu exit actions.
+- Integrated the new COHDEI-Brand SVG pairs and supplied icons. Four registered photographs illustrate farming, health outreach and community life in a full-width slideshow. The headline and actions stay in place. Removed the slideshow controls and trackers. Reduced motion keeps the lead image still. Reduced the navigation logo, kept the open and close buttons icon-only and fixed touch selection below an expanded mobile submenu.
+- Rebuilt the footer with responsive navigation groups and a separate utility row. Added warm contrast to the opening and replaced underlines with other selection cues.
+- Updated interiors, focus indicators, the six photographic chapters and the Earth fallback. The production build checks the artwork and creates a new social preview.
+- Added checks for logo selection, focus, text contrast, reflow, menu targets and 404 keyboard recovery. See [PR #7](https://github.com/COHDEI/cohdei-website/pull/7/checks) and the [visual review](20-VISUAL-REVIEW.md).
+
+### Navigation and giving
+
+- Set white links and the reversed compact mark on a purple mobile menu. Removed the numbers and the backgrounds behind both menu icons. Kept the staggered link reveals and the white Our work arrow on purple during pointer and keyboard use. The page observer runs once per route and readers who request reduced motion skip the effects.
+- Added the homepage giving section, links and `/donate/` page with optional public contact and giving settings. Removed the separate accessibility route, kept accessibility testing and condensed the privacy notice.
+
+### Photography revision
+
 - Replaced the chapter illustrations with six licensed photographs and added thumbnail navigation and a previous button. Added photographic context to all four focus pages and removed the old SVG scenes.
 - Rebuilt the homepage below the story, grouped the footer links and placed Community One Health Development Empowerment Initiative beneath the logo at the bottom. Added a small-phone browser case for image decoding, chapter navigation and the footer.
 

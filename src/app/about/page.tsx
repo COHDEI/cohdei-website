@@ -30,20 +30,20 @@ export default async function AboutPage() {
           <SiteImage image={about.image} priority />
         </ImageReveal>
       </div>
-      <section className="bg-[var(--color-ice)]">
+      <section className="bg-[var(--color-sand)]">
         <div className="site-wrap section-space editorial-pair">
           <div className="grid gap-9 md:order-2">
             <Reveal>
               <h2 className="display-sub">Our mission</h2>
-              <p className="body-lg mt-3 text-[var(--color-slate)]">{about.why}</p>
+              <p className="body-lg mt-3">{about.why}</p>
             </Reveal>
             <Reveal>
               <h2 className="display-sub">Our vision</h2>
-              <p className="body-lg mt-3 text-[var(--color-slate)]">{about.vision}</p>
+              <p className="body-lg mt-3">{about.vision}</p>
             </Reveal>
             <Reveal>
               <h2 className="display-sub">What we value</h2>
-              <p className="body-lg mt-3 text-[var(--color-slate)]">{about.values}</p>
+              <p className="body-lg mt-3">{about.values}</p>
             </Reveal>
           </div>
           <ImageReveal className="relative aspect-[3/2] md:aspect-square">
@@ -53,11 +53,11 @@ export default async function AboutPage() {
       </section>
       <section className="site-wrap section-space editorial-pair">
         <Reveal>
-          <p className="label text-[var(--color-primary)]">Our emblem</p>
+          <p className="label editorial-label">Our emblem</p>
           <h2 className="display-section mt-4">What connects us</h2>
-          <p className="body-lg mt-5 text-[var(--color-slate)]">
-            The central cross brings four parts of daily life together around a shared
-            goal of prevention and care.
+          <p className="body-lg mt-5 text-[var(--color-muted)]">
+            The brown cross brings four parts of daily life together around a shared goal of
+            prevention and care.
           </p>
           <div className="mt-5">
             {about.emblem.map((topic) => (
@@ -68,9 +68,11 @@ export default async function AboutPage() {
             Explore One Health
           </TextLink>
         </Reveal>
-        <div className="grid place-items-center rounded-[var(--radius-lg)] bg-[var(--color-primary)] p-12 md:aspect-square">
-          <Logo variant="whiteEmblem" className="h-auto w-full max-w-[18rem]" />
-        </div>
+        <Logo
+          variant="emblem"
+          alt="People, cattle, a seedling and a tap surround a brown cross in the COHDEI emblem"
+          className="mx-auto h-auto w-3/5 max-w-[21rem]"
+        />
       </section>
     </>
   );

@@ -69,6 +69,18 @@ for (const [width, height] of [
 for (const { width, height, name } of matrix.slice(0, 2)) {
   const folder = `details/${name}-states`;
 
+  test(`${name} community slideshow`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto("/");
+    const hero = page.locator(".home-hero");
+    await expect(hero.getByRole("button")).toHaveCount(0);
+    for (const id of ["outreach", "community", "visit"]) {
+      const slide = hero.locator(`[data-scene="${id}"][data-active="true"]`);
+      await expect(slide).toHaveCSS("opacity", "1", { timeout: 14000 });
+      await capture(page, `details/${name}-slides/${id}`);
+    }
+  });
+
   test(`${name} chapters and live Earth`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.goto("/");
@@ -110,10 +122,18 @@ for (const { width, height, name } of matrix.slice(0, 2)) {
       await capture(page, `${folder}/menu-opening`);
       await page.waitForTimeout(760);
       await capture(page, `${folder}/menu`);
+      await page.locator(".mobile-nav summary").hover();
+      await capture(page, `${folder}/work-hover`);
     }
     await page.locator('summary[aria-label="Show Our work links"]:visible').click();
     await page.waitForTimeout(500);
     await capture(page, `${folder}/submenu`);
+    if (width < 1024) {
+      await page.getByRole("button", { name: "Close menu" }).click();
+      await page.waitForTimeout(125);
+      await capture(page, `${folder}/menu-closing`);
+      await expect(page.getByRole("dialog")).toBeHidden();
+    }
   });
 
   test(`${name} reduced motion and emblem detail`, async ({ page }) => {

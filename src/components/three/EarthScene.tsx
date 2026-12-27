@@ -5,7 +5,6 @@ import { useCallback, useEffect, useMemo, useRef, useState, type MutableRefObjec
 import {
   AdditiveBlending,
   BackSide,
-  Color,
   LinearFilter,
   LinearMipmapLinearFilter,
   LinearSRGBColorSpace,
@@ -604,9 +603,6 @@ export default function EarthScene({
             failIfMajorPerformanceCaveat: false,
           }}
           frameloop={lost || !active ? "never" : "demand"}
-          onCreated={({ gl }) => {
-            gl.setClearColor(new Color("#072954"), 0);
-          }}
         >
           <SceneLifecycle onFail={handleFail} onLost={handleLost} onRestored={handleRestored} />
           <SceneDisposal />

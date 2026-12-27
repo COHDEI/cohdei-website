@@ -11,7 +11,8 @@
 
 @keyframes editorial-rise {
   from {
-    translate: 0 var(--rise, 1.125rem);
+    opacity: 0.42;
+    translate: 0 var(--rise, 1.65rem);
   }
   to {
     translate: 0 0;
@@ -20,7 +21,7 @@
 
 @keyframes photo-arrive {
   from {
-    clip-path: inset(4% 5% 12% 0 round var(--radius-lg));
+    clip-path: inset(0 0 38% 0 round var(--radius-lg));
   }
   to {
     clip-path: inset(0 round 0);
@@ -80,6 +81,12 @@
     --photo-scale: 1.04;
     animation: photo-settle var(--duration-slow) var(--ease-out);
   }
+  .focus-entry.is-revealed .focus-photo {
+    animation: focus-rise var(--duration-slow) var(--ease-out) var(--arrival-delay) backwards;
+  }
+  .focus-entry:is(:focus-visible, :hover) .focus-photo {
+    animation: none;
+  }
   .image-reveal.is-revealed picture,
   .focus-entry.is-revealed picture,
   .involved-photo.is-revealed picture {
@@ -93,17 +100,40 @@
   }
   .involved-photo.is-revealed picture {
     transform-origin: 75% 50%;
-    animation-name: photo-settle;
-    animation-duration: var(--duration-slow);
+    animation-name: photo-arrive, photo-settle;
+    animation-duration: var(--duration-reveal), var(--duration-slow);
   }
 
   /* Keyboard focus takes precedence even if it arrives mid-animation. */
-  .page-enter :focus-within:is(.reveal, .editorial-intro, .focus-entry, .work-index article)
+  .page-enter
+    :focus-within:is(.reveal, .editorial-intro, .focus-entry, .work-index article)
     :is(h1, h2, h3, p, picture, .focus-note):not(.editorial-disclosure *) {
     animation-delay: 0ms !important;
     animation-duration: 1ms !important;
   }
 
+  /* Give the columns a reading order without moving their link targets. */
+  .site-footer.is-revealed .footer-signature picture,
+  .site-footer.is-revealed nav h2 {
+    animation: editorial-rise var(--duration-reveal) var(--ease-out) var(--column-delay, 0ms)
+      backwards;
+  }
+  .site-footer nav > :first-child {
+    --column-delay: 0ms;
+  }
+  .site-footer nav > :nth-child(2) {
+    --column-delay: 80ms;
+  }
+  .site-footer nav > :nth-child(3) {
+    --column-delay: 160ms;
+  }
+  .site-footer.is-revealed nav ul,
+  .site-footer.is-revealed .footer-tools {
+    animation: footer-arrive var(--duration-reveal) ease-out var(--column-delay, 210ms) backwards;
+  }
+  .site-footer.is-revealed:focus-within :is(picture, h2, ul, .footer-tools) {
+    animation: none;
+  }
   .btn-motion {
     transition:
       transform var(--duration-fast) var(--ease-out),
@@ -112,6 +142,61 @@
   }
   .btn-motion:hover {
     transform: translateY(-2px);
+  }
+  .btn-motion:active {
+    transform: translateY(0) scale(0.98);
+  }
+  .nav-action:is(:hover, :focus-visible) svg,
+  .giving-copy.is-revealed .label svg {
+    animation: heart-beat 710ms ease-out;
+  }
+
+  /* Native view timelines keep the movement tied to scroll, including on touch. */
+  @supports (animation-timeline: view()) {
+    .water-photos > .image-reveal,
+    .home-giving > .image-reveal {
+      --travel: clamp(0.5rem, 1.7vw, 1.75rem);
+      animation: photo-travel linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+    .water-photos > :last-child,
+    .home-giving > .giving-right {
+      animation-direction: reverse;
+    }
+  }
+}
+
+@keyframes photo-travel {
+  from {
+    translate: 0 var(--travel);
+  }
+  to {
+    translate: 0 calc(-1 * var(--travel));
+  }
+}
+
+@keyframes focus-rise {
+  from {
+    translate: 0 2.25rem;
+  }
+}
+
+@keyframes heart-beat {
+  30% {
+    scale: 1.2;
+  }
+  55% {
+    scale: 0.98;
+  }
+  75% {
+    scale: 1.09;
+  }
+}
+
+@keyframes footer-arrive {
+  from {
+    opacity: 0.5;
   }
 }
 

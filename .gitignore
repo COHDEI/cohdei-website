@@ -17,8 +17,7 @@ public/earth
 public/responsive
 
 # generated brand derivatives
-public/brand/social-blue.png
-public/brand/apple-blue.png
+public/brand/social.png
 public/favicon.ico
 
 # test / ci
@@ -30,6 +29,9 @@ blob-report
 screenshots
 .review-shots
 .review-shots-*
+
+# local design source bundles
+public/brand/concepts/
 
 # local briefs
 prompt.md

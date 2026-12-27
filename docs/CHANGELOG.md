@@ -2,6 +2,14 @@
 
 ## 2026-12-27
 
+- Reduced actions to a consistent 44 px height. The mobile menu has a full-width white Donate button. Desktop Donate and other page actions fit their labels.
+- Fit the home hero and header into one visible screen. Added a soft fade between the photographs and headline on mobile. Added a white menu exit, subtle photograph movement, scroll-linked depth, directional chapter changes and staggered section and footer entrances. Reduced motion keeps interactions immediate.
+- Applied the approved deep purple and kraft identity across all 14 routes, navigation, menu, story, interactive controls and error pages. Set the homepage copy over four rotating community photographs with a warm sand and kraft tint. Removed the slideshow controls and kept automatic rotation with a static reduced-motion fallback. Redesigned the purple footer and removed text underlines across pages and navigation.
+- Supplied original responsive logos, a new sharing image, icon metadata and build checks for the original artwork and the central cross.
+- Reduced the navigation logo and added transparent icon-only controls, a purple mobile menu with unnumbered white links and staggered text and photography reveals with reduced-motion support.
+- Added the public Donate page, homepage invitation and links throughout navigation. Online giving requires a verified external URL.
+- Shortened the privacy notice and removed the separate Accessibility page from the site, navigation and sitemap.
+
 - Replaced the illustrated One Health sequence and focus page artwork with registered photography. Added chapter previews and a previous control.
 - Redesigned the focus links, community section and participation invitation. Grouped footer links by purpose and ended the page with the full name beneath the approved logo.
 

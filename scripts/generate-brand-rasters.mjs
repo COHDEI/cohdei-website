@@ -4,27 +4,30 @@ import sharp from "sharp";
 import { brand } from "../src/config/brand.ts";
 
 await copyFile("public" + brand.ico, "public/favicon.ico");
-await sharp("public" + brand.profile)
-  .resize(180, 180)
-  .flatten({ background: brand.blue })
-  .png()
-  .toFile("public" + brand.apple);
 
 const { width, height, url } = brand.social;
-const photoWidth = 620;
+const inset = 32;
+const photoWidth = 590;
+const photoHeight = height - 2 * inset;
+const mask = Buffer.from(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="${photoWidth}" height="${photoHeight}">
+    <rect width="100%" height="100%" rx="24"/>
+  </svg>`,
+);
 const photo = await sharp("public/images/hero/hero-farmer-cattle.jpg")
-  .resize(photoWidth, height, { position: "centre" })
+  .resize(photoWidth, photoHeight, { position: "centre" })
+  .composite([{ input: mask, blend: "dest-in" }])
   .png()
   .toBuffer();
-const logo = await sharp("public" + brand.dark)
-  .resize(352)
+const logo = await sharp("public" + brand.header)
+  .resize(360)
   .png()
   .toBuffer();
 const headline = await sharp({
   text: {
-    text: '<span foreground="#ffffff">Health begins\nwith connection.</span>',
+    text: `<span foreground="${brand.purple}">Health begins\nwith connection.</span>`,
     fontfile: resolve("scripts/fonts/Montserrat.ttf"),
-    font: "Montserrat Bold 48",
+    font: "Montserrat Bold 54",
     rgba: true,
     spacing: 6,
   },
@@ -32,11 +35,11 @@ const headline = await sharp({
   .png()
   .toBuffer();
 
-await sharp({ create: { width, height, channels: 3, background: brand.blue } })
+await sharp({ create: { width, height, channels: 3, background: brand.white } })
   .composite([
-    { input: photo, top: 0, left: width - photoWidth },
-    { input: logo, top: 68, left: 62 },
-    { input: headline, top: 430, left: 62 },
+    { input: photo, top: inset, left: width - photoWidth - inset },
+    { input: logo, top: 76, left: 56 },
+    { input: headline, top: 380, left: 56 },
   ])
   .png()
   .toFile("public" + url);
